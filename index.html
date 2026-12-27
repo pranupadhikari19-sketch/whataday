@@ -533,6 +533,81 @@ function plan(items,p,now){
  return {interpret,plan}
 }
 const planner=plannerEngine();let routineMic=null
+function bedtimeRequest(text){
+ const q=text.toLowerCase().replace(/\./g,'').replace(/\bthirty\b/g,'30').replace(/\beight\b/g,'8').replace(/\bthree\b/g,'3')
+ if(!/\b(?:fall asleep|asleep in|getting (?:in|into) bed|going to bed|bedtime|sleep now|late to bed|in bed now)\b/.test(q))return null
+ const delay=q.match(/(\d+)\s*(?:min|minute)/)
+ const hours=q.match(/(\d+)\s*(?:hours?|hrs?)\b/)
+ const out=q.match(/(?:leave|depart|head out|out the door)[^\d]{0,45}(\d{1,2})(?::(\d\d))?\s*([ap]m)?/)
+ let leave=''
+ if(out){
+  let h=+out[1],m=+(out[2]||0)
+  if(out[3]&&h<=12)h=h%12+(out[3]==='pm'?12:0)
+  if(h<24&&m<60&&(out[3]||h>12||out[2]))leave=hhmm(h*60+m)
+ }
+ return {delay:delay?+delay[1]:30,hours:hours?+hours[1]:8,leave}
+}
+function bedtimePlan(items,now,delay,hours,leave,p,workId){
+ const at=(d,t)=>new Date(d+'T'+t+':00'), plus=(t,m)=>new Date(+t+m*60000)
+ const start=x=>at(x.planned,x.time||'00:00')
+ const end=x=>x.time?plus(start(x),Number(x.duration)||30):at(addDays(x.endDate||x.planned,1),'00:00')
+ const label=t=>fmt(dateKey(t),{weekday:'short',month:'short',day:'numeric'})+' '+clock(time(t))
+ const time=t=>hhmm(t.getHours()*60+t.getMinutes())
+ const asleep=plus(new Date(Math.ceil(+now/60000)*60000),delay),wake=plus(asleep,hours*60),ready=plus(wake,p.ready)
+ const date=dateKey(wake),limit=at(date,leave)
+ const info=['Sleep '+label(asleep)+' – '+label(wake)+' · '+hours+' h','Ready by '+clock(time(ready))]
+ const fail=error=>({info,error})
+ const timed=items.filter(x=>x.planned&&!x.done&&(x.time||x.type==='event'))
+ const place=x=>x.place||travel.infer(x.title,p.book.names)||(workId&&x.category===workId?'work':'')
+ const shifts=timed.filter(x=>x.type==='event'&&!x.planKind&&x.time&&x.planned===date&&['driveWork','work','union'].includes(place(x))).sort((a,b)=>start(a)-start(b))
+ const shift=shifts[0]
+ const route=travel.route(p.book,'home',shift?place(shift):'work',p)
+ const depart=shift?new Date(Math.min(+limit,+plus(start(shift),-route.min-p.buffer))):limit
+ info.push('Leave for work by '+label(depart))
+ if(ready>depart)return fail('There is not enough time for sleep and getting ready. Check the departure time or change your plans.')
+ const until=shift?start(shift):plus(depart,Math.max(1,route.min))
+ const remove=new Set()
+ const old=timed.filter(x=>x.planKind==='sleep'&&plus(end(x),p.ready)>now&&start(x)<ready)
+ for(const x of timed){
+  if(old.includes(x)||x.planKind==='ready'&&old.some(y=>+end(y)===+start(x))||x.planKind==='wind'&&end(x)>now&&start(x)<wake||x.planKind==='outbound'&&shift&&+end(x)===+start(shift)||x.planKind==='departure'&&x.planned===date)remove.add(x.id)
+ }
+ const flex=timed.filter(x=>x.time&&x.type==='task'&&start(x)>=now&&start(x)<until&&x.flexible!==false&&(x.flexible||items.some(y=>y.tripFor===x.id)))
+ flex.sort((a,b)=>Number(!!a.constraints?.afterGym)-Number(!!b.constraints?.afterGym)||Number(place(b)==='gym')-Number(place(a)==='gym')||start(a)-start(b))
+ for(const x of flex){remove.add(x.id);for(const leg of items)if(leg.tripFor===x.id)remove.add(leg.id)}
+ const locked=items.filter(x=>!remove.has(x.id))
+ for(const x of timed){
+  if(remove.has(x.id))continue
+  if(start(x)<ready&&end(x)>now||start(x)<until&&end(x)>depart)return fail('Fixed conflict with '+x.title+' at '+label(start(x))+'. Move it first or adjust the times.')
+ }
+ const add=[]
+ function reserve(title,a,b,kind,location='home',tripFor=''){
+  if(b<=a)return
+  const x={id:uid(),title,type:'event',planned:dateKey(a),time:time(a),duration:(b-a)/60000,endDate:dateKey(a)===dateKey(b)?'':dateKey(b),place:location,planKind:kind,tripFor,category:kind==='sleep'?(state.categories.find(c=>c.name==='Health')?.id||''):'',priority:'normal',project:'',notes:'',due:'',dueTime:'',repeat:'none',done:false,subtasks:[],created:Date.now()}
+  if(+start(x)!==+a||+end(x)!==+b)throw Error('Ambiguous daylight saving time. Check times manually.')
+  add.push(x);locked.push(x)
+ }
+ reserve('Fall asleep',plus(asleep,-delay),asleep,'wind')
+ reserve('Sleep',asleep,wake,'sleep')
+ reserve('Wake up & get ready',wake,ready,'ready')
+ reserve('Leave for work',depart,until,'departure',shift?place(shift):'work')
+ for(const x of flex){
+  const c=x.constraints||{}
+  const params={...p,date,days:1,start:time(ready),end:time(depart),part:['morning','afternoon','evening'].includes(c.part)?c.part:'any',afterGym:c.afterGym,notBefore:c.notBefore,by:c.by,title:x.title,duration:x.duration||30,id:x.id,destination:place(x)||'home',due:x.due,dueTime:x.dueTime,sleep:false,workId}
+  if(c.part==='work')return fail('Check the after-work timing of '+x.title+' first.')
+  const options=planner.plan(locked,params,ready).slots
+  const pick=options[0]
+  if(!pick)return fail('No safe space for '+x.title+' before departure. Shorten it or move it to another day.')
+  const task={...x,planned:pick.planned,time:pick.time,endDate:pick.endDate}
+  add.push(task);locked.push(task)
+  info.push(x.title+' · '+clock(x.time)+' → '+clock(pick.time))
+  for(const leg of pick.trips){
+   const t=at(leg.planned,leg.time)
+   reserve(leg.title,t,plus(t,leg.duration),leg.kind,leg.place,x.id)
+  }
+ }
+ return {info,items:[...items.filter(x=>!remove.has(x.id)),...add],date}
+}
+
 function smart(replanId=''){
  const defaultDate=selected<today()?today():selected
  const work=state.categories.find(c=>c.name.toLowerCase()==='work')?.id||''
@@ -545,6 +620,7 @@ function smart(replanId=''){
  <div class="talkBox"><label for="askPlan">What would you like to do?</label>
  <textarea id="askPlan" rows="2" placeholder="I want to go to the gym for an hour tomorrow morning"></textarea>
  <div class="row between"><button type="button" class="secondary" id="listenPlan">🎙 Speak</button><button class="primary" type="button" id="readPlan">Use request</button></div>
+ <button type="button" class="secondary" id="nightMode">Going to bed late? Replan my morning</button>
  <small id="heard" role="status">Try “Clean my room after gym before work” or “Visit friends after work for two hours”. Your browser may process speech online.</small></div>
  ${field('Activity or existing task',`<select name="id">${opts([['','New activity'],...tasks.map(t=>[t.id,t.title])],'')}</select>`)}
  ${field('Activity','<input maxlength="160" name="activity" placeholder="Gym">')}
@@ -602,9 +678,35 @@ function smart(replanId=''){
   v.date.value=today()
   heard.textContent='Moving this task will replace its linked travel and prep. Check your location for an updated plan.'
  }
+ function nightMode(request){
+  const captured=new Date()
+  openSheet('Replan my morning',`<form id="nightForm" class="stack">
+  <p>In bed at ${clock(hhmm(captured.getHours()*60+captured.getMinutes()))} · ${esc(Intl.DateTimeFormat().resolvedOptions().timeZone)}</p>
+  <div class="fields">${field('Fall asleep in · min','<input required name="delay" type="number" min="0" max="240" value="'+request.delay+'">')}${field('Sleep · hours','<input required name="hours" type="number" min="1" max="14" step="0.5" value="'+request.hours+'">')}</div>
+  ${field('Leave for work by · wake-up day','<input required name="leave" type="time" value="'+request.leave+'">')}
+  <small>Uses your existing flexible tasks, including scheduled gym time. Fixed events stay put. An earlier commute takes priority.</small>
+  <button class="secondary">Preview morning</button><div id="nightResult" class="stack" aria-live="polite"></div></form>`)
+  const form=$('#nightForm'),out=$('#nightResult'),fields=form.elements
+  form.oninput=()=>out.innerHTML=''
+  form.onsubmit=e=>{
+   e.preventDefault();e.stopPropagation()
+   const before=JSON.stringify(state)
+   let result
+   try{result=bedtimePlan(state.items,captured,+fields.delay.value,+fields.hours.value,fields.leave.value,{...prefs,book},work)}
+   catch(err){out.textContent=err.message;return}
+   out.innerHTML=result.info.map(t=>`<div class="planLine">${esc(t)}</div>`).join('')+(result.error?`<p class="notice">${esc(result.error)} Nothing changed.</p>`:'<button type="button" id="nightApply" class="primary">Apply changes</button>')
+   if(result.items)$('#nightApply').onclick=()=>{
+    if(before!==JSON.stringify(state)||Date.now()-captured.getTime()>600000){out.textContent='Schedule or time changed. Reopen the planner.';return}
+    state.items=result.items;selected=result.date;month=selected.slice(0,7);page='today';closeSheet();commit('Morning updated')
+   }
+  }
+  if(request.leave)form.requestSubmit()
+ }
+ $('#nightMode').onclick=()=>nightMode({delay:30,hours:prefs.hours,leave:'15:00'})
  function interpret(){
   const text=ask.value.trim()
   if(!text){heard.textContent='Type a request or tap Speak.';return}
+  const bedtime=bedtimeRequest(text);if(bedtime){nightMode(bedtime);return}
   const r=planner.interpret(text,v.date.value||defaultDate,today())
   v.id.value='';v.activity.readOnly=false;v.activity.value=r.title;v.destination.value=travel.infer(r.title,book.names)||travel.infer(text.replace(/(?:before|after) (?:my )?work/ig,''),book.names);v.duration.value=r.duration;v.date.value=r.date;v.part.value=r.part;v.finish.value=r.finish;const workplace=travel.infer(text.replace(/gym|workout/ig,''),book.names);if(['union','driveWork'].includes(workplace))v.shiftPlace.value=workplace;v.notBefore.value=r.notBefore;v.by.value=r.by;if(r.by||r.notBefore)v.by.closest('details').open=true;used=text
   v.afterGym.checked=r.afterGym;v.visit.checked=r.visit
@@ -641,7 +743,7 @@ function smart(replanId=''){
   e.preventDefault();e.stopPropagation()
   const rest=e.submitter?.value==='rest'
   if(!rest&&ask.value.trim()&&ask.value.trim()!==used)interpret()
-  if(!f.reportValidity())return
+  if(!f.isConnected||!f.reportValidity())return
   const x=rest?null:get(v.id.value)
   if(!rest&&!v.activity.value.trim()){v.activity.focus();toast('Enter an activity or choose a task.');return}
   let locationInfo;try{locationInfo=context()}catch(err){toast(err.message);return}
