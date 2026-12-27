@@ -38,6 +38,8 @@
 .places{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.places small{background:var(--panel);padding:8px;border-radius:9px}
 #routineForm summary{color:var(--accent)}#routineForm a{color:inherit}#routineForm .talkBox{min-width:0}
 #routineForm .secondary{white-space:normal}
+
+.week-goal-summary{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.week-goal-summary span,.week-badge{background:var(--panel);border:1px solid var(--line,#514754);border-radius:999px;padding:6px 10px;font-size:13px}.week-intro p{margin:9px 0 14px}.week-days{display:grid;gap:7px;margin:10px 0}.week-day{padding:11px 10px;border-radius:12px;border:1px solid var(--line,#514754);background:var(--panel)}.week-day.picked{border-color:var(--accent)}.week-day>label:first-child{display:flex;align-items:center;gap:12px;margin:0}.week-day input[type=checkbox]{width:20px;height:20px;flex:none}.week-day small{display:block;color:var(--muted)}.week-time{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0 0;font-size:13px}.week-time input{width:140px;max-width:50%;min-width:0}.week-result-day{border-top:1px solid var(--line,#514754);padding:10px 0}.week-result-day h4{font-size:15px;margin:0 0 7px}.week-result-day h4 small{font-weight:400;color:var(--muted)}.week-result-line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;font-size:14px;flex-wrap:wrap}.week-result-line .week-badge{color:var(--accent);font-size:12px;padding:3px 8px}.week-result-day p{font-size:13px}#weekForm summary,#weekResult summary{cursor:pointer;padding:10px 0;font-weight:650}#weekForm textarea{font-size:16px}
 </style></head><body><div class="shell"><aside class="sidebar"><div class="logo"><i></i>WhatA<b>Day.</b></div><div class="navs" id="desktopNav"></div><div class="bottom"><div class="eyebrow">Make time yours.</div><p class="muted" style="font-size:12px;margin-top:8px">Your space, your pace.</p></div></aside><main class="main"><header class="top"><div class="logo mobilelogo"><i></i>WhatA<b>Day.</b></div><div class="desktopcrumb eyebrow" id="crumb">Your workspace</div><div class="topactions"><button class="iconbtn" data-act="search" aria-label="Search" id="searchIcon"></button><button class="iconbtn" data-act="review" aria-label="Review unfinished tasks" id="reviewIcon"></button><button class="primary newdesktop" data-act="new">+ New item</button></div></header><div id="view"></div></main></div><nav class="mobile-nav" id="mobileNav"></nav><button class="fab" data-act="quick" aria-label="Add item" id="fab"></button><div id="modal"></div><div id="localAlerts" role="status" class="stack" style="position:fixed;top:env(safe-area-inset-top,0px);right:10px;max-width:min(360px,92vw);max-height:40vh;overflow:auto;z-index:42"></div><div id="toast" class="toast hidden" role="status"></div><input type="file" id="importFile" accept=".json,.ics" hidden><script>
 'use strict';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,today=()=>dateKey(new Date()),parseDate=s=>new Date((s||today())+'T12:00:00'),addDays=(s,n)=>{let d=parseDate(s);d.setDate(d.getDate()+n);return dateKey(d)},fmt=(s,opt={month:'short',day:'numeric'})=>s?parseDate(s).toLocaleDateString('en-US',opt):'',minutes=s=>{let [h,m]=(s||'00:00').split(':').map(Number);return h*60+m},hhmm=n=>`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`,clock=s=>s?new Date('2000-01-01T'+s).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'',color=s=>/^#[0-9a-f]{6}$/i.test(s||'')?s:'#a99acb';
@@ -46,8 +48,8 @@ const defaults=()=>({version:1,items:[],projects:[],modules:[],requests:[],categ
 function save(){state.updated=Date.now();try{localStorage.setItem('whataday-v1',JSON.stringify(state))}catch{storageError=true;toast('Storage unavailable. Export a backup before closing.')}window.whatadayCloud?.changed()}function toast(s){$('#toast').textContent=s;$('#toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.add('hidden'),3000)}function cat(id){return state.categories.find(c=>c.id===id)||{name:'Uncategorized',color:'#a59eae'}}function project(id){return state.projects.find(p=>p.id===id)}function get(id){return state.items.find(x=>x.id===id)}function activeTasks(){return state.items.filter(x=>x.type==='task'&&!x.done)}function missed(){let now=new Date(),t=hhmm(now.getHours()*60+now.getMinutes());return activeTasks().filter(x=>(x.planned&&x.planned<today())||(x.due&&(x.due<today()||x.due===today()&&x.dueTime&&x.dueTime<t)))}function visibleItem(x){return !x.planKind||x.planKind==="sleep"}function dayItems(d){return state.items.filter(visibleItem).filter(x=>x.planned===d||x.due===d||(x.type==='event'&&x.planned&&x.planned<=d&&x.endDate&&x.endDate>=d))}function sortItems(xs){return [...xs].sort((a,b)=>(a.done-b.done)||((a.time||'99:99').localeCompare(b.time||'99:99'))||((a.due||'9999').localeCompare(b.due||'9999')))}function applyTheme(){let ac=color(state.settings.accent),rgb=[1,3,5].map(i=>parseInt(ac.slice(i,i+2),16)),lum=rgb.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);document.documentElement.style.setProperty('--accent',ac);document.documentElement.style.setProperty('--ink',lum>.179?'#15131b':'#ffffff');document.body.classList.toggle('light',state.settings.theme==='light');document.body.classList.toggle('compact',state.settings.density==='compact');document.querySelector('meta[name=theme-color]').content=state.settings.theme==='light'?'#f7f3f5':'#17151e'}
 const nav=[['today','Today'],['calendar','Calendar'],['tasks','Tasks'],['projects','Projects'],['more','More']];function render(){applyTheme();let links=nav.map(([id,t])=>`<button data-nav="${id}" class="${page===id?'active':''}" ${page===id?'aria-current="page"':''}>${icon(id)}<span>${t}</span></button>`).join('');$('#desktopNav').innerHTML=links;$('#mobileNav').innerHTML=links;$('#crumb').textContent='Your workspace / '+(nav.find(n=>n[0]===page)?.[1]||page);$('#view').innerHTML=`<div class="page">${({today:todayPage,calendar:calendarPage,tasks:tasksPage,projects:projectsPage,more:morePage,settings:settingsPage,analytics:analyticsPage,inbox:inboxPage,modules:modulesPage,integrations:integrationsPage,cloud:()=>window.whatadayCloud?.page()||heading('Cloud & notifications','Loading…')}[page]||morePage)()}</div>`;if(storageError)$('#view').insertAdjacentHTML('afterbegin','<p class="notice">Local storage is unavailable. Export a backup.</p>')}
 function section(title,body,action='',label=''){return `<section class="card"><div class="sectionhead"><h3>${title}</h3>${action?`<button data-act="${action}">${label}</button>`:''}</div>${body}</section>`}function itemRow(x,d=''){let c=cat(x.category),deadline=x.due,late=!x.done&&missed().includes(x);return `<div class="task ${x.done?'done':''}" data-swipe="${esc(x.id)}">${x.type==='task'?`<button class="check ${x.done?'checked':''}" data-act="toggle" data-id="${esc(x.id)}" aria-label="${x.done?'Mark incomplete':'Complete'} ${esc(x.title)}">${x.done?icon('check'):''}</button>`:`<i class="eventbar" style="background:${color(c.color)}"></i>`}<button class="taskbody" data-act="edit" data-id="${esc(x.id)}"><strong>${esc(x.title)}</strong><span class="meta"><i class="dot" style="background:${color(c.color)}"></i>${esc(c.name)}${x.source?` · ${esc(x.source)}`:''}${x.project&&project(x.project)?' · '+esc(project(x.project).name):''}${x.priority==='high'?' · <span style="color:#ff9ca5">High</span>':''}${deadline?` · <span class="${late?'danger':''}">Due ${fmt(x.due)}${x.eod?' · EOD':x.dueTime?' '+clock(x.dueTime):''}</span>`:''}${x.repeat&&x.repeat!=='none'?' · Repeats':''}${x.subtasks?.length?` · ${x.subtasks.filter(s=>s.done).length}/${x.subtasks.length} steps`:''}${d&&x.planned!==d&&x.due===d?' · Deadline':''}</span></button>${x.time&&(!d||d===x.planned)?`<span class="time">${clock(x.time)}<br><small>${clock(hhmm((minutes(x.time)+(Number(x.duration)||30))%1440))}${minutes(x.time)+(Number(x.duration)||30)>=1440?' +1d':''}</small></span>`:''}<button class="ghost" data-act="edit" data-id="${esc(x.id)}" aria-label="Edit ${esc(x.title)}" style="padding:5px;min-width:32px">${icon('more')}</button></div>`}const rows=(xs,d='',empty='Nothing here yet.')=>xs.length?sortItems(xs).map(x=>itemRow(x,d)).join(''):`<div class="empty">${empty}</div>`;function heading(t,sub=''){return `<div class="row between"><div>${sub?`<div class="eyebrow" style="margin-bottom:8px">${esc(sub)}</div>`:''}<h1>${esc(t)}</h1></div></div>`}function weekStrip(d){let offset=(parseDate(d).getDay()-Number(state.settings.weekStart)+7)%7,start=addDays(d,-offset);return `<div class="daystrip">${Array.from({length:7},(_,i)=>{let k=addDays(start,i);return `<button class="${k===d?'selected':''} ${k===today()?'today':''}" data-act="day" data-date="${k}"><small style="color:inherit">${fmt(k,{weekday:'short'})}</small><strong>${parseDate(k).getDate()}</strong><span class="dot" style="opacity:${dayItems(k).length?1:0};background:currentColor"></span></button>`}).join('')}</div>`}
-function todayPage(){let d=selected,all=dayItems(d),tasks=all.filter(x=>x.type==='task'),done=tasks.filter(x=>x.done).length,pct=tasks.length?Math.round(done/tasks.length*100):0,timed=all.filter(x=>x.type==='event'||(x.time&&x.planned===d)),todo=tasks.filter(x=>!timed.includes(x));let greeting=new Date().getHours()<12?'Good morning':new Date().getHours()<18?'Good afternoon':'Good evening';return heading(d===today()?`${greeting}${state.settings.name?', '+state.settings.name:''}.`:fmt(d,{weekday:'long',month:'long',day:'numeric'}),fmt(d,{weekday:'long',month:'long',day:'numeric'}))+`${state.settings.showProgress?`<div class="hero"><div><div class="eyebrow" style="color:#e6b5b3;margin-bottom:8px">Your day, in motion</div><h2>${tasks.length&&pct===100?'You did it!':tasks.length?'Make it happen.':'A fresh page.'}</h2><p>${done} of ${tasks.length} tasks complete · ${timed.filter(x=>x.type==='event').length} events</p></div><div class="ring" style="--pct:${pct}%"><strong>${pct}%</strong></div></div>`:''}${state.settings.showWeek?weekStrip(d):''}<div class="row between" style="margin-bottom:14px"><button class="ghost" data-act="shift" data-n="-1">${icon('left')}</button><button class="secondary" data-act="today">${d===today()?'Today':fmt(d)}</button><button class="ghost" data-act="shift" data-n="1">${icon('right')}</button></div>${state.settings.showReview&&missed().length?`<div class="card row between" style="margin-bottom:14px"><div><strong>${missed().length} unfinished ${missed().length===1?'item':'items'}</strong><p class="muted" style="font-size:12px;margin-top:4px">Decide what to do next. Nothing disappears.</p></div><button class="secondary" data-act="review">Review</button></div>`:''}<div class="grid2"><div class="stack">${section('On the calendar',rows(timed,d,'A little breathing room. Add something to your schedule.'),'newevent','+ Event')}${section('To get done',rows(todo,d,'No unscheduled tasks for this day.'),'newtask','+ Task')}</div><div class="stack">${section('Coming up',rows(activeTasks().filter(x=>x.due&&x.due>d).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5),'','No approaching deadlines.'),'tasks','All tasks')}${section('Make time',`<p class="muted" style="font-size:13px;line-height:1.6;margin-bottom:12px">Tell me what you want to do. Fit it around shifts, travel and sleep.</p><button class="primary" data-act="smart">${icon('spark')} Plan my time</button>`)}</div></div>`}
-function calendarPage(){let first=month+'-01',start=addDays(first,-((parseDate(first).getDay()-Number(state.settings.weekStart)+7)%7));let cells=Array.from({length:42},(_,i)=>{let d=addDays(start,i),xs=dayItems(d);return `<button class="cell ${d.slice(0,7)!==month?'other':''} ${d===selected?'sel':''} ${d===today()?'now':''}" data-act="openDate" data-date="${d}"><span class="date">${parseDate(d).getDate()}</span>${xs.slice(0,2).map(x=>`<span class="calitem" style="color:${color(cat(x.category).color)}">${x.done?'✓ ':''}${esc(x.title)}</span>`).join('')}<span class="caldots">${xs.slice(0,4).map(x=>`<i class="dot" style="background:${color(cat(x.category).color)}"></i>`).join('')}</span>${xs.length>2?`<span class="calitem muted">+${xs.length-2} more</span>`:''}</button>`}).join('');return '<div class="row between">'+heading('Calendar')+'<button class="secondary" data-act="smart">Plan my time</button></div>'+`<div class="modeTabs" role="group" aria-label="Calendar view">${['day','week','month','agenda'].map(m=>`<button aria-pressed="${calMode===m}" data-act="calmode" data-val="${m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div>
+function todayPage(){let d=selected,all=dayItems(d),tasks=all.filter(x=>x.type==='task'),done=tasks.filter(x=>x.done).length,pct=tasks.length?Math.round(done/tasks.length*100):0,timed=all.filter(x=>x.type==='event'||(x.time&&x.planned===d)),todo=tasks.filter(x=>!timed.includes(x));let greeting=new Date().getHours()<12?'Good morning':new Date().getHours()<18?'Good afternoon':'Good evening';return heading(d===today()?`${greeting}${state.settings.name?', '+state.settings.name:''}.`:fmt(d,{weekday:'long',month:'long',day:'numeric'}),fmt(d,{weekday:'long',month:'long',day:'numeric'}))+`${state.settings.showProgress?`<div class="hero"><div><div class="eyebrow" style="color:#e6b5b3;margin-bottom:8px">Your day, in motion</div><h2>${tasks.length&&pct===100?'You did it!':tasks.length?'Make it happen.':'A fresh page.'}</h2><p>${done} of ${tasks.length} tasks complete · ${timed.filter(x=>x.type==='event').length} events</p></div><div class="ring" style="--pct:${pct}%"><strong>${pct}%</strong></div></div>`:''}${state.settings.showWeek?weekStrip(d):''}<div class="row between" style="margin-bottom:14px"><button class="ghost" data-act="shift" data-n="-1">${icon('left')}</button><button class="secondary" data-act="today">${d===today()?'Today':fmt(d)}</button><button class="ghost" data-act="shift" data-n="1">${icon('right')}</button></div>${state.settings.showReview&&missed().length?`<div class="card row between" style="margin-bottom:14px"><div><strong>${missed().length} unfinished ${missed().length===1?'item':'items'}</strong><p class="muted" style="font-size:12px;margin-top:4px">Decide what to do next. Nothing disappears.</p></div><button class="secondary" data-act="review">Review</button></div>`:''}<div class="grid2"><div class="stack">${section('On the calendar',rows(timed,d,'A little breathing room. Add something to your schedule.'),'newevent','+ Event')}${section('To get done',rows(todo,d,'No unscheduled tasks for this day.'),'newtask','+ Task')}</div><div class="stack">${section('Coming up',rows(activeTasks().filter(x=>x.due&&x.due>d).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5),'','No approaching deadlines.'),'tasks','All tasks')}${section('Make time',`<p class="muted" style="font-size:13px;line-height:1.6;margin-bottom:12px">Tell me what you want to do. Fit it around shifts, travel and sleep.</p><div class="stack"><button class="primary" data-act="smart">${icon('spark')} Plan my time</button><button class="secondary" data-act="smartWeek">Plan my week · Smart goals</button></div>`)}</div></div>`}
+function calendarPage(){let first=month+'-01',start=addDays(first,-((parseDate(first).getDay()-Number(state.settings.weekStart)+7)%7));let cells=Array.from({length:42},(_,i)=>{let d=addDays(start,i),xs=dayItems(d);return `<button class="cell ${d.slice(0,7)!==month?'other':''} ${d===selected?'sel':''} ${d===today()?'now':''}" data-act="openDate" data-date="${d}"><span class="date">${parseDate(d).getDate()}</span>${xs.slice(0,2).map(x=>`<span class="calitem" style="color:${color(cat(x.category).color)}">${x.done?'✓ ':''}${esc(x.title)}</span>`).join('')}<span class="caldots">${xs.slice(0,4).map(x=>`<i class="dot" style="background:${color(cat(x.category).color)}"></i>`).join('')}</span>${xs.length>2?`<span class="calitem muted">+${xs.length-2} more</span>`:''}</button>`}).join('');return '<div class="row between">'+heading('Calendar')+'<div class="row wrap"><button class="secondary" data-act="smart">Plan my time</button><button class="secondary" data-act="smartWeek">Smart week</button></div></div>'+`<div class="modeTabs" role="group" aria-label="Calendar view">${['day','week','month','agenda'].map(m=>`<button aria-pressed="${calMode===m}" data-act="calmode" data-val="${m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div>
 <div class="dateBar"><h2>${calMode==='month'?fmt(first,{month:'long',year:'numeric'}):fmt(selected,{weekday:'short',month:'short',day:'numeric'})}</h2><button class="pill" data-act="today">Today</button><button class="iconbtn" data-act="calshift" data-n="-1" aria-label="Previous">${icon('left')}</button><button class="iconbtn" data-act="calshift" data-n="1" aria-label="Next">${icon('right')}</button></div>${calMode==='month'?`<div class="calgrid">${Array.from({length:7},(_,i)=>`<span class="weekday">${fmt(addDays(start,i),{weekday:'short'})}</span>`).join('')}${cells}</div>`:['week','day'].includes(calMode)?weekStrip(selected):''}<div style="margin-top:18px">${calMode==='agenda'?Array.from({length:14},(_,i)=>addDays(selected,i)).filter(d=>dayItems(d).length).map(d=>section(fmt(d,{weekday:'long',month:'short',day:'numeric'}),rows(dayItems(d),d))).join('<div style="height:10px"></div>')||'<div class="empty">No events or tasks in the next 14 days.</div>':calMode==='day'?section('Schedule',timeline(selected),'new','+ Add'):section(fmt(selected,{weekday:'long',month:'short',day:'numeric'}),rows(dayItems(selected),selected),'new','+ Add')}</div>`}
 function updateTimeLine(){
  if(page!=='calendar'||calMode!=='day')return
@@ -123,14 +125,14 @@ function settingsPage(){let s=state.settings;return heading('Make it yours','Pre
 function integrationsPage(){let s=state.settings;return heading('Connections','Calendars, together')+`<div class="stack" style="margin-top:20px">${section('Google Calendar',`<p class="muted" style="line-height:1.6;font-size:13px">Read-only import of upcoming events from your primary calendar. Set up your own OAuth web client first (see README).</p><div class="field" style="margin:12px 0"><label>OAuth client ID</label><input data-setting="googleId" value="${esc(s.googleId)}" placeholder="…apps.googleusercontent.com"></div><button class="primary" data-act="google">Connect & refresh</button>`)}${section('Outlook / UNT',`<p class="muted" style="line-height:1.6;font-size:13px">Read-only import of your default calendar. UNT may require administrator approval.</p><div class="field" style="margin:12px 0"><label>Application (client) ID</label><input data-setting="msId" value="${esc(s.msId)}" placeholder="Application ID"></div><div class="field" style="margin:12px 0"><label>Tenant ID (or common)</label><input data-setting="msTenant" value="${esc(s.msTenant)}"></div><button class="primary" data-act="outlook">Connect & refresh</button>`)}${section('Calendar files',`<p class="muted" style="font-size:13px;line-height:1.6">Import basic .ics events without signing in. Recurrence rules and named time zones are not expanded by the file importer; live imports expand recurring events.</p><div class="row wrap" style="margin-top:12px"><button class="secondary" data-act="import">Import .ics</button><button class="secondary" data-act="exportics">Export .ics</button></div>`)}<div class="notice">Live connections need HTTPS and provider app registration. No passwords or client secrets belong here. Cloud task sync and background push reminders are not active in this release.</div></div>`}
 function modulesPage(){return heading('Custom functions','Build your own corner')+`<div class="row between" style="margin:18px 0"><span class="muted">${state.modules.length} custom spaces</span><button class="primary" data-act="moduleNew">+ Function</button></div><div class="stack">${state.modules.map(m=>section(esc(m.name),`<p class="muted" style="font-size:12px;margin-bottom:10px">${esc(m.kind)} · ${m.entries.filter(e=>e.done).length}/${m.entries.length} checked</p>${m.entries.map(e=>`<div class="task"><button class="check ${e.done?'checked':''}" data-act="moduleToggle" data-id="${esc(m.id)}" data-entry="${esc(e.id)}" aria-label="Toggle entry">${e.done?icon('check'):''}</button><div style="flex:1;overflow-wrap:anywhere;${e.done?'text-decoration:line-through;color:var(--muted)':''}">${esc(e.text)}</div><button class="ghost" data-act="moduleRemoveEntry" data-id="${esc(m.id)}" data-entry="${esc(e.id)}" aria-label="Remove entry">${icon('close')}</button></div>`).join('')}<form class="row" data-module="${esc(m.id)}" style="margin-top:12px"><input name="entry" required placeholder="Add an entry"><button class="secondary">Add</button></form><div class="row between"><button class="linkbutton" data-act="moduleEdit" data-id="${esc(m.id)}">Edit function</button><button class="ghost" data-act="moduleReset" data-id="${esc(m.id)}">Uncheck all</button></div>`)).join('')||'<div class="notice">Create a habit checklist, packing list, grocery list, or your own tracker. Check off entries, reset, and customize it whenever you want.</div>'}<button class="secondary" data-act="request">Request a function that doesn't exist yet</button>${state.requests.length?section('Saved ideas',state.requests.map(r=>`<div class="task"><div style="flex:1;overflow-wrap:anywhere">${esc(r.text)}</div><button class="ghost" data-act="requestDelete" data-id="${esc(r.id)}">${icon('close')}</button></div>`).join('')):''}</div>`}
 function openSheet(title,content){$('#modal').innerHTML=`<div class="overlay" data-overlay><section class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="handle"></div><div class="row between"><h2>${esc(title)}</h2><button class="iconbtn" data-act="close" aria-label="Close">${icon('close')}</button></div>${content}</section></div>`;document.body.style.overflow='hidden'}function closeSheet(){if(routineMic){const r=routineMic;routineMic=null;r.abort()}$('#modal').innerHTML='';document.body.style.overflow=''}function field(label,html){return `<div class="field"><label>${label}</label>${html}</div>`}function opts(values,sel){return values.map(([v,l])=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(l)}</option>`).join('')}
-function editor(id='',type='task',prefill={}){let x=get(id)||{type,title:'',category:'',planned:page==='inbox'?'':selected,due:'',dueTime:'',time:'',duration:30,priority:'normal',repeat:'none',notes:'',project:'',subtasks:[],done:false,...prefill};openSheet(id?'Edit '+x.type:x.time&&x.planned?fmt(x.planned,{weekday:'short',month:'short',day:'numeric'})+' · '+clock(x.time):'New '+x.type,`<form id="itemForm" data-id="${esc(id)}"><div class="chips" style="margin:0">${['task','event'].map(t=>`<button type="button" class="pill ${x.type===t?'active':''}" data-act="editType" data-val="${t}" ${x.source?'disabled':''}>${t==='task'?'Task':'Event'}</button>`).join('')}</div><input type="hidden" name="type" value="${esc(x.type)}">${field('Title','<input name="title" required maxlength="180" placeholder="What needs to happen?" value="'+esc(x.title)+'">')}<div class="fields">${field('Category',`<select name="category">${opts([['','Uncategorized'],...state.categories.map(c=>[c.id,c.name])],x.category)}</select>`)}${field('Project',`<select name="project">${opts([['','No project'],...state.projects.map(p=>[p.id,p.name])],x.project)}</select>`)}</div><div class="fields">${field(x.type==='event'?'Date':'Planned date',`<input type="date" name="planned" value="${esc(x.planned)}" ${x.type==='event'?'required':''}>`)}${field('Start time (optional)',`<input type="time" name="time" value="${esc(x.time)}">`)}</div><div class="fields"><div><label>Time entry</label><div class="chips" style="margin:5px 0 8px"><button type="button" class="pill" data-time-mode="duration">Minutes</button><button type="button" class="pill" data-time-mode="end">End time</button></div><input type="hidden" name="durationMode" value="${x.durationMode==='end'&&x.time?'end':'duration'}"><div data-duration-field>${field('Duration (minutes)',`<input type="number" min="1" max="1440" step="1" name="duration" value="${Number(x.duration)||30}">`)}</div><div data-end-field>${field('End time',`<input type="time" name="endTime" value="${x.time?hhmm((minutes(x.time)+(Number(x.duration)||30))%1440):''}">`)}</div><small data-time-summary aria-live="polite"></small></div>${x.type==='task'?field('Priority',`<select name="priority">${opts([['low','Low'],['normal','Normal'],['high','High']],x.priority)}</select>`):field('End date (all-day events)',`<input type="date" name="endDate" value="${esc(x.endDate||'')}">`)}</div> ${!id?`<div class="fields">${field('Repeat time block','<select name="blockRule"><option value="">Never</option><option value="daily">Daily</option><option value="weekdays">Monday – Friday</option><option value="weekly">Weekly</option></select>')}<div data-until hidden>${field('Repeat through','<input type="date" name="until">')}<small>Each copy can be edited separately.</small></div></div>`:''}${x.type==='task'?`<div class="fields">${field('Deadline (independent)',`<input type="date" name="due" value="${esc(x.due)}">`)}${field('Deadline time',`<input type="time" name="dueTime" ${x.eod?'disabled':''} value="${esc(x.dueTime||'')}">`)}</div><label><input type="checkbox" style="width:auto" name="eod" ${x.eod?'checked':''}> End of day · 11:59 PM</label><small>Hourly reminders from 9 AM on the due date, including overnight until checked off. Enable deadline notifications in Cloud.</small>${field('Repeat after completion' ,`<select name="repeat">${opts([['none','Never'],['daily','Daily'],['weekly','Weekly'],['monthly','Monthly']],x.repeat)}</select>`)}${field('Subtasks (one per line)',`<textarea name="subtasks" placeholder="Step 1\nStep 2">${esc((x.subtasks||[]).map(s=>s.title).join('\n'))}</textarea>`)}${id&&(x.subtasks||[]).length?`<div class="stack">${x.subtasks.map(s=>`<label class="row"><input type="checkbox" name="step" value="${esc(s.id)}" ${s.done?'checked':''}>${esc(s.title)}</label>`).join('')}</div>`:''}`:''}${field('Location',`<select name="place">${opts([['','Match title'],...Object.entries(travel.book().names)],x.place||'')}</select>`)}${field('Notes',`<textarea name="notes"  placeholder="Details, links, reminders…">${esc(x.notes)}</textarea>`)}${x.source?'<small>Imported event. Editing affects only your local copy; refreshing may replace it.</small>':''} ${id?`<div id="deletePrompt" hidden>
+function editor(id='',type='task',prefill={}){let x=get(id)||{type,title:'',category:'',planned:page==='inbox'?'':selected,due:'',dueTime:'',time:'',duration:30,priority:'normal',repeat:'none',notes:'',project:'',subtasks:[],done:false,...prefill};openSheet(id?'Edit '+x.type:x.time&&x.planned?fmt(x.planned,{weekday:'short',month:'short',day:'numeric'})+' · '+clock(x.time):'New '+x.type,`<form id="itemForm" data-id="${esc(id)}"><div class="chips" style="margin:0">${['task','event'].map(t=>`<button type="button" class="pill ${x.type===t?'active':''}" data-act="editType" data-val="${t}" ${x.source?'disabled':''}>${t==='task'?'Task':'Event'}</button>`).join('')}</div><input type="hidden" name="type" value="${esc(x.type)}">${field('Title','<input name="title" required maxlength="180" placeholder="What needs to happen?" value="'+esc(x.title)+'">')}<div class="fields">${field('Category',`<select name="category">${opts([['','Uncategorized'],...state.categories.map(c=>[c.id,c.name])],x.category)}</select>`)}${field('Project',`<select name="project">${opts([['','No project'],...state.projects.map(p=>[p.id,p.name])],x.project)}</select>`)}</div><div class="fields">${field(x.type==='event'?'Date':'Planned date',`<input type="date" name="planned" value="${esc(x.planned)}" ${x.type==='event'?'required':''}>`)}${field('Start time (optional)',`<input type="time" name="time" value="${esc(x.time)}">`)}</div><div class="fields"><div><label>Time entry</label><div class="chips" style="margin:5px 0 8px"><button type="button" class="pill" data-time-mode="duration">Minutes</button><button type="button" class="pill" data-time-mode="end">End time</button></div><input type="hidden" name="durationMode" value="${x.durationMode==='end'&&x.time?'end':'duration'}"><div data-duration-field>${field('Duration (minutes)',`<input type="number" min="1" max="1440" step="1" name="duration" value="${Number(x.duration)||30}">`)}</div><div data-end-field>${field('End time',`<input type="time" name="endTime" value="${x.time?hhmm((minutes(x.time)+(Number(x.duration)||30))%1440):''}">`)}</div><small data-time-summary aria-live="polite"></small></div>${x.type==='task'?field('Priority',`<select name="priority">${opts([['low','Low'],['normal','Normal'],['high','High']],x.priority)}</select>`):field('End date (all-day events)',`<input type="date" name="endDate" value="${esc(x.endDate||'')}">`)}</div> ${!id?`<div class="fields">${field('Repeat time block','<select name="blockRule"><option value="">Never</option><option value="daily">Daily</option><option value="weekdays">Monday – Friday</option><option value="weekly">Weekly</option></select>')}<div data-until hidden>${field('Repeat through','<input type="date" name="until">')}<small>Each copy can be edited separately.</small></div></div>`:''}${x.type==='task'?`<div class="fields">${field('Deadline (independent)',`<input type="date" name="due" value="${esc(x.due)}">`)}${field('Deadline time',`<input type="time" name="dueTime" ${x.eod?'disabled':''} value="${esc(x.dueTime||'')}">`)}</div><label><input type="checkbox" style="width:auto" name="eod" ${x.eod?'checked':''}> End of day · 11:59 PM</label><small>Hourly reminders from 9 AM on the due date, including overnight until checked off. Enable deadline notifications in Cloud.</small>${field('Repeat after completion' ,`<select name="repeat">${opts([['none','Never'],['daily','Daily'],['weekly','Weekly'],['monthly','Monthly']],x.repeat)}</select>`)}${field('Subtasks (one per line)',`<textarea name="subtasks" placeholder="Step 1\nStep 2">${esc((x.subtasks||[]).map(s=>s.title).join('\n'))}</textarea>`)}${id&&(x.subtasks||[]).length?`<div class="stack">${x.subtasks.map(s=>`<label class="row"><input type="checkbox" name="step" value="${esc(s.id)}" ${s.done?'checked':''}>${esc(s.title)}</label>`).join('')}</div>`:''}`:''}${field('Location',`<select name="place">${opts([['','Match title'],...Object.entries(travel.book().names)],x.place||'')}</select>`)}${x.type==='task'?`<label class="settingsrow"><span>Let Smart week move this task<br><small>Off keeps a timed task fixed; untimed due tasks can still be planned.</small></span><input type="checkbox" name="flexible" ${x.flexible===true?'checked':''}></label>`:''}${field('Notes',`<textarea name="notes"  placeholder="Details, links, reminders…">${esc(x.notes)}</textarea>`)}${x.source?'<small>Imported event. Editing affects only your local copy; refreshing may replace it.</small>':''} ${id?`<div id="deletePrompt" hidden>
 <p role="status">Delete “${esc(x.title)}”${x.planned?' on '+esc(fmt(x.planned,{month:'short',day:'numeric',year:'numeric'})):''}${x.time?' at '+clock(x.time):''}? Other scheduled copies will stay.</p>
 <div class="actions"><button type="button" class="secondary" id="keepItem" data-act="keepItem">Cancel</button>
 <button type="button" class="ghost danger" data-act="confirmDelete" data-id="${esc(id)}">Delete this item</button></div></div>`:''}
 <div id="itemActions"><div class="actions">${id&&x.type==='task'&&!x.done?`<button type="button" class="secondary" data-act="replan" data-id="${esc(id)}">Replan</button>`:''}${id?`<button type="button" id="deleteItem" class="ghost danger" data-act="delete" data-id="${esc(id)}">Delete</button>`:''}<button type="submit" class="primary">${id?'Save changes':'Create '+x.type}</button></div></div></form>`);bindTimeEditor($('#itemForm'))}
 function endDuration(start,end){if(!start||!end)return null;let n=minutes(end)-minutes(start);return n<0?n+1440:n||null}
 function bindTimeEditor(f){const mode=f.elements.durationMode,start=f.elements.time,dur=f.elements.duration,end=f.elements.endTime,summary=f.querySelector('[data-time-summary]');function update(source){let byEnd=mode.value==='end';f.querySelector('[data-duration-field]').hidden=byEnd;f.querySelector('[data-end-field]').hidden=!byEnd;dur.disabled=byEnd;end.disabled=!byEnd;start.required=byEnd;end.required=byEnd;if(f.elements.endDate){f.elements.endDate.disabled=!!start.value;f.elements.endDate.closest('.field').hidden=!!start.value;}for(const b of f.querySelectorAll('[data-time-mode]')){let on=b.dataset.timeMode===mode.value;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));}let n=Number(dur.value);if(byEnd){if(source==='switch'&&start.value&&n>0)end.value=hhmm((minutes(start.value)+n)%1440);n=endDuration(start.value,end.value);if(n!==null)dur.value=n;summary.textContent=n===null?'Choose a start and a different end time.':`${n} min${minutes(end.value)<minutes(start.value)?' · ends next day':''}`;}else{if(source==='switch'){const calc=endDuration(start.value,end.value);if(calc!==null)dur.value=calc;n=Number(dur.value)}if(start.value&&n>0){let total=minutes(start.value)+n;end.value=hhmm(total%1440);summary.textContent=`Ends ${clock(end.value)}${total>=1440?' next day':''}`;}else summary.textContent='Set a start time to preview the end.';}}for(const b of f.querySelectorAll('[data-time-mode]'))b.addEventListener('click',()=>{if(mode.value===b.dataset.timeMode)return;mode.value=b.dataset.timeMode;update('switch')});for(const el of [start,dur,end]){el.addEventListener('input',()=>update('input'));el.addEventListener('change',()=>update('input'));}update('init');}
-function formItem(f){let fd=new FormData(f),v=Object.fromEntries(fd),old=get(f.dataset.id),title=v.title.trim();if(!title)return;if(v.time&&!v.planned){toast('Choose a planned date for the time block.');return}if(v.endDate&&v.endDate<v.planned){toast('End date cannot precede start date.');return}let duration=v.durationMode==='end'?endDuration(v.time,v.endTime):Number(v.duration||30);if(!duration||duration<1||duration>1440){toast('Choose a valid duration or a different end time.');return}let existing=old?.subtasks||[],checked=fd.getAll('step');let subtasks=(v.subtasks||'').split('\n').map(s=>s.trim()).filter(Boolean).map(t=>{let prev=existing.find(s=>s.title===t);return {id:prev?.id||uid(),title:t,done:prev?checked.includes(prev.id):false}});let item={...old,id:old?.id||uid(),type:v.type,title,category:v.category,project:v.project,planned:v.planned,due:v.type==='task'?v.due||'':'',dueTime:v.type==='task'?v.dueTime||'':'',time:v.time,duration,durationMode:v.durationMode==='end'?'end':'duration',priority:v.priority||'normal',repeat:v.repeat||'none',notes:v.notes,subtasks:v.type==='task'?subtasks:[],done:v.type==='task'&&!!old?.done,endDate:v.type==='event'?(v.time?(minutes(v.time)+duration>=1440?addDays(v.planned,1):''):(v.endDate||'')):'',created:old?.created||Date.now()};item.place=v.place||'';item.eod=item.type==='task'&&!!v.eod;
+function formItem(f){let fd=new FormData(f),v=Object.fromEntries(fd),old=get(f.dataset.id),title=v.title.trim();if(!title)return;if(v.time&&!v.planned){toast('Choose a planned date for the time block.');return}if(v.endDate&&v.endDate<v.planned){toast('End date cannot precede start date.');return}let duration=v.durationMode==='end'?endDuration(v.time,v.endTime):Number(v.duration||30);if(!duration||duration<1||duration>1440){toast('Choose a valid duration or a different end time.');return}let existing=old?.subtasks||[],checked=fd.getAll('step');let subtasks=(v.subtasks||'').split('\n').map(s=>s.trim()).filter(Boolean).map(t=>{let prev=existing.find(s=>s.title===t);return {id:prev?.id||uid(),title:t,done:prev?checked.includes(prev.id):false}});let item={...old,id:old?.id||uid(),type:v.type,title,category:v.category,project:v.project,planned:v.planned,due:v.type==='task'?v.due||'':'',dueTime:v.type==='task'?v.dueTime||'':'',time:v.time,duration,durationMode:v.durationMode==='end'?'end':'duration',priority:v.priority||'normal',repeat:v.repeat||'none',notes:v.notes,subtasks:v.type==='task'?subtasks:[],done:v.type==='task'&&!!old?.done,endDate:v.type==='event'?(v.time?(minutes(v.time)+duration>=1440?addDays(v.planned,1):''):(v.endDate||'')):'',created:old?.created||Date.now()};item.place=v.place||'';if(item.type==='task'){item.flexible=!!v.flexible;if(old?.goalKind)item.smartLocked=!v.flexible;}item.eod=item.type==='task'&&!!v.eod;
 if(item.eod){item.due=item.due||item.planned||selected;item.dueTime='23:59'}
 let batch;try{batch=scheduleBlocks(item,v.blockRule,v.until)}catch(err){toast(err.message);return}
 if(old)state.items=state.items.map(x=>x.id===old.id?item:x);else state.items.push(...batch);commit(old?'Saved changes':batch.length>1?batch.length+' blocks scheduled':'Added to your day');closeSheet()}
@@ -596,7 +598,7 @@ function bedtimePlan(items,now,delay,hours,leave,p,workId){
   if(c.part==='work')return fail('Check the after-work timing of '+x.title+' first.')
   const options=planner.plan(locked,params,ready).slots
   const pick=options[0]
-  if(!pick)return fail('No safe space for '+x.title+' before departure. Shorten it or move it to another day.')
+  if(!pick){add.push({...x,planned:date,time:'',endDate:'',flexible:true});info.push(x.title+' could not fit before departure. Kept on your task list with its deadline; use Smart week to find another slot.');continue}
   const task={...x,planned:pick.planned,time:pick.time,endDate:pick.endDate}
   add.push(task);locked.push(task)
   info.push(x.title+' · '+clock(x.time)+' → '+clock(pick.time))
@@ -606,6 +608,338 @@ function bedtimePlan(items,now,delay,hours,leave,p,workId){
   }
  }
  return {info,items:[...items.filter(x=>!remove.has(x.id)),...add],date}
+}
+
+// Goal-driven, local weekly scheduling. No network or changes until Apply.
+const smartWeekDefaults=()=>({gymTarget:3,gymMin:2,footballTarget:2,gymMinutes:60,footballMinutes:90,mobilityMinutes:45,includeTasks:true,footballDays:[],footballPlace:'football-field',soreDate:''});
+const smartRoutine=()=>({shower:20,meal:25,gap:10,unionWalk:15,gymWalk:15,ready:45,prep:0,after:0,buffer:5,transport:'auto',bed:'23:00',hours:8,wind:15,commute:45,travel:15,...state.settings.routine});
+const mondayOf=d=>addDays(d,-((parseDate(d).getDay()+6)%7));
+const WEEKDAY=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const goalKind=x=>x.goalKind||(!x.planKind&&(/\b(football|soccer)\b/i.test(x.title)?'football':/\b(mobility|sunday reset|stretching)\b/i.test(x.title)?'mobility':x.place==='gym'||/^(gym|workout [abc]|full.body [abc])\b/i.test(x.title)?'gym':''));
+const weekWhen=(d,t)=>fmt(d,{weekday:'short',month:'short',day:'numeric'})+(t?' · '+clock(t):'');
+const workoutNotes={
+ A:'Full body A · Squat 3×5–6; incline bench 3×5–8; wide-grip lat pulldown 3×8–10; Romanian deadlift 3×8–10; lateral raise 3×12–15; hammer curl 3×8–12; skull crusher 3×8–12; Swiss ball crunch 3×10–15.',
+ B:'Full body B · Barbell row 3×5–6; military press 3×5–6; goblet squat 3×8–10; cable fly 3×10–12; lying leg curl 3×10–12; deficit push-up 2 sets; inverted row 2 sets; hanging knee raise 3×10–12; prone cobra 3×30–45 sec.',
+ C:'Full body C · DB bench 3×6–8; close-grip cable row 3×6–8; walking lunges 3×8–10 per leg; cable lateral raise 3×12–15; lying leg curl 3×8–12; calf raise 3×12–15; EZ-bar curl 3×8–10; dips 3×8–10; Swiss ball crunch 3×10–15.'
+};
+const mobilityNotes='Sunday Reset · 5 min easy walk; foam roll quads, hamstrings and calves; 90/90 hip switches, world’s greatest stretch, couch stretch, supported deep squat and adductor rockbacks; cat-cow, open-book rotations, wall angels, prone cobra, comfortable dead hang; finish with chest opener and child’s pose. Mild tension, never pain; no heavy lifting.';
+function weekRequest(text,now,base){
+ const q=text.toLowerCase().replace(/\./g,'').replace(/’/g,"'"),football=/\b(football|soccer)\b/.test(q),sore=/\b(sore|soreness|fatigue|exhausted|tired legs|legs hurt)\b/.test(q);
+ if(!football&&!sore&&!/\b(plan (?:my |the )?week|weekly (?:plan|goals)|(?:rearrange|replan|schedule) (?:my )?(?:training|workouts|gym (?:week|sessions)))\b/.test(q))return null;
+ const todayKey=dateKey(now),cancel=/cancel|not playing|not play|skip|can't play|cannot play/.test(q),dates=[];
+ let week=base||mondayOf(todayKey),found=false;
+ const relative=q.match(/\b(today|tomorrow)\b/),hasWeekday=/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/.test(q);
+ if(relative&&football&&!hasWeekday){let d=addDays(todayKey,relative[1]==='tomorrow'?1:0);week=mondayOf(d);dates.push({date:d,time:'',preferred:/evening|tonight/.test(q)?'18:00':/morning/.test(q)?'10:00':'17:00'});found=true}
+ const timeIn=s=>{const m=s.match(/(?:\bat\s+|\bfrom\s+)?(\d{1,2})(?::(\d{2}))?\s*([ap]m)\b/);if(!m||+m[1]<1||+m[1]>12||+(m[2]||0)>59)return '';return hhmm((+m[1]%12+(m[3]==='pm'?12:0))*60+Number(m[2]||0))};
+ if(relative&&football&&!hasWeekday){dates[0].time=timeIn(q)}
+ if(football){
+  const matches=[...q.matchAll(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/g)];
+  if(matches.length){found=true;const nowWeek=mondayOf(todayKey);week=/next week/.test(q)?addDays(nowWeek,7):base||nowWeek;
+   if(!/this week|next week/.test(q)&&matches.every(m=>addDays(week,WEEKDAY.findIndex(d=>d.toLowerCase()===m[1]))<todayKey))week=addDays(week,7);
+   for(let i=0;i<matches.length;i++){let m=matches[i],ds=WEEKDAY.findIndex(d=>d.toLowerCase()===m[1]),part=q.slice(m.index,matches[i+1]?.index??q.length);dates.push({date:addDays(week,ds),time:timeIn(part),preferred:/morning/.test(part)?'10:00':/afternoon/.test(part)?'15:00':'18:00'})}
+  }
+ }
+ if(sore&&!football&&relative){week=mondayOf(addDays(todayKey,relative[1]==='tomorrow'?1:0))}
+ return {week,football,dates,found,cancel,replace:football&&dates.length>1&&!cancel,soreDate:sore?addDays(todayKey,relative?.[1]==='tomorrow'?1:0):'',gymTarget:/\b(?:two|2)\s+(?:gym|workout|lifting)/.test(q)?2:/\b(?:three|3)\s+(?:gym|workout|lifting)/.test(q)?3:null};
+}
+function buildSmartWeek(items,p,now){
+ const week=p.week,weekEnd=addDays(week,7),delta=d=>Math.round((Date.parse(d)-Date.parse(week))/86400000)*1440;
+ const dot=d=>delta(d)/1440;
+ const at=n=>({planned:addDays(week,Math.floor(n/1440)),time:hhmm(((n%1440)+1440)%1440)});
+ const current=delta(dateKey(now))+now.getHours()*60+now.getMinutes()+Number(now.getSeconds()>0),todayN=dot(dateKey(now)),ceil5=n=>Math.ceil(n/5)*5;
+ const route=(a,b)=>Math.max(0,Number(travel.route(p.book,a,b,p).min)||0),place=x=>x.place||travel.infer(x.title,p.book.names)||(x.category&&x.category===p.workId?'work':'home');
+ const health=p.healthId||'',warnings=[],moves=[],additions=[],busy=[],sleepRisk=new Set();
+ const workId=p.workId||'',startTime=minutes(p.start||'08:00'),endTime=minutes(p.end||'21:00'),gap=Math.max(0,p.gap??10);
+ const start=x=>delta(x.planned)+minutes(x.time||'00:00'),end=x=>x.time?start(x)+(+x.duration||30):delta(addDays(x.endDate||x.planned,1));
+ const inWeek=x=>x.planned&&x.planned>=week&&x.planned<weekEnd;
+ const managed=x=>x.smartWeek===week&&!x.smartLocked;
+ const overlap=(a,b,bs=busy)=>bs.some(z=>a<z.b&&b>z.a);
+ function occupy(a,b,tag,id){if(b>a)busy.push({a,b,tag,id})}
+ const ids=new Set();
+ // Keep completed, fixed, imported and in-progress blocks. Only move opted-in tasks;
+ // managed missed goals can be rescheduled without duplicating old attempts.
+ const movable=items.filter(x=>{
+  if(x.done||x.source||x.planKind||x.smartLocked||x.type!=='task'||goalKind(x)||!p.includeTasks)return false;
+  if(x.time&&x.planned&&start(x)<current)return false;
+  const eligible=x.flexible===true||!x.time;
+  if(!eligible||x.planned&&x.planned>=weekEnd)return false;
+  return inWeek(x)||x.due&&x.due<weekEnd||x.planned&&x.planned<week&&x.flexible===true;
+ });
+ const movingGym=items.filter(x=>!x.done&&!x.source&&!x.smartLocked&&!x.planKind&&goalKind(x)==='gym'&&inWeek(x)&&x.type==='task'&&x.flexible===true&&(!x.time||start(x)>=current)&&!managed(x));
+ const replaceGoals=items.filter(x=>managed(x)&&!x.done&&!x.planKind&&goalKind(x)&&(!x.time||start(x)>=current||end(x)<=current&&x.type==='task')&&!(x.footballExact&&start(x)>=current&&(p.footballDays||[]).some(d=>d.date===x.planned&&d.time===x.time)));
+ for(const x of [...movable,...movingGym,...replaceGoals])ids.add(x.id);
+ // Old future weekly routines can be rebuilt, but preserve elapsed or user-locked routine time.
+ const removed=new Set(items.filter(x=>ids.has(x.id)||x.tripFor&&ids.has(x.tripFor)||managed(x)&&x.planKind&&!x.tripFor&&start(x)>=current).map(x=>x.id));
+ const fixed=items.filter(x=>!removed.has(x.id));
+ const existing=fixed.filter(x=>!x.planKind&&goalKind(x)&&x.planned&&(x.time||x.done)&&(!x.done?x.type==='event'||start(x)>=current:true));
+ const fixedTimed=fixed.filter(x=>x.planned&&(x.time||x.type==='event')&&(!x.done||x.time&&end(x)>current));
+ for(const x of fixedTimed)occupy(start(x),end(x),x.planKind||'fixed',x.id);
+ const block=(title,a,b,kind,loc='home',tripFor='')=>({...at(a),id:uid(),title,type:'event',duration:b-a,endDate:at(a).planned!==at(b).planned?at(b).planned:'',place:loc,planKind:kind,smartWeek:week,tripFor,category:kind==='sleep'?health:'',project:'',priority:'normal',due:'',dueTime:'',notes:'',subtasks:[],repeat:'none',done:false,created:+now});
+ const reserve=(title,a,b,kind,loc='home',tripFor='',persist=true)=>{
+  if(b<=a)return;occupy(a,b,kind,tripFor);
+  if(persist&&a>=current&&a<10080&&b>0)additions.push(block(title,a,b,kind,loc,tripFor));
+ };
+ const overlapsFixed=(a,b)=>fixedTimed.some(x=>a<end(x)&&b>start(x));
+ const work=fixedTimed.filter(x=>!x.planKind&&x.time&&x.type==='event'&&(x.category===workId&&!!workId||['work','driveWork','union'].includes(place(x))));
+ // Work departure is hard. The return home also occupies background time.
+ for(const x of work){
+  const a=start(x),b=end(x),loc=place(x),before=route('home',loc)+(p.buffer||0),after=route(loc,'home');
+  if(b<0||a>=10080)continue;
+  for(const [title,l,r,k,dest] of [['Leave for work',a-before,a,'outbound',loc],['Commute home',b,b+after,'commute','home']]){
+   if(r<=l||r<=current)continue;
+   const already=fixedTimed.some(y=>y.planKind&&start(y)<=l&&end(y)>=r);
+   if(!already){let conflict=overlapsFixed(l,r);reserve(title,l,r,k,dest,'',!conflict);if(conflict&&l>=current)warnings.push('Travel around '+x.title+' overlaps an existing commitment on '+fmt(x.planned,{weekday:'short',month:'short',day:'numeric'})+'. Check the route.')}
+  }
+ }
+ // Sleep is a hard reservation, not a preference. Respect actual existing sleep (including bedtime replans).
+ const nights=fixedTimed.filter(x=>x.planKind==='sleep'||/^sleep$/i.test(x.title));
+ for(let i=0;i<7;i++){
+  const wakeDay=1440*i;if(wakeDay+1440<=current)continue;
+  let s=wakeDay+minutes(p.bed||'23:00')-(minutes(p.bed||'23:00')>=720?1440:0);
+  const old=nights.find(x=>end(x)>wakeDay&&end(x)<wakeDay+1000&&start(x)<wakeDay+480);
+  let e;
+  if(old){s=start(old);e=end(old);if(e-s<(p.hours||8)*60){sleepRisk.add(i);warnings.push(WEEKDAY[i]+': recorded sleep is shorter than your goal. No heavy gym session planned.');}}
+  else{
+   for(const x of fixedTimed.filter(x=>!x.planKind&&x.time&&start(x)<wakeDay+360&&end(x)>s-180).sort((a,b)=>end(a)-end(b))){
+    if(start(x)<s+240)s=Math.max(s,end(x)+route(place(x),'home')+(p.wind||0));
+   }
+   if(i===todayN&&current>0&&current<wakeDay+360&&s<current)s=current+(p.wind||0);
+   e=s+(p.hours||8)*60;
+   if(e>current&&overlapsFixed(s,e)){
+    sleepRisk.add(i);warnings.push(WEEKDAY[i]+': eight hours of sleep conflict with a fixed commitment. Review bedtime or that commitment; no demanding workout planned.');
+    reserve('Protected sleep window',s,e,'sleep','home','',false);
+   }else if(e>current){reserve('Sleep',s,e,'sleep','home','',s>=current);}
+  }
+  const readyEnd=e+(p.ready||45);
+  if(readyEnd>current&&!fixedTimed.some(x=>x.planKind==='ready'&&start(x)<=e&&end(x)>=readyEnd))reserve('Wake up & get ready',e,readyEnd,'ready','home','',!overlapsFixed(e,readyEnd));
+ }
+ // Allow a safe estimate of travel from/to scheduled locations. Existing trip reservations take precedence.
+ for(const x of fixedTimed.filter(x=>!x.planKind&&x.time&&!work.includes(x)&&place(x)!=='home'&&!nights.includes(x))){
+  let a=start(x),b=end(x),loc=place(x);
+  if(b<=current||a>=10080||fixedTimed.some(y=>y.tripFor===x.id))continue;
+  const before=route('home',loc)+(p.buffer||0),after=route(loc,'home');
+  const reset=goalKind(x)==='gym'||goalKind(x)==='football'?(p.shower||0)+(p.meal||0):0;
+  reserve('Travel to '+x.title,a-before,a,'trip',loc,x.id,!overlapsFixed(a-before,a));
+  reserve('Return home',b,b+after,'trip','home',x.id,!overlapsFixed(b,b+after));
+  reserve('Shower & meal',b+after,b+after+reset,'recovery','home',x.id,!overlapsFixed(b+after,b+after+reset));
+ }
+ function candidate(i,duration,loc,opts={},bs=busy){
+  if(i<0||i>6)return null;
+  const pStart=Math.max(opts.exact?0:startTime,opts.part==='afternoon'?720:opts.part==='evening'?1020:0,opts.notBefore?minutes(opts.notBefore):0);
+  const pEnd=Math.min(opts.exact?1440:endTime,opts.part==='morning'?720:opts.part==='afternoon'?1020:1440,opts.by?minutes(opts.by):1440,opts.limit||1440);
+  const startOfDay=i*1440,low=startOfDay+pStart,high=startOfDay+pEnd;
+  const inTrip=route('home',loc),outTrip=route(loc,'home'),arrive=inTrip?(p.buffer||0):0,prep=opts.kind==='task'?(p.prep||0):0;
+  const recovery=opts.kind==='gym'||opts.kind==='football'||opts.kind==='mobility'&&loc!=='home'?((p.shower||0)+(p.meal||0)):0;
+  const before=inTrip+arrive+prep,after=outTrip+recovery+(opts.kind==='task'?(p.after||0):0);
+  const hardDeadline=opts.deadline??Infinity;
+  const choices=opts.exact?[startOfDay+minutes(opts.exact)]:Array.from({length:Math.max(0,Math.floor((high-ceil5(Math.max(low,current+before)))/5)+1)},(_,k)=>ceil5(Math.max(low,current+before))+5*k);
+  let best=null;
+  for(const a of choices){
+   const b=a+duration,l=a-before,r=b+after;
+   if(a<low||l<Math.max(current,startOfDay)||b>hardDeadline||r>high||overlap(l,r,bs))continue;
+   if(bs.some(z=>z.b<=l&&l-z.b<gap&&!['ready','commute','trip','recovery','meal','shower'].includes(z.tag)||z.a>=r&&z.a-r<gap))continue;
+   if(opts.part==='before'&&!work.some(x=>start(x)>=r&&start(x)<startOfDay+1440)||opts.part==='work'&&!work.some(x=>end(x)<=l&&end(x)>=startOfDay))continue;
+   if(opts.afterGym&&!bs.some(z=>z.tag==='gym'&&z.b<=l&&z.b>=startOfDay)&&!existing.some(x=>goalKind(x)==='gym'&&dot(x.planned)===i&&end(x)<=l))continue;
+   const score=opts.preferred?Math.abs(a-startOfDay-minutes(opts.preferred)):a-startOfDay;
+   if(!best||score<best.score)best={i,a,b,l,r,inTrip,outTrip,arrive,prep,recovery,after,loc,score,kind:opts.kind};
+  }
+  return best;
+ }
+ const future=(i)=>i>=Math.max(0,todayN)&&i<7;
+ const existingDays=k=>existing.filter(x=>goalKind(x)===k&&inWeek(x)).map(x=>dot(x.planned));
+ const fitnessDays=k=>existing.filter(x=>goalKind(x)===k).map(x=>dot(x.planned));
+ const gymDays=fitnessDays('gym'),footballDays=fitnessDays('football'),newGym=[],newFootball=[],newMobility=[];
+ for(const x of existing.filter(x=>goalKind(x)==='football'&&inWeek(x))){if(x.smartLocked&&!(p.footballDays||[]).some(d=>d.date===x.planned))warnings.push('Football on '+fmt(x.planned,{weekday:'long'})+' is locked. Edit or remove that calendar item directly to cancel.');if(x.planned===p.soreDate)warnings.push('Football on '+fmt(x.planned,{weekday:'long'})+' coincides with your recovery day. Consider skipping or taking it easy.')}
+ const durationFor=x=>Math.max(5,Math.min(720,Number(x.duration)||30));
+ const taskDue=x=>x.due?delta(x.due)+minutes(x.dueTime||'23:59'):Infinity;
+ const taskOptions=x=>({...x.constraints,kind:'task',deadline:taskDue(x)<current?Infinity:taskDue(x)});
+ const rank=x=>[x.due&&taskDue(x)<current?0:x.priority==='high'?1:x.due?2:3,taskDue(x),x.planned||'9999'];
+ const taskSort=(a,b)=>{let x=rank(a),y=rank(b);return x[0]-y[0]||x[1]-y[1]||String(x[2]).localeCompare(String(y[2]))};
+ const taskPending=[];
+ function addActivity(x,c,kind,opts={}){
+  const old=x||{},id=old.id||uid(),time=at(c.a),title=opts.title||old.title,oldDate=old.planned,oldTime=old.time;
+  const obj={id,type:'task',category:kind==='task'?old.category||'':health,project:'',priority:'normal',due:'',dueTime:'',notes:'',subtasks:[],repeat:'none',done:false,created:+now,...old,...time,time:time.time,title,duration:c.b-c.a,endDate:'',place:c.loc,flexible:kind==='football'?!!opts.flexible:true,smartWeek:week,...(kind==='task'?{}:{goalKind:kind}),...(opts.extra||{})};
+  if(kind==='task')obj.flexible=true;
+  additions.push(obj);occupy(c.l,c.r,kind,id);
+  const add=(title,a,b,k,loc)=>{if(b>a)additions.push(block(title,a,b,k,loc,id))};
+  add('Prepare',c.l,c.l+c.prep,'prep','home');add('Travel to '+title,c.l+c.prep,c.a-c.arrive,'trip',c.loc);
+  add('Arrive & settle in',c.a-c.arrive,c.a,'buffer',c.loc);const wrap=kind==='task'?(p.after||0):0;
+  add('Wrap up',c.b,c.b+wrap,'wrap',c.loc);add('Return home',c.b+wrap,c.b+wrap+c.outTrip,'trip','home');
+  if(c.recovery){const t=c.b+wrap+c.outTrip,shower=Math.min(c.recovery,p.shower||0);add('Shower',t,t+shower,'shower','home');add('Eat',t+shower,t+c.recovery,'meal','home')}
+  if(old.id&&oldDate&&oldTime&&(oldDate!==obj.planned||oldTime!==obj.time))moves.push({title,from:weekWhen(oldDate,oldTime),to:weekWhen(obj.planned,obj.time)});
+  return obj;
+ }
+ // Real football requests get first claim after fixed work/sleep—times entered by user are exact.
+ for(const d of (p.footballDays||[]).sort((a,b)=>a.date.localeCompare(b.date))){
+  let i=dot(d.date);if(!future(i)||footballDays.includes(i))continue;
+  const c=candidate(i,p.footballMinutes,p.footballPlace||'football-field',{kind:'football',exact:d.time,preferred:d.preferred||'18:00'});
+  if(!c){warnings.push('Football on '+WEEKDAY[i]+' does not fit'+(d.time?' at '+clock(d.time):'')+' with sleep, travel and fixed commitments. Choose another time.');continue}
+  const old=replaceGoals.find(x=>goalKind(x)==='football'&&x.planned===d.date);
+  const obj=addActivity(old,c,'football',{title:'Football',flexible:!d.time,extra:{footballExact:!!d.time,notes:'Football · your cardio session. Confirm the actual time with friends; keep recovery and travel time free.'}});
+  footballDays.push(i);newFootball.push(obj);if(d.date===p.soreDate)warnings.push('Football is on your recovery day. Check how your legs feel before playing.');
+ }
+ function scheduleTask(x){
+  const options=taskOptions(x),loc=place(x),suggestions=[];
+  for(let i=Math.max(0,todayN);i<7;i++){const c=candidate(i,durationFor(x),loc,options);if(c)suggestions.push(c)}
+  if(x.planned)suggestions.sort((a,b)=>Math.abs(a.i-dot(x.planned))-Math.abs(b.i-dot(x.planned))||a.a-b.a);
+  const c=suggestions[0];
+  if(c){addActivity(x,c,'task');if(taskDue(x)<current)warnings.push(x.title+' is already overdue; scheduled without changing its deadline.');return true}
+  // Keep the original item and deadline; untime displaced flexible blocks, do not lose it.
+  const retained={...x,time:'',planned:x.planned||'',endDate:''};additions.push(retained);taskPending.push(x.title);
+  return false;
+ }
+ const sorted=movable.slice().sort(taskSort);
+ const priority=sorted.filter(x=>!x.constraints?.afterGym&&(x.priority==='high'||x.due&&taskDue(x)<=current+2880));
+ for(const x of priority)scheduleTask(x);
+ // Evaluate all usable gym-day subsets, not a fixed recurring calendar. Football days stay separate.
+ const available=[];
+ for(let i=0;i<5;i++){
+  if(!future(i)||gymDays.includes(i)||footballDays.includes(i)||sleepRisk.has(i)||p.soreDate===addDays(week,i))continue;
+  const c=candidate(i,p.gymMinutes,'gym',{kind:'gym',limit:i===3?900:1440,preferred:'11:00'});
+  if(c)available.push(c);
+ }
+ const baseCount=existingDays('gym').length,need=Math.max(0,p.gymTarget-baseCount),minNeed=Math.max(0,p.gymMin-baseCount);
+ let best={cs:[],score:-Infinity};
+ for(let mask=0;mask<1<<available.length;mask++){
+  const cs=available.filter((_,j)=>mask>>j&1);if(cs.length>need)continue;
+  const all=[...new Set([...gymDays,...cs.map(c=>c.i)])].sort((a,b)=>a-b);
+  if(cs.some(c=>all.includes(c.i-1)&&all.includes(c.i+1)))continue;
+  let score=cs.length*1000;
+  for(const c of cs){
+   if(all.includes(c.i-1)||all.includes(c.i+1))score-=140;
+   if(footballDays.includes(c.i-1))score-=85;
+   if(footballDays.includes(c.i+1))score-=55;
+   if(c.i===3)score-=20;
+   score-=c.score/120;
+  }
+  // During back-to-back football or accumulated consecutive lifting, prefer a good two-session week over a forced third.
+  const footballBackToBack=footballDays.some(d=>footballDays.includes(d+1));
+  if(cs.length>minNeed&&((footballBackToBack&&cs.some(c=>all.includes(c.i-1)||all.includes(c.i+1)))||cs.length>=3&&cs.every(c=>all.includes(c.i-1)||all.includes(c.i+1))))score-=1200;
+  if(score>best.score)best={cs,score};
+ }
+ // Rotation is based on actual completed workouts, not the day of week or a missed block.
+ const hist=items.filter(x=>x.done&&goalKind(x)==='gym').sort((a,b)=>String(a.completedOn||a.planned).localeCompare(String(b.completedOn||b.planned))||String(a.time).localeCompare(String(b.time)));
+ let rotation=0;
+ for(const x of hist){const letter=x.workout||x.title.match(/workout\s*([ABC])\b/i)?.[1]?.toUpperCase();rotation=letter?'ABC'.indexOf(letter)+1:rotation+1;rotation%=3}
+ const gymPool=[...movingGym,...replaceGoals.filter(x=>goalKind(x)==='gym')];
+ let usedGym=new Set();
+ for(const c of best.cs.sort((a,b)=>a.i-b.i)){
+  const adjacent=footballDays.includes(c.i-1)||footballDays.includes(c.i+1)||gymDays.includes(c.i-1)||best.cs.some(o=>o.i===c.i-1||o.i===c.i+1)||p.soreDate===addDays(week,c.i-1);
+  const letter='ABC'[rotation++%3],old=gymPool.find(x=>!usedGym.has(x.id)&&x.planned===addDays(week,c.i))||gymPool.find(x=>!usedGym.has(x.id));
+  if(old)usedGym.add(old.id);
+  const obj=addActivity(old,c,'gym',{title:'Gym · Workout '+letter,extra:{workout:letter,intensity:adjacent?'moderate':'normal',notes:workoutNotes[letter]+'\n\n'+(old&&!old.goalKind&&old.notes?old.notes+'\n\n':'')+(adjacent?'Recovery-aware day: reduce leg intensity or sets; do not lift to failure. ':'')+'If returning after a break, begin with two working sets and keep 1–2 good reps in reserve.'}});
+  gymDays.push(c.i);newGym.push(obj);
+ }
+ // Preserve user-created flexible gym tasks that did not fit. Do not silently delete them.
+ for(const x of movingGym.filter(x=>!usedGym.has(x.id)))additions.push({...x,time:'',planned:x.planned||'',endDate:''});
+ const mobilityExisting=existingDays('mobility').includes(6);
+ if(!mobilityExisting&&future(6)){
+  const c=candidate(6,p.mobilityMinutes,'gym',{kind:'mobility',limit:900,preferred:'11:00'})||candidate(6,p.mobilityMinutes,'home',{kind:'mobility',limit:900,preferred:'11:00'});
+  if(c){const old=replaceGoals.find(x=>goalKind(x)==='mobility');newMobility.push(addActivity(old,c,'mobility',{title:'Sunday Reset · Mobility',extra:{notes:mobilityNotes,intensity:'light'}}))}
+  else warnings.push('Sunday mobility could not fit before 3 PM. Try a shorter reset around work.');
+ }
+ for(const x of sorted.filter(x=>!priority.includes(x)))scheduleTask(x);
+ if(taskPending.length)warnings.push('No safe slot found for: '+taskPending.join(', ')+'. They remain on your task list with original deadlines.');
+ const gymCount=baseCount+newGym.length,footballCount=existingDays('football').length+newFootball.length;
+ if(gymCount<p.gymMin)warnings.push('Only '+gymCount+' of '+p.gymMin+' minimum gym sessions fit. Work, sleep, and recovery come first.');
+ else if(gymCount<p.gymTarget)warnings.push(gymCount+' gym sessions are a good week; the third would be too crowded or recovery-limited.');
+ if(footballCount<p.footballTarget)warnings.push('Football: '+footballCount+' of '+p.footballTarget+' planned. Choose another day when you know your friends’ plans; no match is invented.');
+ const result=[...fixed,...additions],visible=additions.filter(x=>!x.planKind&&x.time);
+ return {items:result,visible,moves,warnings,gymCount,footballCount,mobilityCount:Number(mobilityExisting)+newMobility.length,background:additions.filter(x=>x.planKind),newGym,newFootball,removed:removed.size,unscheduled:taskPending};
+}
+
+function smartWeek(requestText=''){
+ const now=new Date(),tod=dateKey(now),base=selected>=tod?mondayOf(selected):mondayOf(tod);
+ let week=base;if(parseDate(tod).getDay()===0&&selected===tod&&!/\b(today|sore)\b/i.test(requestText))week=addDays(base,7);
+ const saved={...smartWeekDefaults(),...state.settings.smartWeek},book=travel.book(),routine=smartRoutine();
+ book.names={...book.names,'football-field':'Football field (use usual trip estimate)'};
+ const byWeek={...(saved.byWeek||{})};
+ let selectedDays=[];
+ const readStored=()=>{selectedDays=(byWeek[week]||state.items.filter(x=>x.smartWeek===week&&goalKind(x)==='football'&&!x.planKind&&!x.done).map(x=>({date:x.planned,time:x.footballExact?x.time:'',preferred:x.time||'18:00'}))).map(x=>({...x}))};
+ readStored();
+ const parsed=requestText?weekRequest(requestText,now,week):null;
+ if(parsed){week=parsed.week;readStored()}
+ let target=parsed?.gymTarget||saved.gymTarget,minimum=Math.min(target,saved.gymMin),footballTarget=saved.footballTarget,gymMin=saved.gymMinutes,footballMin=saved.footballMinutes,mobilityMin=saved.mobilityMinutes,includeTasks=saved.includeTasks,footballPlace=book.names[saved.footballPlace]?saved.footballPlace:'football-field',soreDate=parsed?.soreDate||saved.soreDate||'',understood='';
+ function mergeRequest(r){
+  if(!r)return 'Try “Football Monday and Thursday”, “Football tomorrow at 7 pm”, “Football cancelled Tuesday”, or “My legs are sore today”. You can still set any activity manually.';
+  if(r.week!==week){week=r.week;readStored()}
+  if(r.gymTarget){target=r.gymTarget;minimum=Math.min(minimum,target)}
+  if(r.soreDate)soreDate=r.soreDate;
+  if(r.football&&r.found){
+   if(r.replace)selectedDays=[];
+   for(const d of r.dates){selectedDays=selectedDays.filter(x=>x.date!==d.date);if(!r.cancel)selectedDays.push(d)}
+  }
+  return [r.football?(r.found?(r.cancel?'Removed ':'Football selected: ')+r.dates.map(d=>fmt(d.date,{weekday:'short',month:'short',day:'numeric'})+(d.time?' at '+clock(d.time):' (find a slot)')).join(', '):'Choose the football days below; no match time was assumed.'):'',r.soreDate?'Recovery priority on '+fmt(r.soreDate)+'.':'',r.gymTarget?'Gym target: '+r.gymTarget+'.':''].filter(Boolean).join(' ')||'Review your weekly goals below.';
+ }
+ if(parsed)understood=mergeRequest(parsed);
+ openSheet('Smart week',`<form id="weekForm" class="stack">
+ <div class="talkBox week-intro"><h3>Goals, not rigid appointments</h3><p class="muted">Work and other fixed events stay put. The planner protects sleep, travel, getting ready, meals, showering and recovery in the background, then fits flexible goals and due tasks.</p>
+ <label for="weekAsk">Change your plans in plain English</label><textarea id="weekAsk" rows="2" placeholder="Football Monday and Thursday. My legs are sore today.">${esc(requestText)}</textarea><button type="button" class="secondary" id="weekInterpret">Use request</button><small id="weekHeard" role="status">${esc(understood||'Try “Football Monday and Thursday” or “Football cancelled Tuesday”. Use keyboard dictation on your phone.')}</small></div>
+ <div class="fields">${field('Week of (Monday)',`<input type="date" id="weekDate" required value="${week}" min="${mondayOf(tod)}">`)}${field('Strength goal',`<select id="weekTarget"><option value="2" ${target===2?'selected':''}>2 sessions</option><option value="3" ${target===3?'selected':''}>3 sessions</option></select>`)}</div>
+ <div class="week-goal-summary"><span>🏋️ Full body A → B → C</span><span>🌙 ${routine.hours}h sleep</span><span>🧘 Sunday reset</span><span>Saturday off</span></div>
+ <div class="talkBox"><h3>Football this week</h3><p class="muted">Pick days. Add a time if you know it; otherwise WhatADay proposes an available slot. It won't assume you're playing just to hit a target.</p>
+ <div id="footballDays" class="week-days"></div>
+ ${field('Football location',`<select id="footballPlace">${opts(Object.entries(book.names),footballPlace)}</select>`)}
+ <small>Unknown locations use your saved travel estimate; exact pins stay on this device.</small></div>
+ <div class="talkBox"><h3>Recovery</h3><p class="muted">No heavy lifting on football days. If you lift near a match, the routine will be moderate for your legs.</p>${field('Sore or exhausted on (optional)',`<input type="date" id="soreDate" value="${esc(soreDate)}">`)}<small>Skip demanding training that day; adjust lower-body intensity on the next day.</small></div>
+ <label class="settingsrow"><span><strong>Make time for tasks</strong><br><small>Open dated/deadline tasks and flexible time blocks. Existing fixed events and deadlines are preserved.</small></span><input type="checkbox" id="weekTasks" ${includeTasks?'checked':''}></label>
+ <details><summary>Weekly goals & durations</summary><div class="fields">
+ ${field('Minimum strength sessions',`<input type="number" id="weekMin" min="1" max="3" value="${minimum}">`)}
+ ${field('Football goal',`<input type="number" id="weekFootballTarget" min="0" max="4" value="${footballTarget}">`)}
+ ${field('Gym minutes',`<input type="number" id="weekGymMin" min="30" max="120" value="${gymMin}">`)}
+ ${field('Football minutes',`<input type="number" id="weekFootballMin" min="30" max="180" value="${footballMin}">`)}
+ ${field('Sunday mobility minutes',`<input type="number" id="weekMobilityMin" min="15" max="90" value="${mobilityMin}">`)}
+ </div><small>Thursday strength and Sunday mobility finish before 3 PM. Change commute and daily routines under Plan my time.</small></details>
+ <button type="submit" class="primary">Preview my week</button></form><div id="weekResult" class="stack" aria-live="polite"></div>`);
+ const f=$('#weekForm'),days=$('#footballDays'),out=$('#weekResult'),fieldVal=id=>$('#'+id).value;
+ function paintDays(){
+  days.innerHTML=WEEKDAY.map((name,i)=>{const d=addDays(week,i),selected=selectedDays.find(a=>a.date===d);
+    return `<div class="week-day ${selected?'picked':''}"><label><input type="checkbox" data-foot-day="${d}" ${selected?'checked':''}><span><strong>${name}</strong><small>${fmt(d)}</small></span></label>${selected?`<label class="week-time">Kickoff (optional)<input type="time" data-foot-time="${d}" value="${esc(selected.time||'')}"></label>`:''}</div>`;
+  }).join('');
+ }
+ function keepFields(){target=+fieldVal('weekTarget');minimum=Math.min(target,+fieldVal('weekMin'));footballTarget=+fieldVal('weekFootballTarget');gymMin=+fieldVal('weekGymMin');footballMin=+fieldVal('weekFootballMin');mobilityMin=+fieldVal('weekMobilityMin');includeTasks=$('#weekTasks').checked;footballPlace=fieldVal('footballPlace');soreDate=fieldVal('soreDate')}
+ function changeWeek(d){byWeek[week]=selectedDays.map(x=>({...x}));week=mondayOf(d);readStored();$('#weekDate').value=week;paintDays();out.innerHTML=''}
+ paintDays();
+ days.addEventListener('change',e=>{
+  const d=e.target.dataset.footDay,t=e.target.dataset.footTime;
+  if(d){selectedDays=selectedDays.filter(x=>x.date!==d);if(e.target.checked)selectedDays.push({date:d,time:'',preferred:'18:00'});paintDays()}
+  else if(t){const a=selectedDays.find(x=>x.date===t);if(a)a.time=e.target.value}
+  out.innerHTML='';
+ });
+ $('#weekDate').onchange=()=>{const d=fieldVal('weekDate');if(d)changeWeek(d)};
+ $('#weekTarget').onchange=()=>{$('#weekMin').value=Math.min(+fieldVal('weekTarget'),+fieldVal('weekMin'))};
+ $('#weekInterpret').onclick=()=>{
+  keepFields();const text=$('#weekAsk').value.trim(),r=weekRequest(text,new Date(),week);
+  byWeek[week]=selectedDays.map(x=>({...x}));$('#weekHeard').textContent=mergeRequest(r);
+  $('#weekDate').value=week;$('#weekTarget').value=target;$('#weekMin').value=minimum;$('#soreDate').value=soreDate;paintDays();out.innerHTML='';
+ };
+ f.addEventListener('input',e=>{if(e.target.id!=='weekAsk')out.innerHTML=''});
+ f.onsubmit=e=>{
+  e.preventDefault();e.stopPropagation();if(!f.reportValidity())return;keepFields();
+  if(week<mondayOf(tod)){out.textContent='Choose this week or a future week.';return}
+  const snapshot=JSON.stringify(state),captured=new Date(),p={...routine,book,week,gymTarget:target,gymMin:minimum,footballTarget,gymMinutes:gymMin,footballMinutes:footballMin,mobilityMinutes:mobilityMin,includeTasks,footballDays:selectedDays.map(x=>({...x})),footballPlace,soreDate,start:state.settings.start,end:state.settings.end,workId:state.categories.find(c=>c.name.toLowerCase()==='work')?.id||'',healthId:state.categories.find(c=>c.name.toLowerCase()==='health')?.id||''};
+  if(book.campusProfile)p.transport='auto';
+  let result;try{result=buildSmartWeek(state.items,p,captured)}catch(err){out.textContent='Could not plan this week: '+err.message;return}
+  const weekLast=addDays(week,6);const dayRows=WEEKDAY.map((label,i)=>{
+   const d=addDays(week,i),xs=result.items.filter(x=>!x.planKind&&x.planned===d&&x.time).sort((a,b)=>a.time.localeCompare(b.time));
+   return `<div class="week-result-day"><h4>${label} <small>${fmt(d)}</small></h4>${xs.length?xs.map(x=>`<div class="week-result-line"><span>${clock(x.time)} · ${esc(x.title)} ${x.done?'✓':''}</span>${x.intensity==='moderate'?'<small class="week-badge">Lighter legs</small>':x.smartWeek===week&&!x.done?(x.footballExact||x.smartLocked?'<small class="week-badge">Fixed time</small>':'<small class="week-badge">Flexible plan</small>'):''}</div>`).join(''):'<p class="muted">Open day</p>'}</div>`;
+  }).join('');
+  out.innerHTML=`<section class="talkBox"><h3>Proposed week · ${fmt(week)} – ${fmt(weekLast)}</h3><div class="week-goal-summary"><span>🏋️ ${result.gymCount}/${target} strength</span><span>⚽ ${result.footballCount}/${footballTarget} football</span><span>🧘 ${result.mobilityCount? 'Reset planned':'Reset not placed'}</span></div>
+  <p class="muted">Fixed events stay. Any flexible task that cannot fit remains on your list; deadlines are unchanged.</p>${dayRows}
+  ${result.moves.length?`<details><summary>${result.moves.length} moved activities</summary>${result.moves.map(x=>`<div class="planLine"><strong>${esc(x.title)}</strong><small>${esc(x.from)} → ${esc(x.to)}</small></div>`).join('')}</details>`:''}
+  ${result.background.length?`<details><summary>${result.background.length} background reservations (kept off your daily list)</summary>${result.background.map(x=>`<div class="planLine"><strong>${esc(x.title)}</strong><small>${weekWhen(x.planned,x.time)} · ${x.duration} min</small></div>`).join('')}</details>`:''}
+  ${result.warnings.map(w=>`<div class="notice">${esc(w)}</div>`).join('')}<button type="button" class="primary" id="applySmartWeek">Apply weekly plan</button></section>`;
+  $('#applySmartWeek').onclick=()=>{
+   if(snapshot!==JSON.stringify(state)||Date.now()-captured.getTime()>600000){out.innerHTML='<p class="notice">Your calendar or time changed. Preview again.</p>';return}
+   byWeek[week]=selectedDays.map(x=>({...x}));
+   // Bound old preference history while preserving completed workout records in the calendar.
+   const footballByWeek=Object.fromEntries(Object.entries(byWeek).filter(([d])=>d>=addDays(tod,-42)&&d<addDays(tod,365)));
+   state.items=result.items;state.settings.smartWeek={...saved,gymTarget:target,gymMin:minimum,footballTarget,gymMinutes:gymMin,footballMinutes:footballMin,mobilityMinutes:mobilityMin,includeTasks,footballPlace,soreDate,byWeek:footballByWeek};
+   selected=week<tod?tod:week;month=selected.slice(0,7);page='calendar';calMode='day';closeSheet();commit('Weekly plan updated');
+  };
+  out.scrollIntoView({block:'nearest'});
+ };
+ if(requestText&&parsed)f.requestSubmit();
 }
 
 function smart(replanId=''){
@@ -620,7 +954,7 @@ function smart(replanId=''){
  <div class="talkBox"><label for="askPlan">What would you like to do?</label>
  <textarea id="askPlan" rows="2" placeholder="I want to go to the gym for an hour tomorrow morning"></textarea>
  <div class="row between"><button type="button" class="secondary" id="listenPlan">🎙 Speak</button><button class="primary" type="button" id="readPlan">Use request</button></div>
- <button type="button" class="secondary" id="nightMode">Going to bed late? Replan my morning</button>
+ <button type="button" class="secondary" id="nightMode">Going to bed late? Replan my morning</button><button type="button" class="secondary" data-act="smartWeek">Plan my week · fitness & tasks</button>
  <small id="heard" role="status">Try “Clean my room after gym before work” or “Visit friends after work for two hours”. Your browser may process speech online.</small></div>
  ${field('Activity or existing task',`<select name="id">${opts([['','New activity'],...tasks.map(t=>[t.id,t.title])],'')}</select>`)}
  ${field('Activity','<input maxlength="160" name="activity" placeholder="Gym">')}
@@ -707,6 +1041,7 @@ function smart(replanId=''){
   const text=ask.value.trim()
   if(!text){heard.textContent='Type a request or tap Speak.';return}
   const bedtime=bedtimeRequest(text);if(bedtime){nightMode(bedtime);return}
+  if(weekRequest(text,new Date(),mondayOf(v.date.value||defaultDate))){smartWeek(text);return}
   const r=planner.interpret(text,v.date.value||defaultDate,today())
   v.id.value='';v.activity.readOnly=false;v.activity.value=r.title;v.destination.value=travel.infer(r.title,book.names)||travel.infer(text.replace(/(?:before|after) (?:my )?work/ig,''),book.names);v.duration.value=r.duration;v.date.value=r.date;v.part.value=r.part;v.finish.value=r.finish;const workplace=travel.infer(text.replace(/gym|workout/ig,''),book.names);if(['union','driveWork'].includes(workplace))v.shiftPlace.value=workplace;v.notBefore.value=r.notBefore;v.by.value=r.by;if(r.by||r.notBefore)v.by.closest('details').open=true;used=text
   v.afterGym.checked=r.afterGym;v.visit.checked=r.visit
@@ -809,7 +1144,7 @@ case 'confirmDelete':
  if($('#itemForm')?.dataset.id===id && $('#deletePrompt')?.hidden===false)removeEntity('items',id);
  break;case 'slot':editor('','event',{planned:date,time,duration:30});break;
 case 'openDate':calMode='day';selected=date;month=date.slice(0,7);render();break;
-case 'day':selected=date;month=date.slice(0,7);render();break;case 'shift':shift(Number(n));break;case 'today':selected=today();month=selected.slice(0,7);render();break;case 'calmode':calMode=val;render();break;case 'calshift':if(calMode==='month'){let d=parseDate(month+'-01');d.setMonth(d.getMonth()+Number(n));month=dateKey(d).slice(0,7);selected=month+'-01';render()}else shift(Number(n)*(calMode==='week'?7:calMode==='agenda'?14:1));break;case 'filter':filter=val;render();break;case 'tasks':navigate('tasks');break;case 'review':review();break;case 'resched':{let x=get(id);if(x){x.planned=val==='tomorrow'?addDays(today(),1):today();x.time='';commit('Rescheduled; deadline unchanged');review()}break}case 'smart':smart();break;case 'replan':smart(id);break;case 'acceptSlot':{let x=get(id);if(x){x.planned=date;x.time=time;closeSheet();commit('Time block added')}break}case 'projectnew':projectEditor();break;case 'projectEdit':projectEditor(id);break;case 'projectview':projectView(id);break;case 'projectTask':editor('','task',{project:id});break;case 'projectDelete':removeEntity('projects',id);break;case 'catNew':catEditor();break;case 'catEdit':catEditor(id);break;case 'catDelete':removeEntity('categories',id);break;case 'moduleNew':moduleEditor();break;case 'moduleEdit':moduleEditor(id);break;case 'moduleDelete':removeEntity('modules',id);break;case 'moduleToggle':case 'moduleRemoveEntry':case 'moduleReset':{let m=state.modules.find(m=>m.id===id);if(!m)break;if(act==='moduleToggle'){let x=m.entries.find(e=>e.id===entry);if(x)x.done=!x.done}else if(act==='moduleRemoveEntry')m.entries=m.entries.filter(e=>e.id!==entry);else m.entries.forEach(e=>e.done=false);commit();break}case 'request':request();break;case 'requestDelete':removeEntity('requests',id);break;case 'search':search();break;case 'export':exportBackup();break;case 'exportics':exportICS();break;case 'import':$('#importFile').click();break;case 'demo':demo();break;case 'reset':if(confirm('Erase all local tasks, projects and settings? Export a backup first.')){state=defaults();navigate('today');commit('Reset complete')}break;case 'google':googleConnect();break;case 'outlook':outlookConnect();break}});
+case 'day':selected=date;month=date.slice(0,7);render();break;case 'shift':shift(Number(n));break;case 'today':selected=today();month=selected.slice(0,7);render();break;case 'calmode':calMode=val;render();break;case 'calshift':if(calMode==='month'){let d=parseDate(month+'-01');d.setMonth(d.getMonth()+Number(n));month=dateKey(d).slice(0,7);selected=month+'-01';render()}else shift(Number(n)*(calMode==='week'?7:calMode==='agenda'?14:1));break;case 'filter':filter=val;render();break;case 'tasks':navigate('tasks');break;case 'review':review();break;case 'resched':{let x=get(id);if(x){x.planned=val==='tomorrow'?addDays(today(),1):today();x.time='';commit('Rescheduled; deadline unchanged');review()}break}case 'smart':smart();break;case 'smartWeek':smartWeek();break;case 'replan':smart(id);break;case 'acceptSlot':{let x=get(id);if(x){x.planned=date;x.time=time;closeSheet();commit('Time block added')}break}case 'projectnew':projectEditor();break;case 'projectEdit':projectEditor(id);break;case 'projectview':projectView(id);break;case 'projectTask':editor('','task',{project:id});break;case 'projectDelete':removeEntity('projects',id);break;case 'catNew':catEditor();break;case 'catEdit':catEditor(id);break;case 'catDelete':removeEntity('categories',id);break;case 'moduleNew':moduleEditor();break;case 'moduleEdit':moduleEditor(id);break;case 'moduleDelete':removeEntity('modules',id);break;case 'moduleToggle':case 'moduleRemoveEntry':case 'moduleReset':{let m=state.modules.find(m=>m.id===id);if(!m)break;if(act==='moduleToggle'){let x=m.entries.find(e=>e.id===entry);if(x)x.done=!x.done}else if(act==='moduleRemoveEntry')m.entries=m.entries.filter(e=>e.id!==entry);else m.entries.forEach(e=>e.done=false);commit();break}case 'request':request();break;case 'requestDelete':removeEntity('requests',id);break;case 'search':search();break;case 'export':exportBackup();break;case 'exportics':exportICS();break;case 'import':$('#importFile').click();break;case 'demo':demo();break;case 'reset':if(confirm('Erase all local tasks, projects and settings? Export a backup first.')){state=defaults();navigate('today');commit('Reset complete')}break;case 'google':googleConnect();break;case 'outlook':outlookConnect();break}});
 document.addEventListener('submit',e=>{let f=e.target;e.preventDefault();let v=Object.fromEntries(new FormData(f));if(f.id==='itemForm'){formItem(f);return}if(f.id==='captureForm'){capture(v.title);return}if(f.id==='quickForm'){capture(v.title,selected);closeSheet();return}if(f.id==='projectForm'||f.id==='catForm'||f.id==='moduleForm'){let key=f.id==='projectForm'?'projects':f.id==='catForm'?'categories':'modules',old=state[key].find(x=>x.id===f.dataset.id),obj={...old,...v,name:v.name.trim(),id:old?.id||uid()};if(!obj.name)return;if(key==='modules')obj.entries=old?.entries||[];if(old)state[key]=state[key].map(x=>x.id===old.id?obj:x);else state[key].push(obj);closeSheet();if(key==='modules')page='modules';commit('Saved');return}if(f.id==='requestForm'){if(v.text.trim())state.requests.push({id:uid(),text:v.text.trim()});closeSheet();page='modules';commit('Idea saved');return}if(f.dataset.module){let m=state.modules.find(m=>m.id===f.dataset.module);if(m&&v.entry.trim()){m.entries.push({id:uid(),text:v.entry.trim(),done:false});commit()}}});
 document.addEventListener('change',e=>{let el=e.target,k=el.dataset.setting;if(k){let v=el.type==='checkbox'?el.checked:el.value;if(k==='start'&&v>=state.settings.end||k==='end'&&v<=state.settings.start){toast('Planning end must be after start.');render();return}state.settings[k]=v;save();applyTheme();if(!['name','googleId','msId','msTenant'].includes(k))render()}if(el.id==='catFilter'){catFilter=el.value;render()}});document.addEventListener('input',e=>{if(e.target.id==='searchInput'){searchText=e.target.value;searchResults()}});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 $('#importFile').addEventListener('change',async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let raw=await f.text();if(f.name.toLowerCase().endsWith('.ics')||raw.startsWith('BEGIN:VCALENDAR')){importICS(raw);return}let a=JSON.parse(raw);if(!a||!Array.isArray(a.items)||!Array.isArray(a.categories)||!Array.isArray(a.projects)||a.version!==1)throw Error('Not a WhatADay backup.');if(!a.items.every(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&['task','event'].includes(x.type)))throw Error('Invalid task data.');if(confirm('Replace this browser’s data with the backup?')){state={...defaults(),...a,settings:{...defaults().settings,...a.settings}};state.modules||=[];state.requests||=[];commit('Backup restored')}}catch(e){toast(e.message||'Could not import file')}});
