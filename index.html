@@ -43,7 +43,7 @@
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,today=()=>dateKey(new Date()),parseDate=s=>new Date((s||today())+'T12:00:00'),addDays=(s,n)=>{let d=parseDate(s);d.setDate(d.getDate()+n);return dateKey(d)},fmt=(s,opt={month:'short',day:'numeric'})=>s?parseDate(s).toLocaleDateString('en-US',opt):'',minutes=s=>{let [h,m]=(s||'00:00').split(':').map(Number);return h*60+m},hhmm=n=>`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`,clock=s=>s?new Date('2000-01-01T'+s).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'',color=s=>/^#[0-9a-f]{6}$/i.test(s||'')?s:'#a99acb';
 const ICONS={today:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 9h18M9 3v3m6-3v3m-7 8 3 3 5-6"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 14h2m4 0h2m-8 4h2"/>',tasks:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m6 9 1 1 2-2m3 1h5m-11 6 1 1 2-2m3 1h5"/>',projects:'<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z"/><path d="M8 13h8m-8 3h5"/>',more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',review:'<path d="M20 12a8 8 0 1 1-3-6M20 3v6h-6M12 8v5l3 2"/>',plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="m5 12 4 4 10-10"/>',left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',spark:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>'};const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||ICONS.more}</svg>`;
 const defaults=()=>({version:1,items:[],projects:[],modules:[],requests:[],categories:[['School','#8eaeff'],['Work','#72d7b2'],['ISAB','#f3ba70'],['Personal','#c6a3fa'],['Career','#f28da7'],['Health','#85d4dc'],['Finance','#e4d47f']].map(([name,color])=>({id:uid(),name,color})),settings:{name:'',accent:'#ffab91',theme:'dark',density:'comfortable',start:'08:00',end:'21:00',weekStart:'1',showProgress:true,showReview:true,showWeek:true,home:'today',googleId:'',msId:'',msTenant:'common'},updated:0});let state;try{state=JSON.parse(localStorage.getItem('whataday-v1'))||defaults()}catch{state=defaults()}state.settings={...defaults().settings,...state.settings};state.modules||=[];state.requests||=[];let page=state.settings.home||'today',selected=today(),month=selected.slice(0,7),calMode='day',filter='open',catFilter='',searchText='',toastTimer,storageError=false;
-function save(){state.updated=Date.now();try{localStorage.setItem('whataday-v1',JSON.stringify(state))}catch{storageError=true;toast('Storage unavailable. Export a backup before closing.')}window.whatadayCloud?.changed()}function toast(s){$('#toast').textContent=s;$('#toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.add('hidden'),3000)}function cat(id){return state.categories.find(c=>c.id===id)||{name:'Uncategorized',color:'#a59eae'}}function project(id){return state.projects.find(p=>p.id===id)}function get(id){return state.items.find(x=>x.id===id)}function activeTasks(){return state.items.filter(x=>x.type==='task'&&!x.done)}function missed(){let now=new Date(),t=hhmm(now.getHours()*60+now.getMinutes());return activeTasks().filter(x=>(x.planned&&x.planned<today())||(x.due&&(x.due<today()||x.due===today()&&x.dueTime&&x.dueTime<t)))}function dayItems(d){return state.items.filter(x=>x.planned===d||x.due===d||(x.type==='event'&&x.planned&&x.planned<=d&&x.endDate&&x.endDate>=d))}function sortItems(xs){return [...xs].sort((a,b)=>(a.done-b.done)||((a.time||'99:99').localeCompare(b.time||'99:99'))||((a.due||'9999').localeCompare(b.due||'9999')))}function applyTheme(){let ac=color(state.settings.accent),rgb=[1,3,5].map(i=>parseInt(ac.slice(i,i+2),16)),lum=rgb.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);document.documentElement.style.setProperty('--accent',ac);document.documentElement.style.setProperty('--ink',lum>.179?'#15131b':'#ffffff');document.body.classList.toggle('light',state.settings.theme==='light');document.body.classList.toggle('compact',state.settings.density==='compact');document.querySelector('meta[name=theme-color]').content=state.settings.theme==='light'?'#f7f3f5':'#17151e'}
+function save(){state.updated=Date.now();try{localStorage.setItem('whataday-v1',JSON.stringify(state))}catch{storageError=true;toast('Storage unavailable. Export a backup before closing.')}window.whatadayCloud?.changed()}function toast(s){$('#toast').textContent=s;$('#toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.add('hidden'),3000)}function cat(id){return state.categories.find(c=>c.id===id)||{name:'Uncategorized',color:'#a59eae'}}function project(id){return state.projects.find(p=>p.id===id)}function get(id){return state.items.find(x=>x.id===id)}function activeTasks(){return state.items.filter(x=>x.type==='task'&&!x.done)}function missed(){let now=new Date(),t=hhmm(now.getHours()*60+now.getMinutes());return activeTasks().filter(x=>(x.planned&&x.planned<today())||(x.due&&(x.due<today()||x.due===today()&&x.dueTime&&x.dueTime<t)))}function visibleItem(x){return !x.planKind||x.planKind==="sleep"}function dayItems(d){return state.items.filter(visibleItem).filter(x=>x.planned===d||x.due===d||(x.type==='event'&&x.planned&&x.planned<=d&&x.endDate&&x.endDate>=d))}function sortItems(xs){return [...xs].sort((a,b)=>(a.done-b.done)||((a.time||'99:99').localeCompare(b.time||'99:99'))||((a.due||'9999').localeCompare(b.due||'9999')))}function applyTheme(){let ac=color(state.settings.accent),rgb=[1,3,5].map(i=>parseInt(ac.slice(i,i+2),16)),lum=rgb.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);document.documentElement.style.setProperty('--accent',ac);document.documentElement.style.setProperty('--ink',lum>.179?'#15131b':'#ffffff');document.body.classList.toggle('light',state.settings.theme==='light');document.body.classList.toggle('compact',state.settings.density==='compact');document.querySelector('meta[name=theme-color]').content=state.settings.theme==='light'?'#f7f3f5':'#17151e'}
 const nav=[['today','Today'],['calendar','Calendar'],['tasks','Tasks'],['projects','Projects'],['more','More']];function render(){applyTheme();let links=nav.map(([id,t])=>`<button data-nav="${id}" class="${page===id?'active':''}" ${page===id?'aria-current="page"':''}>${icon(id)}<span>${t}</span></button>`).join('');$('#desktopNav').innerHTML=links;$('#mobileNav').innerHTML=links;$('#crumb').textContent='Your workspace / '+(nav.find(n=>n[0]===page)?.[1]||page);$('#view').innerHTML=`<div class="page">${({today:todayPage,calendar:calendarPage,tasks:tasksPage,projects:projectsPage,more:morePage,settings:settingsPage,analytics:analyticsPage,inbox:inboxPage,modules:modulesPage,integrations:integrationsPage,cloud:()=>window.whatadayCloud?.page()||heading('Cloud & notifications','Loading…')}[page]||morePage)()}</div>`;if(storageError)$('#view').insertAdjacentHTML('afterbegin','<p class="notice">Local storage is unavailable. Export a backup.</p>')}
 function section(title,body,action='',label=''){return `<section class="card"><div class="sectionhead"><h3>${title}</h3>${action?`<button data-act="${action}">${label}</button>`:''}</div>${body}</section>`}function itemRow(x,d=''){let c=cat(x.category),deadline=x.due,late=!x.done&&missed().includes(x);return `<div class="task ${x.done?'done':''}" data-swipe="${esc(x.id)}">${x.type==='task'?`<button class="check ${x.done?'checked':''}" data-act="toggle" data-id="${esc(x.id)}" aria-label="${x.done?'Mark incomplete':'Complete'} ${esc(x.title)}">${x.done?icon('check'):''}</button>`:`<i class="eventbar" style="background:${color(c.color)}"></i>`}<button class="taskbody" data-act="edit" data-id="${esc(x.id)}"><strong>${esc(x.title)}</strong><span class="meta"><i class="dot" style="background:${color(c.color)}"></i>${esc(c.name)}${x.source?` · ${esc(x.source)}`:''}${x.project&&project(x.project)?' · '+esc(project(x.project).name):''}${x.priority==='high'?' · <span style="color:#ff9ca5">High</span>':''}${deadline?` · <span class="${late?'danger':''}">Due ${fmt(x.due)}${x.eod?' · EOD':x.dueTime?' '+clock(x.dueTime):''}</span>`:''}${x.repeat&&x.repeat!=='none'?' · Repeats':''}${x.subtasks?.length?` · ${x.subtasks.filter(s=>s.done).length}/${x.subtasks.length} steps`:''}${d&&x.planned!==d&&x.due===d?' · Deadline':''}</span></button>${x.time&&(!d||d===x.planned)?`<span class="time">${clock(x.time)}<br><small>${clock(hhmm((minutes(x.time)+(Number(x.duration)||30))%1440))}${minutes(x.time)+(Number(x.duration)||30)>=1440?' +1d':''}</small></span>`:''}<button class="ghost" data-act="edit" data-id="${esc(x.id)}" aria-label="Edit ${esc(x.title)}" style="padding:5px;min-width:32px">${icon('more')}</button></div>`}const rows=(xs,d='',empty='Nothing here yet.')=>xs.length?sortItems(xs).map(x=>itemRow(x,d)).join(''):`<div class="empty">${empty}</div>`;function heading(t,sub=''){return `<div class="row between"><div>${sub?`<div class="eyebrow" style="margin-bottom:8px">${esc(sub)}</div>`:''}<h1>${esc(t)}</h1></div></div>`}function weekStrip(d){let offset=(parseDate(d).getDay()-Number(state.settings.weekStart)+7)%7,start=addDays(d,-offset);return `<div class="daystrip">${Array.from({length:7},(_,i)=>{let k=addDays(start,i);return `<button class="${k===d?'selected':''} ${k===today()?'today':''}" data-act="day" data-date="${k}"><small style="color:inherit">${fmt(k,{weekday:'short'})}</small><strong>${parseDate(k).getDate()}</strong><span class="dot" style="opacity:${dayItems(k).length?1:0};background:currentColor"></span></button>`}).join('')}</div>`}
 function todayPage(){let d=selected,all=dayItems(d),tasks=all.filter(x=>x.type==='task'),done=tasks.filter(x=>x.done).length,pct=tasks.length?Math.round(done/tasks.length*100):0,timed=all.filter(x=>x.type==='event'||(x.time&&x.planned===d)),todo=tasks.filter(x=>!timed.includes(x));let greeting=new Date().getHours()<12?'Good morning':new Date().getHours()<18?'Good afternoon':'Good evening';return heading(d===today()?`${greeting}${state.settings.name?', '+state.settings.name:''}.`:fmt(d,{weekday:'long',month:'long',day:'numeric'}),fmt(d,{weekday:'long',month:'long',day:'numeric'}))+`${state.settings.showProgress?`<div class="hero"><div><div class="eyebrow" style="color:#e6b5b3;margin-bottom:8px">Your day, in motion</div><h2>${tasks.length&&pct===100?'You did it!':tasks.length?'Make it happen.':'A fresh page.'}</h2><p>${done} of ${tasks.length} tasks complete · ${timed.filter(x=>x.type==='event').length} events</p></div><div class="ring" style="--pct:${pct}%"><strong>${pct}%</strong></div></div>`:''}${state.settings.showWeek?weekStrip(d):''}<div class="row between" style="margin-bottom:14px"><button class="ghost" data-act="shift" data-n="-1">${icon('left')}</button><button class="secondary" data-act="today">${d===today()?'Today':fmt(d)}</button><button class="ghost" data-act="shift" data-n="1">${icon('right')}</button></div>${state.settings.showReview&&missed().length?`<div class="card row between" style="margin-bottom:14px"><div><strong>${missed().length} unfinished ${missed().length===1?'item':'items'}</strong><p class="muted" style="font-size:12px;margin-top:4px">Decide what to do next. Nothing disappears.</p></div><button class="secondary" data-act="review">Review</button></div>`:''}<div class="grid2"><div class="stack">${section('On the calendar',rows(timed,d,'A little breathing room. Add something to your schedule.'),'newevent','+ Event')}${section('To get done',rows(todo,d,'No unscheduled tasks for this day.'),'newtask','+ Task')}</div><div class="stack">${section('Coming up',rows(activeTasks().filter(x=>x.due&&x.due>d).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5),'','No approaching deadlines.'),'tasks','All tasks')}${section('Make time',`<p class="muted" style="font-size:13px;line-height:1.6;margin-bottom:12px">Tell me what you want to do. Fit it around shifts, travel and sleep.</p><button class="primary" data-act="smart">${icon('spark')} Plan my time</button>`)}</div></div>`}
@@ -62,7 +62,7 @@ document.addEventListener('visibilitychange',updateTimeLine)
 function timeline(d){
  const blocks=[],other=dayItems(d).filter(x=>!x.time||x.planned!==d&&x.due===d);
  for(const x of state.items){
-  if(!x.time||!x.planned||![d,addDays(d,-1)].includes(x.planned))continue;
+  if(!visibleItem(x)||!x.time||!x.planned||![d,addDays(d,-1)].includes(x.planned))continue;
   const t=minutes(x.time)-(x.planned===d?0:1440),end=Math.min(1440,t+(Number(x.duration)||30));
   if(end>0)blocks.push({x,start:Math.max(0,t),end});
  }
@@ -194,7 +194,7 @@ function travelTools(){
   const s=title.toLowerCase()
   if(/\b(gym|workout|work out|lift weights)\b/.test(s))return 'gym'
   if(names.gym&&names.gym!=='Gym'&&s.includes(names.gym.toLowerCase().split(' ')[0]))return 'gym'
-  if(names.driveWork&&s.includes(names.driveWork.toLowerCase()))return 'driveWork'
+  if(names.driveWork&&[names.driveWork.toLowerCase(),names.driveWork.toLowerCase().split(' ')[0]].some(n=>n.length>=4&&s.includes(n)))return 'driveWork'
   if(names.union&&/\b(union|upc)\b/.test(s))return 'union'
   if(/\b(gym|workout|work out|lift weights)\b/.test(s))return 'gym'
   if(/\b(work|shift|office|bartending)\b/.test(s))return 'work'
@@ -257,7 +257,7 @@ function connectPlaces(f,book,invalidate){
   const name=v.placeName.value.trim()
   if(!name||Object.values(book.names).some(x=>x.toLowerCase()===name.toLowerCase()))return status('Enter a unique name.')
   if(Object.keys(book.names).length>=12)return status('Up to 12 places per device.')
-  const k='p'+uid();book.names[k]=name;save();update();v.pin.value=k;v.placeName.value='';status('Save a location for '+name+'.')
+  const k='p'+uid();book.names[k]=name;save();update();v.pin.value=k;v.destination.value=k;v.placeName.value='';status('Save a location for '+name+'.')
  }
  $('#forgetPlace').onclick=()=>{revision++;const k=v.pin.value;set(k,null);if(k==='home'){localStorage.removeItem('wad-home-v1');if(book.addresses)delete book.addresses.home;save();update()}}
  const locate=pin=>{
@@ -325,7 +325,9 @@ function plannerEngine(){
   const toClock=m=>m&&+m[1]>=1&&+m[1]<=12&&+(m[2]||0)<60?hhmm((+m[1]%12+(m[3]==='p'?12:0))*60+Number(m[2]||0)):''
   const notBefore=toClock(q.match(/(?:after|no earlier than)\s+(\d{1,2})(?::(\d\d))?\s*([ap])\.?m/))
   const by=toClock(q.match(/(?:finish by|by|before)\s+(\d{1,2})(?::(\d\d))?\s*([ap])\.?m/))
-  const gym=/\b(gym|work ?out|lift weights)\b/.test(q)
+  const afterGym=/after (?:the |my )?(?:gym|work ?out)/.test(q)
+  const visit=/after (?:my )?(?:work|shift)/.test(q)&&/friend|hang out|go out|visit|house|dinner/.test(q)
+  const gym=!afterGym&&/\b(gym|work ?out|lift weights)\b/.test(q)
   const off=q.match(/(?:get off work|finish work|shift ends?|work until|off work)(?: at)?\s+(\d{1,2})(?::(\d\d))?\s*([ap])\.?m\.?/i)
   const finish=off&&+off[1]>=1&&+off[1]<=12&&+(off[2]||0)<60?hhmm((+off[1]%12+(off[3]==='p'?12:0))*60+Number(off[2]||0)):''
   const duration=q.match(/(\d+(?:\.\d+)?)\s*(minutes?|mins?|hours?|hrs?)\b/)
@@ -334,13 +336,17 @@ function plannerEngine(){
   if(weekday>=0)date=addDays(t,(weekday-parseDate(t).getDay()+7)%7)
   const part=/before (?:my )?(?:work|shift)/.test(q)?'before':finish||/after work|after my shift/.test(q)?'work':/morning/.test(q)?'morning':/afternoon/.test(q)?'afternoon':/evening|tonight/.test(q)?'evening':'any'
   let title=gym?'Gym':text.split(/[.!?,]|\s+(?:for \d|for an? hour|today|tomorrow|tonight|after work|in the morning|in the afternoon|in the evening)/i)[0].replace(/^(?:so\s+)?(?:i (?:want|need|would like) to |please |schedule |plan |find time to |go to (?:the )?)+/i,'').trim()
-  return {finish,notBefore,by,title:title.charAt(0).toUpperCase()+title.slice(1),date,part,duration:duration?Math.round(+duration[1]*(duration[2][0]==='h'?60:1)):gym?60:30}
+  if(afterGym)title=text.replace(/(?:before|after) (?:my |the )?(?:work|shift|gym|work ?out)|\b(?:and|today|tomorrow)\b|for \d+ (?:minutes?|hours?)/ig,'').replace(/^(?:oh |hey |i need to |i want to |finish |please )+/i,'').replace(/cleaning/i,'Clean').trim().replace(/[., ]+$/,'')
+  if(visit)title=/friend|house/.test(q)?'Visit friends':/dinner/.test(q)?'Dinner':'Go out'
+  return {visit,afterGym,finish,notBefore,by,title:title.charAt(0).toUpperCase()+title.slice(1),date,part,duration:duration?Math.round(+duration[1]*(duration[2][0]==='h'?60:1)):visit?120:gym?60:30}
  }
 function plan(items,p,now){
  const base=p.date,at=n=>({planned:addDays(base,Math.floor(n/day)),time:hhmm(((n%day)+day)%day)}),stamp=n=>{let o=at(n);return new Date(o.planned+'T'+o.time+':00')},current=offset(base,dateKey(now))+now.getHours()*60+now.getMinutes()+Number(now.getSeconds()>0)
  const book=p.book||{names:{home:'Home',work:'Work',gym:'Gym'},points:{},roads:{}},name=k=>book.names[k]||'Current location'
  const destination=p.destination||travel.infer(p.title,book.names)||'home'
  const trip=(a,z)=>travel.route(book,a,z,p)
+ const reset=(p.shower??20)+(p.meal??25),gap=p.gap??10
+ const gyms=[]
  const busy=[],work=[],extra=[],warnings=[],slots=[],anchors=[],wakes=[]
  const clash=(a,b)=>busy.some(([l,r])=>a<r&&b>l)
  const label=n=>fmt(at(n).planned,{weekday:'short',month:'short',day:'numeric'})+' '+clock(at(n).time)
@@ -359,13 +365,14 @@ function plan(items,p,now){
   if(place)anchors.push({a,b,place,kind})
  }
  for(const x of items){
-  if(!x.planned||x.done||x.id===p.id||x.tripFor===p.id&&p.id)continue
+  if(!x.planned||x.done&&!(!x.planKind&&x.time&&(x.place==='gym'||/^gym$/i.test(x.title)))||p.id&&x.id===p.id||x.tripFor===p.id&&p.id)continue
   let a=offset(base,x.planned)
   if(!x.time){if(x.type==='event')busy.push([a,offset(base,x.endDate||x.planned)+day]);continue}
   a+=minutes(x.time)
   const b=a+(+x.duration||30)
   busy.push([a,b])
   const place=x.place||travel.infer(x.title,book.names)||(!x.planKind&&x.category&&x.category===p.workId?'work':'')
+  if(place==='gym'&&!x.planKind)gyms.push({a,b,id:x.id})
   if(place)anchors.push({a,b,place,kind:x.planKind})
   if(!x.planKind&&['work','driveWork','union'].includes(place)&&x.type==='event')work.push([a,b,place])
   if(x.planKind==='sleep'||/^sleep$/i.test(x.title))wakes.push([a,b])
@@ -376,6 +383,70 @@ function plan(items,p,now){
   if(!work.some(([,b])=>b===end)){const workplace=p.shiftPlace||'work';work.push([0,end,workplace]);busy.push([0,end]);anchors.push({a:0,b:end,place:workplace})}
  }
 
+ if(p.visit&&!p.rest){
+  const empty=msg=>({extra:[],slots:[],warnings:[msg]})
+  const shift=work.filter(([l,r])=>l<day&&r>=Math.max(0,current)&&l>=0).sort((x,y)=>x[1]-y[1])[0]
+  if(!shift)return empty('Choose the date your shift starts or enter a finish time')
+  const [,end,site]=shift,out=trip(site,destination),back=trip(destination,'home')
+  const a=end+out.min+buffer,b=a+p.duration,home=b+back.min
+  const start=n=>offset(base,n.planned)+minutes(n.time)
+  const old=items.filter(x=>x.planned&&x.time&&x.planKind&&start(x)>=end&&start(x)<end+900)
+  const sleep=old.find(x=>x.planKind==='sleep')
+  const bed=minutes(p.bed)+(minutes(p.bed)<720?day:0)
+  const night=Math.max(sleep?start(sleep):bed,home+p.wind)
+  const wakeDate=new Date(+stamp(night)+p.hours*3600000)
+  const wake=offset(base,dateKey(wakeDate))+wakeDate.getHours()*60+wakeDate.getMinutes()
+  const remove=old.filter(x=>x===sleep||x.planKind==='commute'&&start(x)===end||x.planKind==='wind'&&start(x)<=night||x.planKind==='ready'&&sleep&&start(x)===start(sleep)+sleep.duration).map(x=>x.id)
+  const option=block(p.title,a,b,'activity',destination)
+  option.trips=[]
+  const leg=(title,l,h,kind,place,note)=>{if(h>l)option.trips.push(block(title,l,h,kind,place,note))}
+  leg(name(site)+' → '+name(destination),end,a,'trip',destination,out.via)
+  leg('Return home',b,home,'trip','home',back.via)
+  if(p.sleep||sleep){
+   leg('Wind down',Math.max(home,night-p.wind),night,'wind','home')
+   leg('Sleep',night,wake,'sleep','home')
+   leg('Wake up & get ready',wake,wake+ready,'ready','home')
+  }
+  const spans=[...option.trips,option].map(x=>[start(x),start(x)+x.duration])
+  if(p.notBefore&&a%day<minutes(p.notBefore)||p.by&&b%day>minutes(p.by))return empty('Visit falls outside the requested hours')
+  if(p.due&&b>offset(base,p.due)+minutes(p.dueTime||'23:59'))return empty('Visit would miss the deadline')
+  const overlaps=x=>x.planned&&x.time&&spans.some(([u,v])=>u<start(x)+x.duration&&v>start(x))
+  const flexible=items.filter(x=>x.id&&x.id!==p.id&&!x.done&&x.type==='task'&&x.flexible!==false&&x.time&&x.planned&&start(x)>=end&&(x.flexible||items.some(y=>y.tripFor===x.id))&&(overlaps(x)||items.some(y=>y.tripFor===x.id&&overlaps(y))))
+  const moving=x=>flexible.some(t=>t.id===x.id||x.tripFor===t.id)
+  for(const x of items){
+   if(moving(x))continue
+   if(!x.planned||x.done||remove.includes(x.id)||p.id&&x.id===p.id||p.id&&x.tripFor===p.id||!x.time&&x.type!=='event')continue
+   const l=x.time?start(x):offset(base,x.planned),h=x.time?l+(x.duration||30):offset(base,x.endDate||x.planned)+day
+   if(spans.some(([u,v])=>u<h&&v>l))return empty('Conflicts with '+x.title+' · shorten the visit or move that block first')
+  }
+  const moves=[]
+  const locked=items.filter(x=>!moving(x)&&!remove.includes(x.id)&&x.id!==p.id&&(!p.id||x.tripFor!==p.id))
+  const fixed=o=>({...o,type:'event',id:'reserved-'+locked.length,planKind:o.kind})
+  for(const o of [option,...option.trips])locked.push(fixed(o))
+  for(const x of flexible.sort((a,b)=>start(a)-start(b))){
+   const moved=plan(locked,{...p,visit:false,part:x.constraints?.part==='before'?'before':'any',afterGym:!!x.constraints?.afterGym,origin:'',finish:'',date:at(Math.max(start(x),wake+ready)).planned,days:1,sleep:false,id:x.id,title:x.title,duration:x.duration,destination:x.place||'',due:x.due,dueTime:x.dueTime,notBefore:x.constraints?.notBefore||'',by:x.constraints?.by||''},stamp(wake+ready)).slots[0]
+   if(!moved)return empty('No room to move '+x.title+' safely')
+   moves.push({...moved,id:x.id})
+   locked.push({...x,...moved})
+   for(const leg of moved.trips)locked.push({...fixed(leg),tripFor:x.id})
+  }
+  return {extra:[],warnings,slots:[option],remove,moves}
+ }
+ for(const g of gyms){
+  if(g.b<0||g.b>=day*p.days)continue
+  const legs=items.filter(x=>g.id&&x.tripFor===g.id)
+  const returned=legs.find(x=>x.planKind==='trip'&&x.place==='home')
+  let t=returned?offset(base,returned.planned)+minutes(returned.time)+returned.duration:g.b
+  if(!returned&&!legs.length){
+   const route=trip('gym','home')
+   reserve('Return from gym',t,t+route.min,'trip','home',route.via)
+   t+=route.min
+  }
+  if(!legs.some(x=>x.planKind==='shower'||x.planKind==='meal')){
+   reserve('Shower',t,t+(p.shower??20),'shower','home')
+   reserve('Eat',t+(p.shower??20),t+reset,'meal','home')
+  }
+ }
  if(p.rest)for(const [a,b,workplace] of work){
   if(a<=current||a>=day*p.days)continue
   const last=anchors.filter(o=>o.b<=a&&o.kind!=='trip').sort((l,r)=>r.b-l.b)[0]
@@ -422,6 +493,7 @@ function plan(items,p,now){
   const end=i*day+Math.min(bounds[1],minutes(p.end))
   for(let a=Math.ceil(Math.max(start,current)/5)*5;a+p.duration<=Math.min(end,deadline)&&slots.length<5;a+=5){
    const b=a+p.duration
+   if(p.afterGym&&!gyms.some(g=>g.b<=a&&g.b>=i*day))continue
    if(clash(a,b)||stamp(a).getHours()!==Math.floor((a%day)/60))continue
    if(p.part==='work'&&!work.some(([,t])=>t<=a&&Math.floor(t/day)===i))continue
    if(p.part==='before'&&!work.some(([t])=>t>=b&&Math.floor(t/day)===i))continue
@@ -429,10 +501,13 @@ function plan(items,p,now){
    const prev=anchors.filter(o=>o.b<=a).sort((l,r)=>r.b-l.b)[0]
    const next=anchors.filter(o=>o.a>=b).sort((l,r)=>l.a-r.a)[0]
    const from=p.origin&&a-current<360&&(!prev||prev.b<=current)?p.origin:prev&&a-prev.b<240?prev.place:'home'
-   const to=next&&next.a-b<240?next.place:'home'
+   const to=destination==='gym'||next?.kind==='outbound'||['work','driveWork','union'].includes(next?.place)?'home':next&&next.a-b<240?next.place:'home'
    const inbound=trip(from,destination),outbound=trip(destination,to)
    const arrive=a-(inbound.min?buffer:0),leave=arrive-inbound.min,begin=leave-prep
-   const done=b+after,finish=done+outbound.min
+   const done=b+after,returned=done+outbound.min,finish=returned+(destination==='gym'?reset:0)
+   const shift=work.filter(([l])=>l>=b).sort((x,y)=>x[0]-y[0])[0]
+   if(shift&&finish+trip(to,shift[2]).min+buffer+gap>shift[0])continue
+   if(busy.some(([l,h])=>h<=begin&&begin-h<gap&&!anchors.some(o=>o.b===h&&['ready','commute'].includes(o.kind))||l>=finish&&l-finish<gap))continue
    if(begin<current||begin<i*day||finish>end||clash(begin,finish)||next&&finish+(outbound.min?buffer:0)>next.a)continue
    if(prev?.kind==='ready'&&begin<prev.b)continue
    const option=block(p.title,a,b,'activity',destination)
@@ -442,7 +517,11 @@ function plan(items,p,now){
    add(name(from)+' → '+name(destination),leave,arrive,'trip',destination,inbound.via)
    add('Arrive & settle in',arrive,a,'buffer',destination)
    add('Wrap up',b,done,'wrap',destination)
-   add(name(destination)+' → '+name(to),done,finish,'trip',to,outbound.via)
+   add(name(destination)+' → '+name(to),done,returned,'trip',to,outbound.via)
+   if(destination==='gym'){
+    add('Shower',returned,returned+(p.shower??20),'shower','home')
+    add('Eat',returned+(p.shower??20),finish,'meal','home')
+   }
    option.summary=name(from)+' → '+name(destination)+' → '+name(to)
    option.leave=clock(at(leave).time)
    option.start=begin
@@ -459,14 +538,14 @@ function smart(replanId=''){
  const work=state.categories.find(c=>c.name.toLowerCase()==='work')?.id||''
  const tasks=activeTasks().filter(x=>!x.planKind)
  const book=travel.book()
- const prefs={unionWalk:15,gymWalk:15,ready:45,prep:0,after:0,buffer:5,transport:'drive',bed:'23:00',hours:8,wind:15,commute:45,travel:15,...state.settings.routine}
+ const prefs={shower:20,meal:25,gap:10,unionWalk:15,gymWalk:15,ready:45,prep:0,after:0,buffer:5,transport:'drive',bed:'23:00',hours:8,wind:15,commute:45,travel:15,...state.settings.routine}
  if(book.campusProfile)prefs.transport='auto'
  const num=(label,k,max,min=0,step=1)=>field(label,`<input required type="number" min="${min}" max="${max}" step="${step}" name="${k}" value="${+prefs[k]}">`)
  openSheet('Plan my time',`<form id="routineForm" class="stack">
  <div class="talkBox"><label for="askPlan">What would you like to do?</label>
  <textarea id="askPlan" rows="2" placeholder="I want to go to the gym for an hour tomorrow morning"></textarea>
  <div class="row between"><button type="button" class="secondary" id="listenPlan">🎙 Speak</button><button class="primary" type="button" id="readPlan">Use request</button></div>
- <small id="heard" role="status">Try “Gym after work” or “Study for 45 minutes tomorrow”. Your browser may process speech online.</small></div>
+ <small id="heard" role="status">Try “Clean my room after gym before work” or “Visit friends after work for two hours”. Your browser may process speech online.</small></div>
  ${field('Activity or existing task',`<select name="id">${opts([['','New activity'],...tasks.map(t=>[t.id,t.title])],'')}</select>`)}
  ${field('Activity','<input maxlength="160" name="activity" placeholder="Gym">')}
  <div class="fields">${field('Start looking from',`<input required type="date" min="${today()}" name="date" value="${defaultDate}">`)}${field('Minutes','<input type="number" min="1" max="1440" name="duration" required value="60">')}</div>
@@ -490,6 +569,12 @@ function smart(replanId=''){
  </div>
  <div class="fields">${field('When',`<select name="part">${opts([['any','Any time'],['morning','Morning'],['afternoon','Afternoon'],['evening','Evening'],['work','After work'],['before','Before work']],'any')}</select>`)}${field('Get there by',`<select name="transport">${opts([['auto','Auto · per trip'],['drive','Driving'],['walk','Walking'],['bike','Biking']],prefs.transport)}</select>`)}</div>
  <div class="fields">${num('After waking · min','ready',180)}${num('Arrive early · min','buffer',60)}</div>
+ <label class="settingsrow">After gym<input type="checkbox" name="afterGym"></label>
+ <label class="settingsrow">Go straight from work, then home<input type="checkbox" name="visit"></label>
+ <details><summary>Background time · adjust routines</summary><div class="fields">
+ ${num('Shower after gym','shower',120)}${num('Meal after gym','meal',120)}${num('Space between plans','gap',90)}</div>
+ <small>Minutes for new plans. Tap a reserved block to edit it.</small>
+ ${rows(state.items.filter(x=>!visibleItem(x)&&x.planned===defaultDate),defaultDate)}</details>
  <details><summary>Activity timing & travel estimates</summary><div class="fields">
  ${num('Prep before leaving','prep',180)}${num('Wrap up after','after',180)}
  ${field('Start after','<input name="notBefore" type="time">')}${field('Finish by','<input name="by" type="time">')}
@@ -510,7 +595,7 @@ function smart(replanId=''){
  const invalidate=()=>result.innerHTML=''
  f.oninput=invalidate
  v.id.onchange=()=>{
-  const x=get(v.id.value);v.destination.value=book.names[x?.place]?x.place:'';v.activity.value=x?.title||'';v.activity.readOnly=!!x;v.duration.value=x?.duration||60;v.part.value='any';ask.value='';used='';invalidate()
+  const x=get(v.id.value);v.destination.value=book.names[x?.place]?x.place:'';v.activity.value=x?.title||'';v.activity.readOnly=!!x;v.duration.value=x?.duration||60;v.part.value='any';v.visit.checked=v.afterGym.checked=false;ask.value='';used='';invalidate()
  }
  if(replanId&&tasks.some(x=>x.id===replanId)){
   v.id.value=replanId;v.id.onchange()
@@ -522,6 +607,20 @@ function smart(replanId=''){
   if(!text){heard.textContent='Type a request or tap Speak.';return}
   const r=planner.interpret(text,v.date.value||defaultDate,today())
   v.id.value='';v.activity.readOnly=false;v.activity.value=r.title;v.destination.value=travel.infer(r.title,book.names)||travel.infer(text.replace(/(?:before|after) (?:my )?work/ig,''),book.names);v.duration.value=r.duration;v.date.value=r.date;v.part.value=r.part;v.finish.value=r.finish;const workplace=travel.infer(text.replace(/gym|workout/ig,''),book.names);if(['union','driveWork'].includes(workplace))v.shiftPlace.value=workplace;v.notBefore.value=r.notBefore;v.by.value=r.by;if(r.by||r.notBefore)v.by.closest('details').open=true;used=text
+  v.afterGym.checked=r.afterGym;v.visit.checked=r.visit
+  if(r.afterGym)v.destination.value='home'
+  if(r.visit){
+   const key=Object.keys(book.names).find(k=>k.startsWith('p')&&text.toLowerCase().replace(/[’']/g,'').includes(book.names[k].toLowerCase().replace(/[’']/g,'')))
+   v.destination.value=key||''
+   const addr=text.match(/\bat\s+(.+?)(?=\s+(?:after work|for \d|tomorrow|tonight)|$)/i)
+   if(addr&&key&&!addr[1].toLowerCase().includes(book.names[key].toLowerCase()))v.destination.value=''
+   if(!v.destination.value){
+    v.find.closest('details').open=true
+    v.find.value=addr?.[1]||''
+    v.placeName.value='Friends'
+    geo.textContent='Choose a destination or tap Add, then Search Photon and select the address.'
+   }
+  }
   heard.textContent=`${r.title} · ${fmt(r.date)} · ${r.duration} min. Check the details below.`
   invalidate()
  }
@@ -546,8 +645,10 @@ function smart(replanId=''){
   const x=rest?null:get(v.id.value)
   if(!rest&&!v.activity.value.trim()){v.activity.focus();toast('Enter an activity or choose a task.');return}
   let locationInfo;try{locationInfo=context()}catch(err){toast(err.message);return}
-  const routine={unionWalk:+v.unionWalk.value,gymWalk:+v.gymWalk.value,ready:+v.ready.value,prep:+v.prep.value,after:+v.after.value,buffer:+v.buffer.value,transport:v.transport.value,bed:v.bed.value,hours:+v.hours.value,wind:+v.wind.value,commute:+v.commute.value,travel:+v.travel.value}
+  const routine={gap:+v.gap.value,shower:+v.shower.value,meal:+v.meal.value,unionWalk:+v.unionWalk.value,gymWalk:+v.gymWalk.value,ready:+v.ready.value,prep:+v.prep.value,after:+v.after.value,buffer:+v.buffer.value,transport:v.transport.value,bed:v.bed.value,hours:+v.hours.value,wind:+v.wind.value,commute:+v.commute.value,travel:+v.travel.value}
   const p={...routine,date:v.date.value,days:+v.days.value,part:v.part.value,finish:v.finish.value,shiftPlace:v.shiftPlace.value,workId:work,sleep:rest||v.sleep.checked,start:state.settings.start,end:state.settings.end,id:x?.id||'',title:v.activity.value.trim(),duration:+v.duration.value,due:x?.due,dueTime:x?.dueTime,...locationInfo,rest,destination:v.destination.value,notBefore:v.notBefore.value,by:v.by.value}
+  p.visit=v.visit.checked;p.afterGym=v.afterGym.checked
+  if(!rest&&p.visit&&!p.destination){toast('Choose a destination first');v.destination.focus();return}
   const compute=()=>planner.plan(state.items,p,new Date())
   const plan=compute(),snapshot=JSON.stringify(state.items)
   const unpinned=Object.keys(book.names).filter(k=>!book.points[k]&&[p.destination||travel.infer(p.title,book.names)||'home','home',...(p.finish?[p.shiftPlace]:[]),...state.items.filter(x=>x.planned>=p.date&&x.planned<=addDays(p.date,p.days)).map(x=>x.place||travel.infer(x.title,book.names))].includes(k))
@@ -555,9 +656,10 @@ function smart(replanId=''){
   result.innerHTML=`<div class="stack" style="margin-top:20px"><h3>Proposed schedule</h3>
   ${unpinned.length?`<small>Missing pins: ${unpinned.map(k=>esc(book.names[k])).join(', ')}. Trips involving them use your manual estimates.</small>`:''}
   ${p.finish?`<small>Busy through ${clock(p.finish)} on ${fmt(addDays(p.date,minutes(p.finish)<720?1:0))}. This finish time is used for planning only.</small>`:''}
+  ${(plan.moves||[]).map(o=>`<p>Move ${esc(o.title)} to ${esc(o.range)}</p>`).join('')}
   ${plan.warnings.map(w=>`<p class="notice">${esc(w)}. Skipped. Time kept free.</p>`).join('')}
-  ${plan.extra.length?`<details ${plan.extra.length<=4?'open':''}><summary>${plan.extra.length} routine blocks</summary>${plan.extra.map(line).join('')}</details>`:''}
-  ${rest?plan.extra.length?'<button class="primary" data-choice="-1">Add these blocks</button>':'<p>No new blocks to add.</p>':plan.slots.length?`<p>${x?'Move':'Add'} ${esc(p.title)} and save the proposed blocks</p>${plan.slots.map((o,i)=>`<button class="secondary planChoice" data-choice="${i}">${i?'Option '+(i+1):'Earliest fit'} · ${esc(o.range)}${o.trips.map(t=>`<small>${esc(t.title)} · ${esc(t.range)}${t.note?' · '+esc(t.note):''}</small>`).join('')}</button>`).join('')}`:'<p class="notice">No fit after travel and preparation. Try a wider time window or more days. After work needs a shift or finish time.</p>'}</div>`
+  ${plan.extra.length?`<details><summary>${plan.extra.length} routine blocks</summary>${plan.extra.map(line).join('')}</details>`:''}
+  ${rest?plan.extra.length?'<button class="primary" data-choice="-1">Add these blocks</button>':'<p>No new blocks to add.</p>':plan.slots.length?`<p>${x?'Move':'Add'} ${esc(p.title)} and save the proposed blocks</p>${plan.slots.map((o,i)=>`<button class="secondary planChoice" data-choice="${i}">${i?'Option '+(i+1):'Earliest fit'} · ${esc(o.range)}${o.trips.filter(t=>t.kind==='sleep').map(t=>`<small>Sleep · ${esc(t.range)}</small>`).join('')}</button><details><summary>Reserved time</summary>${o.trips.map(line).join('')}</details>`).join('')}`:'<p class="notice">No fit after travel and preparation. Try a wider time window or more days. After work needs a shift or finish time.</p>'}</div>`
   result.scrollIntoView({block:'nearest'})
   result.onclick=ev=>{
    const button=ev.target.closest('[data-choice]');if(!button)return
@@ -567,11 +669,17 @@ function smart(replanId=''){
    const make=(o,type)=>({id:type==='task'?activityId:uid(),place:o.place==='gps'?'':o.place,type,title:o.title,planned:o.planned,time:o.time,duration:o.duration,endDate:o.endDate,planKind:o.kind==='activity'?'':o.kind,category:o.kind==='sleep'||o.title==='Gym'?(state.categories.find(c=>c.name==='Health')?.id||''):'',project:'',priority:'normal',due:'',dueTime:'',notes:'',subtasks:[],repeat:'none',done:false,created:Date.now()})
    const additions=plan.extra.map(o=>make(o,'event'))
    if(pick){
-    state.items=state.items.filter(y=>y.tripFor!==activityId)
-    for(const leg of pick.trips)additions.push({...make(leg,'event'),tripFor:activityId})
+    state.items=state.items.filter(y=>y.tripFor!==activityId&&!plan.remove?.includes(y.id))
+    for(const leg of pick.trips)additions.push({...make(leg,'event'),tripFor:['sleep','ready','wind'].includes(leg.kind)?'':activityId})
    }
    if(pick&&x)Object.assign(x,{place:pick.place,planned:pick.planned,time:pick.time,duration:pick.duration})
    else if(pick)additions.push(make(pick,'task'))
+   for(const moved of plan.moves||[]){
+    state.items=state.items.filter(y=>y.tripFor!==moved.id)
+    Object.assign(get(moved.id),{planned:moved.planned,time:moved.time,endDate:moved.endDate})
+    for(const leg of moved.trips)additions.push({...make(leg,'event'),tripFor:moved.id})
+   }
+   if(pick)Object.assign(x||additions.find(y=>y.id===activityId),{flexible:!p.visit,constraints:{part:p.part,afterGym:p.afterGym,notBefore:p.notBefore,by:p.by},endDate:pick.endDate})
    state.items.push(...additions);state.settings.routine=routine
    selected=pick?.planned||plan.extra[0]?.planned||p.date;month=selected.slice(0,7);calMode='day';page='calendar';closeSheet();commit('Plan added to your calendar')
   }
