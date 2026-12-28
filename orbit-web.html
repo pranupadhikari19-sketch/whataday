@@ -274,6 +274,29 @@ body:has(.chatSky){overflow:auto}
 .deviceStage button{color:white;font-size:14px;min-height:40px}
 body:has(.deviceStage){overflow:hidden}
 }
+
+#orbitDock{display:none}
+@media(max-width:859px){
+#orbitDock{display:block;position:fixed;bottom:0;left:0;right:0;z-index:10;padding:7px 0 calc(3px + env(safe-area-inset-bottom));background:linear-gradient(0deg,#0b0c19fa,#101122ed);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #ffffff10}
+body:has(.chatSky) #orbitDock,body:has(.overlay) #orbitDock{visibility:hidden;pointer-events:none}
+.orbitTools{display:none}
+body .main,body:has(.orbitHome) .main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.orbitHome{padding-bottom:0}
+.sample{display:block;margin-top:12px}
+.dialWrap{width:min(100%,54dvh,510px)}
+#rail{display:flex;max-width:510px;margin:auto;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pinch-zoom;-webkit-overflow-scrolling:touch}
+#rail::-webkit-scrollbar{display:none}
+#rail>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;align-items:center}
+#rail button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;color:#d1d0e5;font-size:14px;white-space:nowrap;padding:0}
+#rail svg{width:17px;height:17px}
+#rail button[aria-current=page]{color:#c4b0ff;font-weight:650}
+#rail #dockMic{justify-self:center;background:#a28aff20;border:1px solid #c1aaff66;border-radius:40px;color:white;padding:0 16px}
+#railDots{display:flex;justify-content:center}
+#railDots button{display:grid;place-items:center;width:29px;height:24px;padding:0}
+#railDots button:after{content:'';background:#676380;width:5px;height:5px;border-radius:9px;transition:width .18s}
+#railDots button[aria-current=true]:after{width:18px;background:#c5b5ff}
+@media(max-width:360px){#rail button{font-size:12px;gap:4px}#rail #dockMic{padding:0 10px}}
+}
 </style></head><body><div class="shell"><aside class="sidebar"><div class="logo"><i></i>WhatA<b>Day.</b></div><div class="bottom"><div class="eyebrow">Make time yours.</div><p class="muted" style="font-size:12px;margin-top:8px">Your space, your pace.</p></div></aside><main class="main"><header class="top"><div class="logo mobilelogo"><i></i>WhatA<b>Day.</b></div><div class="desktopcrumb eyebrow" id="crumb">Your workspace</div><div class="navs" id="desktopNav"></div><div class="topactions"><button id="phonePreview" aria-label="Preview phone layout"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 19h2"/></svg>Phone</button><button id="orbitMenu" class="iconbtn" aria-label="Navigation">☰</button><button class="iconbtn" id="tone" aria-label="Switch light and dark" style="font-size:22px">◐</button><button class="iconbtn" data-act="search" aria-label="Search" id="searchIcon"></button><button class="iconbtn" data-act="review" aria-label="Review unfinished tasks" id="reviewIcon"></button><button class="primary newdesktop" data-act="new">+ New item</button></div></header><div id="view"></div></main></div><nav class="mobile-nav" id="mobileNav"></nav><button class="fab" data-act="quick" aria-label="Add item" id="fab"></button><div id="modal"></div><div id="localAlerts" role="status" class="stack" style="position:fixed;top:env(safe-area-inset-top,0px);right:10px;max-width:min(360px,92vw);max-height:40vh;overflow:auto;z-index:42"></div><div id="toast" class="toast hidden" role="status"></div><input type="file" id="importFile" accept=".json,.ics" hidden><script>
 'use strict';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,today=()=>dateKey(new Date()),parseDate=s=>new Date((s||today())+'T12:00:00'),addDays=(s,n)=>{let d=parseDate(s);d.setDate(d.getDate()+n);return dateKey(d)},fmt=(s,opt={month:'short',day:'numeric'})=>s?parseDate(s).toLocaleDateString('en-US',opt):'',minutes=s=>{let [h,m]=(s||'00:00').split(':').map(Number);return h*60+m},hhmm=n=>`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`,clock=s=>s?new Date('2000-01-01T'+s).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'',color=s=>/^#[0-9a-f]{6}$/i.test(s||'')?s:'#a99acb';
@@ -603,7 +626,30 @@ function todayPage(){
  <small class="sample">Preview · Sample plans only</small>
  </div>${(chatOpen||wideOrbit())?`<section class="chatSky"><div class="chatTop"><button id="exitChat">${icon('left')} Back to day</button><span>WHATADAY</span></div>${agentHome(d)}</section>`:''}</div>`
 }
+
+function bindDock(){
+ let dock=$('#orbitDock')
+ if(!dock){
+  dock=document.createElement('nav');dock.id='orbitDock';dock.setAttribute('aria-label','Swipe for more navigation')
+  dock.innerHTML=`<div id="rail">
+  <div><button id="dockView"></button><button id="dockMic">${micGlyph} Speak</button><button data-nav="calendar">${icon('calendar')} Dates</button></div>
+  <div><button data-nav="tasks">${icon('tasks')} Tasks</button><button data-nav="projects">${icon('projects')} Projects</button><button data-nav="more">${icon('more')} More</button></div>
+  <div><button data-act="newtask">＋ Task</button><button data-act="newevent">＋ Event</button><button data-act="smart">${icon('spark')} Plan</button></div>
+  </div><div id="railDots">${['Day and dates','Tasks, projects and more','Create and plan'].map((title,i)=>`<button aria-label="${title}" aria-current="${!i}"></button>`).join('')}</div>`
+  document.body.appendChild(dock)
+  const rail=$('#rail'),dots=Array.from($('#railDots').children)
+  const mark=i=>dots.forEach((b,j)=>b.setAttribute('aria-current',String(i===j)))
+  rail.onscroll=()=>mark(Math.round(rail.scrollLeft/(rail.clientWidth||1)))
+  dots.forEach((b,i)=>b.onclick=()=>rail.scrollTo({left:i*rail.clientWidth,behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))
+  $('#dockView').onclick=()=>{if(page==='today')listOpen=!listOpen;else listOpen=false;navigate('today')}
+  $('#dockMic').onclick=()=>{if(page!=='today')navigate('today');$('#talkNow').click()}
+ }
+ $('#dockView').innerHTML=page==='today'&&!listOpen?'☷ Agenda':'◉ Clock'
+ dock.querySelectorAll('[data-nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===page?'page':'false'))
+}
+
 function bindOrbit(){
+ bindDock()
  if(!$('.orbitHome')){chatOpen=false;return}
  const open=listen=>{chatOpen=true;render();if(listen)$('#speak').click();else $('#say').focus()}
  $('#talkNow').onclick=()=>open(true)
