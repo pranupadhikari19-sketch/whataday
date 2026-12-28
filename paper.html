@@ -1,0 +1,1593 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17151e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>WhatADay · Paper preview</title><style>
+:root{color-scheme:dark;--bg:#17151e;--panel:#211e2a;--raised:#2a2634;--line:#373140;--text:#f6f1f7;--muted:#a59eae;--accent:#ffab91;--ink:#25191a;--radius:22px;--nav:76px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-size:15px;-webkit-tap-highlight-color:transparent}body.light{color-scheme:light;--bg:#f7f3f5;--panel:#fff;--raised:#eee8ef;--line:#ddd4de;--text:#292330;--muted:#665e70}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit;border:0;background:none;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:active{transform:scale(.97)}button{transition:background .18s,transform .18s,color .18s}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);padding:12px;min-height:44px;font-size:16px}textarea{resize:vertical;min-height:76px}input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--accent)}input[type=color]{padding:4px;min-width:44px;width:50px}input[type=range]{padding:0}a{color:var(--accent)}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,6vw,54px);letter-spacing:-2px;line-height:1.05}h2{font-size:22px;letter-spacing:-.5px}h3{font-size:16px}small,.muted{color:var(--muted)}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:800}.shell{max-width:1200px;margin:auto;display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100dvh}.sidebar{position:sticky;top:0;height:100dvh;border-right:1px solid var(--line);padding:30px 20px;display:flex;flex-direction:column;gap:28px}.logo{font-weight:900;font-size:26px;letter-spacing:-1.7px;display:flex;align-items:center;gap:9px}.logo i{width:24px;height:24px;display:inline-block;background:var(--accent);border-radius:50% 50% 6px 50%;transform:rotate(-15deg)}.logo b{color:var(--accent)}.navs{display:flex;flex-direction:column;gap:4px}.navs button{display:flex;align-items:center;gap:13px;padding:13px;border-radius:13px;color:var(--muted);text-align:left;font-weight:650}.navs button.active,.navs button:hover{background:var(--raised);color:var(--text)}.navs button.active svg{color:var(--accent)}.sidebar .bottom{margin-top:auto}.main{min-width:0;padding:35px 38px 60px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.top .mobilelogo{display:none}.topactions{display:flex;align-items:center;gap:10px}.iconbtn{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:15px;background:var(--panel);flex-shrink:0}.iconbtn:hover{background:var(--raised)}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.primary{background:var(--accent);color:var(--ink);font-weight:800;border-radius:14px;min-height:46px;padding:12px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px}.secondary{border:1px solid var(--line);background:var(--raised);border-radius:12px;padding:11px 14px;min-height:44px;font-weight:650}.ghost{color:var(--muted);padding:10px;min-height:44px}.danger{color:#ff8f9d}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.stack{display:grid;gap:14px}.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0}.hero{position:relative;overflow:hidden;background:#392b3d;border:1px solid #5a4157;border-radius:28px;padding:23px;margin:22px 0;color:#fff4f0;display:flex;align-items:center;gap:20px;justify-content:space-between}.hero:after{content:'';position:absolute;width:250px;height:250px;right:-100px;top:-145px;border:1px solid #a96d87;border-radius:50%;box-shadow:0 0 0 24px #69445a,0 0 0 48px #4a3349;opacity:.45;pointer-events:none}.hero>*{position:relative;z-index:1}.hero h2{font-size:26px}.hero p{font-size:13px;color:#dac5d4;line-height:1.5;margin-top:6px}.ring{width:94px;height:94px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#ffb69f var(--pct),#61465e 0);position:relative}.ring:before{content:'';position:absolute;inset:8px;border-radius:50%;background:#392b3d}.ring strong{position:relative;font-size:25px;letter-spacing:-1px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.sectionhead button{color:var(--accent);font-size:13px;font-weight:700;min-height:44px}.daystrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0 20px}.daystrip button{display:grid;justify-items:center;gap:7px;min-height:67px;padding:9px 0;border-radius:15px;color:var(--muted);border:1px solid transparent}.daystrip strong{font-size:17px;color:var(--text)}.daystrip .selected{background:var(--accent);color:var(--ink)}.daystrip .selected strong{color:var(--ink)}.daystrip .today:not(.selected){border-color:var(--line)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0}.task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);min-width:0}.task:last-child{border-bottom:0}.task .taskbody{flex:1;min-width:0;text-align:left;padding:0;display:grid;gap:5px;overflow-wrap:anywhere}.task .taskbody strong{font-size:15px;font-weight:650}.task.done strong{text-decoration:line-through;color:var(--muted)}.meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.check{width:27px;height:27px;border:1.5px solid var(--muted);border-radius:10px;display:grid;place-items:center;flex-shrink:0;position:relative}.check:before{content:'';position:absolute;inset:-9px}.check.checked{background:var(--accent);border-color:var(--accent);color:var(--ink)}.check svg{width:17px;height:17px}.eventbar{width:4px;height:41px;border-radius:5px;flex-shrink:0}.time{font-size:12px;color:var(--muted);min-width:49px;text-align:right;font-variant-numeric:tabular-nums}.empty{padding:24px 5px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}.pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:100px;padding:7px 11px;color:var(--muted);font-size:12px;white-space:nowrap;min-height:35px}.pill.active{border-color:var(--accent);color:var(--accent);background:var(--panel)}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calgrid .weekday{text-align:center;font-size:11px;color:var(--muted);padding:8px 0}.cell{min-height:79px;border:1px solid var(--line);background:var(--panel);border-radius:10px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:8px;min-width:0}.cell.other{opacity:.35}.cell.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.cell.now .date{color:var(--accent);font-weight:900}.cell .date{font-size:13px}.calitem{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-align:left}.caldots{display:none}.progress{height:7px;background:var(--raised);border-radius:8px;overflow:hidden}.progress i{display:block;height:100%;background:var(--accent);border-radius:8px}.mobile-nav{display:none}.fab{display:none}.field{display:grid;gap:6px;min-width:0}.field label{font-size:12px;color:var(--muted);font-weight:700}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.overlay{position:fixed;inset:0;background:#09070cb0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(5px)}.sheet{background:var(--panel);border:1px solid var(--line);border-radius:25px;width:min(100%,510px);max-height:90dvh;overflow:auto;padding:23px;animation:slide .22s ease-out;overscroll-behavior:contain}.sheet form{display:grid;gap:13px}.sheet h2{margin-bottom:14px}.sheet .actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:8px}.handle{display:none}.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:40;background:var(--text);color:var(--bg);padding:13px 20px;border-radius:15px;font-weight:650;box-shadow:0 8px 35px #0006;max-width:90vw}.tag{font-size:11px;border-radius:8px;padding:4px 8px;background:var(--raised);color:var(--muted)}.project{display:grid;gap:14px}.modulegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.notice{padding:14px;border:1px dashed var(--line);border-radius:14px;font-size:13px;line-height:1.6;color:var(--muted)}.page{animation:fade .2s ease-out}.compact .task{padding:8px 0}.compact .card{padding:15px}.wide{grid-column:1/-1}.timelinehour{display:grid;grid-template-columns:50px 1fr;min-height:45px;border-bottom:1px solid var(--line);gap:10px;align-items:start;padding:8px 0}.timelinehour small{padding-top:4px}.timelineentry{padding:9px;border-radius:10px;background:var(--raised);border-left:3px solid var(--accent);text-align:left;width:100%;margin-bottom:5px}.settingsrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.settingsrow:last-child{border:0}.settingsrow input:not([type=color]):not([type=checkbox]),.settingsrow select{max-width:165px}.stat{font-size:32px;font-weight:800;letter-spacing:-1px}.barrow{display:grid;grid-template-columns:55px 1fr 35px;gap:10px;align-items:center;font-size:12px}.linkbutton{color:var(--accent);text-align:left;min-height:44px;padding:0}.hidden{display:none!important}@keyframes slide{from{transform:translateY(25px);opacity:.6}to{transform:none;opacity:1}}@keyframes fade{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}@media(max-width:740px){.shell{display:block}.sidebar{display:none}.main{padding:calc(15px + env(safe-area-inset-top)) 16px calc(120px + env(safe-area-inset-bottom));max-width:540px;margin:auto}.top{margin-bottom:24px}.top .mobilelogo{display:flex;font-size:23px}.top .desktopcrumb,.top .newdesktop{display:none}.topactions{gap:7px}.iconbtn{width:42px;height:42px}.grid2{grid-template-columns:1fr;gap:13px}.card{padding:16px;border-radius:20px}.hero{margin:18px 0;padding:19px;gap:12px}.hero h2{font-size:23px}.ring{width:80px;height:80px}.ring strong{font-size:22px}.daystrip{margin:10px 0 15px}.mobile-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);border-top:1px solid var(--line);padding:7px 5px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 35px #0002}.mobile-nav button{display:grid;justify-items:center;gap:4px;font-size:10px;color:var(--muted);min-height:52px;align-content:center}.mobile-nav button.active{color:var(--accent);font-weight:800}.mobile-nav svg{width:22px;height:22px}.fab{display:grid;place-items:center;position:fixed;bottom:calc(75px + env(safe-area-inset-bottom));right:19px;z-index:11;background:var(--accent);color:var(--ink);width:57px;height:57px;border-radius:20px;box-shadow:0 7px 25px #0005}.fab svg{width:27px;height:27px}.cell{min-height:47px;align-items:center;padding:6px 2px;gap:6px}.calitem{display:none}.caldots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}.caldots .dot{width:5px;height:5px}.overlay{padding:0;align-items:flex-end}.sheet{width:100%;max-height:92dvh;border-radius:25px 25px 0 0;padding:14px 18px calc(20px + env(safe-area-inset-bottom))}.handle{display:block;width:36px;height:4px;background:var(--muted);opacity:.5;border-radius:10px;margin:0 auto 16px}.toast{bottom:calc(145px + env(safe-area-inset-bottom))}.modulegrid{gap:9px}.fields{gap:8px}.top .logo i{width:20px;height:20px}.task .taskbody strong{font-size:14px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}} 
+[data-duration-field][hidden],[data-end-field][hidden],#itemForm .field[hidden]{display:none!important}[data-time-mode]{min-height:44px}.time{text-align:right}.time small{white-space:nowrap}
+.modeTabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--raised);padding:4px;border-radius:15px;margin-top:16px}
+.modeTabs button{color:var(--muted);font-size:13px;font-weight:600;padding:11px 0;border-radius:12px;background:transparent;border:0}
+.modeTabs button[aria-pressed=true]{background:var(--panel);color:var(--accent);box-shadow:0 1px 5px #0002}
+.dateBar{display:flex;align-items:center;gap:3px;margin:14px 0}
+.dateBar h2{font-size:clamp(16px,4vw,22px);flex:1;margin:0}
+.dateBar .iconbtn{width:38px;height:40px}
+.dayGrid{position:relative;margin:14px 0 0 59px;isolation:isolate;font-variant-numeric:tabular-nums}
+.daySlot{position:absolute;display:flex;align-items:center;left:-59px;width:calc(100% + 59px);height:60px;color:var(--muted);background:transparent;border:0;padding:0;text-align:right;font-size:11px}
+.daySlot b{width:59px;padding-right:9px;font-weight:550;white-space:nowrap}
+.daySlot.half b{opacity:.68;font-weight:400}
+.daySlot span{height:100%;flex:1;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.daySlot.half span{border-top-style:dashed}
+.daySlot i{font-size:19px;font-style:normal;opacity:0}
+.daySlot:is(:hover,:focus-visible,:active) span{background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:8px}
+.daySlot:is(:hover,:focus-visible,:active) i{opacity:1}
+.dayBlock{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;justify-content:flex-start;overflow:hidden;border:1px solid var(--panel);border-left:4px solid var(--tint);border-radius:10px;padding:9px 10px;color:var(--text);background:color-mix(in srgb,var(--tint) 19%,var(--panel))}
+.dayBlock strong,.dayBlock span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
+.dayBlock strong{font-size:14px;line-height:18px}
+.dayBlock span{font-size:11px;line-height:15px;opacity:.82}
+.dayBlock.short{padding:0 4px;justify-content:center;gap:0}
+.dayBlock.short span{display:none}
+.dayBlock.short strong{font-size:11px;line-height:1}
+.nowLine{position:absolute;z-index:2;pointer-events:none;left:0;right:0;border-top:2px solid var(--accent)}
+.nowLine:before{content:'';position:absolute;top:-5px;left:-3px;background:var(--accent);width:8px;height:8px;border-radius:50%}
+.dayHint{color:var(--muted);font-size:13px;margin:6px 0 0}
+.talkBox{background:var(--raised);border-radius:18px;padding:16px;display:grid;gap:12px}
+#routineForm small,#routineResult small,#routineForm p{display:block;color:var(--muted);line-height:1.45;font-size:13px}
+#routineForm .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+#routineForm input,#routineForm select{min-width:0}
+#routineForm summary,#routineResult summary{cursor:pointer;padding:10px 0;font-weight:650}
+#routineForm textarea{min-height:75px;font-size:16px}
+.planLine{border-left:3px solid var(--accent);padding:6px 12px;margin:10px 0}
+.planChoice{display:block;text-align:left;line-height:1.6}
+.planChoice:first-of-type{border:1px solid var(--accent)}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.places small{background:var(--panel);padding:8px;border-radius:9px}
+#routineForm summary{color:var(--accent)}#routineForm a{color:inherit}#routineForm .talkBox{min-width:0}
+#routineForm .secondary{white-space:normal}
+
+.week-goal-summary{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.week-goal-summary span,.week-badge{background:var(--panel);border:1px solid var(--line,#514754);border-radius:999px;padding:6px 10px;font-size:13px}.week-intro p{margin:9px 0 14px}.week-days{display:grid;gap:7px;margin:10px 0}.week-day{padding:11px 10px;border-radius:12px;border:1px solid var(--line,#514754);background:var(--panel)}.week-day.picked{border-color:var(--accent)}.week-day>label:first-child{display:flex;align-items:center;gap:12px;margin:0}.week-day input[type=checkbox]{width:20px;height:20px;flex:none}.week-day small{display:block;color:var(--muted)}.week-time{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0 0;font-size:13px}.week-time input{width:140px;max-width:50%;min-width:0}.week-result-day{border-top:1px solid var(--line,#514754);padding:10px 0}.week-result-day h4{font-size:15px;margin:0 0 7px}.week-result-day h4 small{font-weight:400;color:var(--muted)}.week-result-line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;font-size:14px;flex-wrap:wrap}.week-result-line .week-badge{color:var(--accent);font-size:12px;padding:3px 8px}.week-result-day p{font-size:13px}#weekForm summary,#weekResult summary{cursor:pointer;padding:10px 0;font-weight:650}#weekForm textarea{font-size:16px}
+:root{--radius:16px}
+body{letter-spacing:-.014em;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font-family:inherit}
+h1,h2,h3{letter-spacing:-.038em;text-wrap:balance}
+.page>.grid2>.stack>.card,.page>.card,.talkBox,.week-day:not(.picked){border:0;background:transparent;border-radius:0;padding:12px 0}
+.page .sectionhead{margin-bottom:4px}
+.page .stack{align-content:start}
+.task{gap:10px;padding:15px 0}
+.task .time,.dayBlock span{white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+.taskbody strong{font-weight:590;line-height:1.32}
+.task .meta{line-height:1.4;font-size:12px}
+.sheet{border:none;box-shadow:0 16px 72px #0004}
+.sheet>.row:first-of-type,.sheet>.handle+.row{padding-bottom:10px}
+.sheet form,.fields,.sheet form>*,.stack>*{min-width:0}
+.fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+input,select,textarea{min-width:0;max-width:100%;font-size:16px}
+input[type=time],input[type=date]{width:100%;min-width:0;box-sizing:border-box;padding-inline:8px}
+.sheet summary,.conversation summary{cursor:pointer;padding:13px 0;font-weight:600}
+.sheet details,.conversation details{border-top:1px solid var(--line)}
+.primary,.secondary,.pill{border-radius:99px;font-weight:600}
+.modeTabs{background:transparent;border-bottom:1px solid var(--line);border-radius:0;gap:5px}
+.dayBlock{border-radius:9px;background:color-mix(in srgb,var(--tint) 12%,var(--panel));border-left-width:3px}
+.conversation{max-width:780px;margin:clamp(12px,4vh,46px) auto 32px}
+.conversation h1{margin:9px 0 18px;font-size:clamp(27px,5vw,42px);font-weight:620;letter-spacing:-.05em}
+.ahead{font-size:14px;color:var(--muted);margin-bottom:16px;text-align:left}
+.ahead i{background:var(--accent);display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px}
+.compose{border:1px solid color-mix(in srgb,var(--text) 16%,transparent);background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 5%,var(--panel)),var(--panel));border-radius:26px;padding:15px;box-shadow:0 10px 36px #00000010}
+.compose:focus-within{border-color:var(--accent)}
+#say{background:transparent;border:none;resize:none;box-shadow:none;outline:none;width:100%;min-height:72px;padding:4px 4px 12px;font:inherit;font-size:17px;line-height:1.5}
+#say::placeholder{color:var(--muted)}
+#send,#speak{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
+#send{background:var(--text);color:var(--bg);font-size:25px}
+#speak{background:var(--raised)}
+#speak.listening{color:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 18%,transparent)}
+#locate{color:var(--muted);margin-right:auto;padding:10px 2px;font-size:14px;text-align:left;overflow-wrap:anywhere}
+#locate[aria-pressed=true]{color:var(--accent)}
+.suggest{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.suggest button{border:1px solid var(--line);border-radius:99px;padding:10px 13px;font-size:13px}
+#thread{max-height:35dvh;overflow:auto}
+#thread>div{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin-bottom:14px}
+.mine{width:fit-content;max-width:90%;margin-left:auto;background:var(--raised);padding:10px 16px;border-radius:21px 21px 5px 21px}
+#feedback:not(:empty){padding-top:10px;color:var(--muted);font-size:13px}
+#answer form{display:grid;gap:12px}
+#answer #routineForm>.talkBox:first-child{display:none}
+#answer #routineForm{margin-top:16px}
+#answer .planChoice{border-radius:14px;text-align:left}
+.step{display:flex;align-items:center;gap:15px;min-height:54px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:500;font-size:16px}
+.step input[type=checkbox]{width:23px;height:23px;flex:none;accent-color:var(--accent)}
+.step input:checked+span{text-decoration:line-through;color:var(--muted)}
+.session progress{width:100%;height:6px;accent-color:var(--accent);margin:15px 0 5px}
+.session>.row{margin-top:14px}
+.session .actions{position:sticky;bottom:0;background:var(--panel);padding:14px 0}
+body:has(.conversation) #fab{display:none}
+@media(max-width:540px){.suggest{gap:6px}.suggest button{padding:10px;font-size:12px}.task{gap:8px;flex-wrap:wrap}.task .time{font-size:12px}.taskbody{min-width:80px}.task .meta{font-size:11px}.conversation{margin-bottom:20px}.daystrip button{min-height:56px}.sheet{padding-inline:16px}.sheet .fields>.field{align-content:start}}
+body.light{--bg:#faf8f2;--panel:#fffef9;--raised:#edece6;--line:#dfded6;--text:#212826;--muted:#606863}
+body:not(.light){--bg:#131a22;--panel:#19222d;--raised:#263240;--line:#33404e;--text:#f7f6ed;--muted:#acb9c6;--accent:#96baff;--ink:#131a22}
+h1,.conversation h1,.top .mobilelogo,.folio h2,.sheet h2,.project h2{font-family:"Iowan Old Style",Georgia,serif;font-weight:400;letter-spacing:-.045em}
+h1,.conversation h1{font-size:clamp(38px,4.5vw,62px);line-height:1.05}
+.top .mobilelogo{display:flex;gap:0;font-size:25px;white-space:nowrap}
+.logo b{font-weight:400;font-style:italic}.logo i{display:none}
+.logo:before{content:'✳';color:var(--accent);margin-right:8px;font:23px Georgia}
+.logo:after{content:'PREVIEW';font:600 9px system-ui;letter-spacing:1.2px;color:var(--muted);margin:4px 0 0 12px}
+.eyebrow,.sectionhead h3{font:600 11px/1.45 system-ui;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
+.shell{display:block;max-width:1240px;padding:0 5vw}
+.main{padding:0 0 90px;margin:auto;max-width:none}
+.sidebar,.desktopcrumb,.newdesktop.primary{display:none}
+.top{height:85px;border-bottom:1px solid var(--line);margin:0 0 38px;gap:12px}
+.topactions{gap:2px}
+.iconbtn,.navs button,.navs button.active,.navs button:hover,.mobile-nav button,.secondary,.pill,.pill.active,.suggest button,.card,.talkBox,.week-day,.sheet details{background:none;border:0;box-shadow:none;border-radius:0}
+.top .navs{flex-direction:row;gap:1vw}
+.top .navs button{font-weight:500;padding:12px 6px;font-size:14px}
+.top .navs svg{display:none}
+.top .navs button.active,.navs button:hover,.pill.active,.secondary,.suggest button,.sectionhead button,.mobile-nav button.active{color:var(--accent)}
+.top .navs button.active,.pill.active,.modeTabs button[aria-pressed=true]{box-shadow:inset 0 -2px var(--accent);background:none;border-radius:0}
+.page:not(:has(.folio)){max-width:840px;margin:auto}
+.folio{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
+.folio>*{min-width:0}
+.folio .conversation{margin:16px 0 0;position:sticky;top:28px;max-height:calc(100dvh - 56px);overflow:auto;scrollbar-width:thin}
+.conversation h1{margin:15px 0 18px;text-wrap:balance}
+.conversation h1 em{font-weight:400;color:var(--accent)}
+.horizon{display:block;width:100%;height:auto;margin:0 0 22px;stroke:none}
+.horizon path{stroke:var(--accent);fill:none;stroke-width:1.45}
+.compose,.compose:focus-within{border:0;border-block:1px solid var(--line);background:none;box-shadow:none;border-radius:0;padding:16px 0 10px}
+.compose:focus-within{border-bottom-color:var(--accent)}
+#say{font-size:18px;padding:0;min-height:56px;line-height:1.45}
+#speak,#send,.fab{border-radius:50%;background:var(--accent);color:var(--ink)}
+#speak{background:none;color:var(--accent);border:1px solid var(--line)}
+.suggest{gap:18px;margin:4px 0}
+.suggest button{padding:0;min-height:42px;font-weight:500}
+.ahead{font-size:13px;margin:0 0 20px;padding:0}
+.mine{background:transparent;color:var(--muted);text-align:right;padding:0 0 0 12px;font-style:italic;border-radius:0}
+#thread .reply{font-size:17px;line-height:1.5}
+#answer .planChoice,.planLine,.week-result-day{border:0;border-top:1px solid var(--line);background:none;border-radius:0;padding:14px 0}
+.folio h2{font-size:34px}
+.dateNav{display:flex;align-items:center;gap:2px}
+.dateNav h2{flex:1}
+.dateNav button{min-width:38px;padding:6px;min-height:44px}
+.daystrip,.calgrid{gap:0}
+.daystrip{margin:13px 0 19px}
+.daystrip button,.daystrip .selected,.daystrip .today:not(.selected){padding:7px 0;gap:3px;background:none;border:none;color:var(--muted)}
+.daystrip button strong,.cell .date{font-size:15px;font-weight:500;display:grid;place-items:center;width:33px;height:33px;border-radius:50%}
+.daystrip .selected strong,.cell.sel .date,.cell.now.sel .date{background:var(--accent);color:var(--ink)}
+.daystrip .selected,.daystrip .today,.cell.now .date{color:var(--accent)}
+.daystrip small{font-size:11px}.daystrip .dot{width:4px;height:4px}
+.folio .grid2,.modulegrid{display:block}
+.card,.page .stack>.card,.page .grid2>.stack>.card,.sheet .talkBox,.week-day,.week-day.picked{padding:12px 0;border:0;background:none;border-radius:0;box-shadow:none}
+.card[data-nav],.project,.week-day,.week-day.picked{border-bottom:1px solid var(--line)!important;padding:18px 0!important}
+.week-day.picked{color:var(--accent)}
+.sectionhead{border-bottom:1px solid var(--line);padding-bottom:8px;min-height:35px}
+.sectionhead button{font-size:13px;font-weight:500}
+.task,.compact .task{gap:12px;border:0;padding:14px 0;position:relative;flex-wrap:nowrap}
+.task+.task:before{content:'';position:absolute;height:1px;top:0;left:34px;right:0;background:var(--line)}
+.taskbody{min-width:0;gap:5px}.taskbody strong{font-weight:540;font-size:16px}
+.task .time{font-size:12px;letter-spacing:-.02em;color:var(--muted)}
+.check{border-radius:50%;width:21px;height:21px;border-width:1px}
+.eventbar{width:9px;height:9px;border-radius:50%;margin:0 6px;flex-shrink:0}
+.meta .dot{display:none}.task .ghost{min-width:26px!important;padding:0!important}
+.empty{text-align:left;padding:16px 0}
+.secondary,.pill{padding:8px 5px;font-weight:500}.pill{font-size:13px}
+.primary{font-weight:550;border-radius:24px}.chips{gap:12px}
+.modeTabs{padding:0}.modeTabs button[aria-pressed=true]{color:var(--accent)}
+.cell,.cell.sel{box-shadow:none;background:none;border:0;border-top:1px solid var(--line);border-radius:0}
+.dayBlock{border:0;border-left:2px solid var(--tint);border-radius:0;padding:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--tint) 18%,var(--bg)),color-mix(in srgb,var(--tint) 5%,var(--bg)))}
+.daySlot.half span{opacity:.45}
+.overlay{background:#131c3438;backdrop-filter:blur(7px)}
+.sheet{background:var(--bg);border-radius:18px;padding:26px;box-shadow:0 20px 80px #18244321}
+.sheet h2{font-size:30px;margin:0}.sheet form{gap:19px}
+.sheet .actions,.session .actions{background:var(--bg)}
+input:not([type=checkbox]):not([type=range]):not([type=color]),select,textarea:not(#say){background:none;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:9px 0}
+input:focus,textarea:focus,select:focus{outline:none;border-bottom-color:var(--accent)!important}
+.field label{font-size:12px;font-weight:500;color:var(--muted)}
+.fields{gap:16px}.sheet summary,.conversation summary{font-weight:500}
+.sheet details{border-top:1px solid var(--line)}
+#itemForm input[name=title]{font:25px Georgia,serif}
+@media(max-width:900px){.top .navs{gap:3px}.top .navs button{font-size:13px}.folio{gap:4vw}.shell{padding:0 3vw}}
+@media(max-width:740px){
+.shell{padding:0 20px}.top .navs{display:none}
+.main{max-width:550px;padding:env(safe-area-inset-top) 0 calc(120px + env(safe-area-inset-bottom))}
+.top{height:62px;margin-bottom:21px;border:0}.top .mobilelogo{font-size:24px}
+.folio{display:block}.folio .conversation{position:static;max-height:none;overflow:visible;margin:0 0 24px}
+.horizon{margin-bottom:18px}.conversation h1{font-size:clamp(35px,9.6vw,45px);margin:8px 0 15px}
+.compose{padding:13px 0 8px}#say{min-height:51px;font-size:17px}
+.suggest{justify-content:space-between;gap:4px}.suggest button{font-size:13px}
+.folio h2{font-size:29px}
+.mobile-nav{background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(18px);box-shadow:none;border-color:var(--line);padding-top:6px}
+.mobile-nav button{font-size:11px;gap:6px}.mobile-nav button.active svg{stroke-width:2}
+.sheet{padding:15px 20px calc(22px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0}
+.cell{padding:5px 0;align-items:center}.task{gap:8px}.chips{gap:7px}.fab{box-shadow:0 3px 13px #13254225}
+}
+@media(max-width:365px){.shell{padding:0 14px}.task .time{font-size:11px}.logo:after{display:none}.task{gap:6px}}
+</style></head><body><div class="shell"><aside class="sidebar"><div class="logo"><i></i>WhatA<b>Day.</b></div><div class="bottom"><div class="eyebrow">Make time yours.</div><p class="muted" style="font-size:12px;margin-top:8px">Your space, your pace.</p></div></aside><main class="main"><header class="top"><div class="logo mobilelogo"><i></i>WhatA<b>Day.</b></div><div class="desktopcrumb eyebrow" id="crumb">Your workspace</div><div class="navs" id="desktopNav"></div><div class="topactions"><button class="iconbtn" id="tone" aria-label="Switch light and dark" style="font-size:22px">◐</button><button class="iconbtn" data-act="search" aria-label="Search" id="searchIcon"></button><button class="iconbtn" data-act="review" aria-label="Review unfinished tasks" id="reviewIcon"></button><button class="primary newdesktop" data-act="new">+ New item</button></div></header><div id="view"></div></main></div><nav class="mobile-nav" id="mobileNav"></nav><button class="fab" data-act="quick" aria-label="Add item" id="fab"></button><div id="modal"></div><div id="localAlerts" role="status" class="stack" style="position:fixed;top:env(safe-area-inset-top,0px);right:10px;max-width:min(360px,92vw);max-height:40vh;overflow:auto;z-index:42"></div><div id="toast" class="toast hidden" role="status"></div><input type="file" id="importFile" accept=".json,.ics" hidden><script>
+'use strict';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,today=()=>dateKey(new Date()),parseDate=s=>new Date((s||today())+'T12:00:00'),addDays=(s,n)=>{let d=parseDate(s);d.setDate(d.getDate()+n);return dateKey(d)},fmt=(s,opt={month:'short',day:'numeric'})=>s?parseDate(s).toLocaleDateString('en-US',opt):'',minutes=s=>{let [h,m]=(s||'00:00').split(':').map(Number);return h*60+m},hhmm=n=>`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`,clock=s=>s?new Date('2000-01-01T'+s).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'',color=s=>/^#[0-9a-f]{6}$/i.test(s||'')?s:'#a99acb';
+const ICONS={today:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 9h18M9 3v3m6-3v3m-7 8 3 3 5-6"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 14h2m4 0h2m-8 4h2"/>',tasks:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m6 9 1 1 2-2m3 1h5m-11 6 1 1 2-2m3 1h5"/>',projects:'<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z"/><path d="M8 13h8m-8 3h5"/>',more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',review:'<path d="M20 12a8 8 0 1 1-3-6M20 3v6h-6M12 8v5l3 2"/>',plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="m5 12 4 4 10-10"/>',left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',spark:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>'};const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||ICONS.more}</svg>`;
+const defaults=()=>({version:1,items:[],projects:[],modules:[],requests:[],categories:[['School','#8eaeff'],['Work','#72d7b2'],['ISAB','#f3ba70'],['Personal','#c6a3fa'],['Career','#f28da7'],['Health','#85d4dc'],['Finance','#e4d47f']].map(([name,color])=>({id:uid(),name,color})),settings:{name:'',accent:'#2457c6',theme:'light',density:'comfortable',start:'08:00',end:'21:00',weekStart:'1',showProgress:true,showReview:true,showWeek:true,home:'today',googleId:'',msId:'',msTenant:'common'},updated:0});let state;try{state=JSON.parse(localStorage.getItem('wad-paper-preview-1'))||defaults()}catch{state=defaults()}state.settings={...defaults().settings,...state.settings};state.modules||=[];state.requests||=[];let page=state.settings.home||'today',selected=today(),month=selected.slice(0,7),calMode='day',filter='open',catFilter='',searchText='',toastTimer,storageError=false;
+function save(){state.updated=Date.now();try{localStorage.setItem('wad-paper-preview-1',JSON.stringify(state));storageError=false}catch{storageError=true;toast('Storage unavailable. Export a backup before closing.')}window.whatadayCloud?.changed()}function toast(s){$('#toast').textContent=s;$('#toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.add('hidden'),3000)}function cat(id){return state.categories.find(c=>c.id===id)||{name:'Uncategorized',color:'#a59eae'}}function project(id){return state.projects.find(p=>p.id===id)}function get(id){return state.items.find(x=>x.id===id)}function activeTasks(){return state.items.filter(x=>x.type==='task'&&!x.done)}function missed(){let now=new Date(),t=hhmm(now.getHours()*60+now.getMinutes());return activeTasks().filter(x=>(x.planned&&x.planned<today())||(x.due&&(x.due<today()||x.due===today()&&x.dueTime&&x.dueTime<t)))}function visibleItem(x){return !x.planKind||x.planKind==="sleep"}function dayItems(d){return state.items.filter(visibleItem).filter(x=>x.planned===d||x.due===d||(x.type==='event'&&x.planned&&x.planned<=d&&x.endDate&&x.endDate>=d))}function sortItems(xs){return [...xs].sort((a,b)=>(a.done-b.done)||((a.time||'99:99').localeCompare(b.time||'99:99'))||((a.due||'9999').localeCompare(b.due||'9999')))}function applyTheme(){let ac=color(state.settings.accent),rgb=[1,3,5].map(i=>parseInt(ac.slice(i,i+2),16)),lum=rgb.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);document.documentElement.style.setProperty('--accent',ac);document.documentElement.style.setProperty('--ink',lum>.179?'#15131b':'#ffffff');document.body.classList.toggle('light',state.settings.theme==='light');document.body.classList.toggle('compact',state.settings.density==='compact');document.querySelector('meta[name=theme-color]').content=state.settings.theme==='light'?'#faf8f2':'#131a22'}
+let pendingAction=null,session=[],draft='',geoWatch=null,livePoint=null,geoText='Use location',voice=null,lastFocus=''
+const micGlyph='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v5"/></svg>'
+const shortRange=x=>{
+ if(!x.time)return ''
+ const end=minutes(x.time)+Number(x.duration||30),a=clock(x.time),b=clock(hhmm(end%1440))
+ return (a.slice(-2)===b.slice(-2)?a.replace(/\s*[ap]m$/i,''):a)+'–'+b+(end>=1440?' +1d':'')
+}
+function agentHome(d){
+ const upcoming=dayItems(d).filter(x=>!x.done&&x.planned===d&&x.time&&new Date(d+'T'+x.time).getTime()+x.duration*60000>Date.now()).sort((a,b)=>a.time.localeCompare(b.time))[0]
+ return `<section class="conversation">
+ ${!session.length?`<svg class="horizon" viewBox="0 0 460 78" aria-hidden="true"><circle cx="345" cy="36" r="28" fill="#f6aa66"/><path d="M0 55 Q72 12 146 42 T293 43 T460 36"/><path d="M0 63 C110 5 170 94 302 49 Q390 15 460 46" opacity=".65"/><path d="M0 71 Q80 30 163 59 T318 54 Q394 26 460 56" opacity=".4"/><path d="M126 16 q7 -2 11 4 q2 -6 10 -7 M158 9 q5 -2 9 2 q2 -4 7 -6"/></svg>`:''}
+ <div class="eyebrow">${fmt(d,{weekday:'long',month:'long',day:'numeric'})}</div>
+ <h1>${session.length?'What’s next?':'What’s on your <em>mind?</em>'}</h1>
+ ${upcoming?`<button class="ahead" data-act="openBlock" data-id="${esc(upcoming.id)}"><i></i>${esc(upcoming.title)} · ${shortRange(upcoming)}</button>`:''}
+ <div id="thread" aria-live="polite"></div>
+ <div class="compose">
+ <textarea rows="2" id="say" aria-label="Tell WhatADay your plans" placeholder="Tell me what you’d like to plan…">${esc(draft)}</textarea>
+ <div class="row"><button id="locate" aria-pressed="${geoWatch!==null}" title="Update your location while Today is open">◎ ${esc(geoText)}</button>
+ <button id="speak" aria-label="Speak your plan">${micGlyph}</button><button id="send" aria-label="Send plan">↑</button></div></div>
+ <div id="feedback" role="status"></div>
+ <div class="suggest"><button id="agendaAsk">My agenda</button><button data-act="smart">Plan my time</button><button data-act="smartWeek">Plan my week</button></div>
+ <div id="answer"></div><small>Sample calendar · Saved separately on this device</small></section>`
+}
+function stopGeo(){
+ $('#routineForm')?.resetLive?.()
+ if(geoWatch!==null)navigator.geolocation?.clearWatch(geoWatch)
+ geoWatch=null;livePoint=null;geoText='Use location'
+ if($('#locate')){$('#locate').textContent='◎ '+geoText;$('#locate').setAttribute('aria-pressed','false')}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopGeo();voice?.abort()}})
+function locationToggle(){
+ const note=$('#feedback')
+ if(geoWatch!==null){stopGeo();note.textContent='Location off';return}
+ if(!navigator.geolocation?.watchPosition){note.textContent='Location unavailable. Select a starting point in Plan my time.';return}
+ note.textContent='Location stays on this device while Today is open. Tap again to stop.'
+ geoWatch=navigator.geolocation.watchPosition(({coords:c})=>{
+  if(!$('#locate')||document.hidden)return stopGeo()
+  if(c.accuracy>300){$('#routineForm')?.resetLive?.();livePoint=null;note.textContent='Location too imprecise. Waiting for a better reading.';return}
+  const b=travel.book(),point=[c.latitude,c.longitude],nearest=Object.keys(b.points).sort((a,z)=>travel.distance(point,b.points[a])-travel.distance(point,b.points[z]))[0]
+  const key=nearest&&travel.distance(point,b.points[nearest])<.2?nearest:'gps'
+  livePoint={point,key,checked:Date.now()};geoText=key==='gps'?'Location on':b.names[key]
+  $('#locate').textContent='◎ '+geoText;$('#locate').setAttribute('aria-pressed','true')
+  if($('#routineForm')?.useLive)$('#routineForm').useLive()
+ },()=>{stopGeo();if($('#feedback'))$('#feedback').textContent='Could not locate you. Choose a starting point manually.'},{maximumAge:30000,timeout:20000})
+}
+function showThread(){
+ const el=$('#thread');if(!el)return
+ el.innerHTML=session.slice(-6).map(([who,text])=>`<div class="${who}">${esc(text)}</div>`).join('')
+ el.scrollTop=el.scrollHeight
+}
+function respond(text){session.push(['reply',text]);showThread()}
+function bindAgent(){
+ if(!$('#say')?.style||!$('#say').addEventListener){stopGeo();voice?.abort();return}
+ showThread()
+ if(pendingAction)pendingAction()
+ const box=$('#say'),note=$('#feedback'),mic=$('#speak')
+ $('#locate').onclick=locationToggle
+ box.oninput=()=>{draft=box.value;box.style.height='auto';box.style.height=Math.min(160,box.scrollHeight)+'px'}
+ box.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#send').click()}}
+ $('#agendaAsk').onclick=()=>{box.value='What’s on my agenda?';$('#send').click()}
+ mic.onclick=()=>{
+  if(voice){voice.stop();return}
+  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition
+  if(!Speech){box.focus();note.textContent='Use your keyboard microphone for dictation.';return}
+  const rec=voice=new Speech();rec.lang='en-US';rec.interimResults=true
+  note.textContent='Listening… Tap to stop. Your browser may process speech online.';mic.classList.add('listening')
+  rec.onresult=e=>{if(voice!==rec)return;box.value=Array.from(e.results,r=>r[0].transcript).join(' ');box.oninput();if(e.results[e.results.length-1].isFinal&&box.isConnected)$('#send').click()}
+  rec.onend=()=>{if(voice===rec)voice=null;mic.classList.remove('listening');if(note.textContent.startsWith('Listening'))note.textContent=''}
+  rec.onerror=()=>note.textContent='Try again or type your request.'
+  try{rec.start()}catch{rec.onend();rec.onerror()}
+ }
+ $('#send').onclick=()=>{
+  const text=box.value.trim();if(!text){box.focus();return}
+  note.textContent='';session.push(['mine',text]);box.value=draft='';box.style.height='';showThread()
+  pendingAction=null;$('#answer').innerHTML='';handlePlan(text)
+ }
+}
+function normalizeDates(text){return text.replace(/\b(?:tmrw|tmr|tmw|tomrw|tomorow|tommorow|tommorrow)\b/gi,'tomorrow')}
+function handlePlan(text){
+ text=normalizeDates(text)
+ const previous=$('#answer').pending
+ delete $('#answer').pending
+ if(previous&&/^(?:(?:actually|please|instead|move (?:it|that)|change (?:it|that)|make it|reschedule it|to|at|for|tomorrow|today)[, ]+)*\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?(?: (?:instead|please|tomorrow|today))?[.!]?$/i.test(text)){
+  const m=text.match(/(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*([ap])\.?m/i)
+  if(m&&previous.snap===JSON.stringify(state.items)){
+   const x=previous.x
+   x.time=hhmm(+m[1]%12*60+(m[3].toLowerCase()==='p'?720:0)+Number(m[2]||0))
+   if(/tomorrow/i.test(text))x.planned=addDays(today(),1)
+   else if(/today/i.test(text))x.planned=today()
+   x.endDate=minutes(x.time)+x.duration>=1440?addDays(x.planned,1):''
+   return previewItem(x,previous.old)
+  }
+  return respond('Please repeat the item and time so I can check the current calendar.')
+ }
+
+ const batch=text.split(/\n+|;\s*(?=(?:add |remind |schedule |create ))/i).map(s=>s.trim()).filter(Boolean)
+ if(batch.length>1){
+  const target=$('#answer'),pending=[]
+  for(const line of batch){
+   const o=planner.interpret(line,selected,today())
+   const title=line.replace(/^(?:add |task |remind me to |remember to |create )+/i,'').replace(/\b(?:today|tomorrow)\b/ig,'').trim()
+   if(!title||/\d|\b(?:move|due|schedule|by|at|on|shift|delete|cancel|event)\b/i.test(line))return respond('For a list, send one untimed task per line. Send timed requests separately.')
+   pending.push({id:uid(),type:'task',title,planned:o.date,time:'',duration:30,category:'',priority:'normal',project:'',due:'',dueTime:'',notes:'',repeat:'none',created:Date.now(),done:false,subtasks:[]})
+  }
+  respond(pending.map(x=>fmt(x.planned)+' · '+x.title).join('\n'))
+  target.innerHTML='<button class="primary">Add '+pending.length+' tasks</button>'
+  target.firstElementChild.onclick=()=>{state.items.push(...pending);respond('Added '+pending.length+' tasks.');commit()}
+  return
+ }
+
+ const out=$('#answer'),base=selected<today()?today():selected
+ const info=planner.interpret(text,base,today()),q=text.toLowerCase(),date=info.date
+ if(/^(?:show|what|read|list).*(agenda|schedule|on my calendar|planned|tasks|do i have)/i.test(text)){
+  const xs=sortItems(dayItems(date))
+  return respond(fmt(date)+'\n'+(xs.map(x=>(shortRange(x)||'Anytime')+'   '+x.title).join('\n')||'Your calendar is clear.'))
+ }
+ const change=/^(?:please )?(?:move|reschedule|shift|push|make it|actually|change)\b/i.test(text)
+ const matches=state.items.filter(x=>visibleItem(x)&&!x.done&&x.title&&q.includes(x.title.toLowerCase())&&(!x.planned||x.planned>=today()))
+ const old=change?(matches.length===1?matches[0]:!matches.length&&/\b(it|that|actually)\b/i.test(text)?get(lastFocus):null):null
+ if(change&&!old)return respond('Which item should I move? Use its full title, or tap a specific block to edit it.')
+ const clockMatch=text.match(/\b(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*([ap])\.?m\.?/i)
+ if(!clockMatch&&/\b(?:at|to)\s*\d{1,2}(?::\d\d)?\b/i.test(text)&&!bedtimeRequest(text))return respond('Please include AM or PM with the time.')
+ const range=text.match(/\b(?:from |at )?(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*([ap]m)?\s*(?:to|until|–|-)\s*(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*([ap]m)\b/i)
+ if(range){
+  const m=(h,n,ap)=>h%12*60+(ap.toLowerCase()==='pm'?720:0)+Number(n||0)
+  let a=m(range[1],range[2],range[3]||range[6]),b=m(range[4],range[5],range[6])
+  if(!range[3]&&a>b)a=(a+720)%1440
+  info.duration=(b-a+1440)%1440
+  if(!info.duration)return respond('Give me different start and end times.')
+  info.start=hhmm(a)
+ }
+ const timed=range||clockMatch&&!/\b(?:before|after|by|until)\s*$/i.test(text.slice(0,clockMatch.index))
+ const due=/\b(eod|end of (?:the )?day)\b/i.test(text)
+ const list=text.match(/^(.+?)\s*:\s*([^:]+[,;][^:]+)$/)
+ if(!change&&!timed&&!due&&!list&&!bedtimeRequest(text)&&!weekRequest(text,new Date(),mondayOf(base))&&/^(?:how|why|where|what|who|when|delete|cancel)\b/i.test(text))return respond('I can show your agenda, add tasks, and find or move time. For example, “Find time to study tomorrow for 45 minutes.”')
+ if(!change&&(bedtimeRequest(text)||!range&&weekRequest(text,new Date(),mondayOf(base))||!timed&&!due&&!list&&!/^(add |remind me |task |create |remember )/i.test(text))){
+  smart('',out)
+  $('#askPlan').value=text;$('#readPlan').click()
+  if(out.querySelector('#routineForm')&&!$('#routineForm').elements.visit.checked&&$('#routineForm').elements.activity.value)$('#routineForm').requestSubmit()
+  return
+ }
+ if(old&&state.items.some(y=>y.tripFor===old.id)){
+  if(old.type!=='task')return editor(old.id)
+  smart(old.id,out);const v=$('#routineForm').elements
+  v.date.value=/today|tomorrow|day\b/i.test(text)?date:old.planned
+  if(range)v.duration.value=info.duration
+  if(timed)v.notBefore.value=range?info.start:hhmm(+clockMatch[1]%12*60+(clockMatch[3].toLowerCase()==='p'?720:0)+Number(clockMatch[2]||0))
+  respond('I’ll check travel and prep too. The requested time is the earliest start.')
+  $('#routineForm').requestSubmit();return
+ }
+ const title=(list?list[1]:text).replace(/^(?:(?:please |add |create |schedule |remember to |remind me to |task |an? |event |checklist for |checklist )+)/i,'').replace(range?range[0]:timed?clockMatch[0]:'','').replace(/\b(?:(?:on |by |due |for )?(?:today|tomorrow|tonight|eod|end of (?:the )?day|(?:mon|tues|wednes|thurs|fri|satur|sun)day)|for (?:\d+|an?|one|two) (?:hours?|minutes?|mins?|hrs?))\b/gi,'').replace(/\s+/g,' ').trim().replace(/\s+(?:at|due|by)$/i,'').trim()
+ if(!old&&!title)return respond('What should I call it?')
+ const d=old&&!/tomorrow|today|day\b/i.test(text)?old.planned||date:date
+ const t=range?info.start:timed?hhmm(+clockMatch[1]%12*60+(clockMatch[3].toLowerCase()==='p'?720:0)+Number(clockMatch[2]||0)):old?.time||''
+ const x=old?{...old}:{id:uid(),type:!due&&/\b(event|meeting|appointment|shift)\b/i.test(text)?'event':'task',title:(title[0].toUpperCase()+title.slice(1)).replace(/[,;]+$/,'').replace(/ for reschedule$/i,' to reschedule'),duration:info.duration,category:'',priority:'normal',project:'',due:'',dueTime:'',notes:'',repeat:'none',created:Date.now(),done:false,subtasks:list?list[2].split(/[,;]/).map(t=>({id:uid(),title:t.trim(),done:false})).filter(s=>s.title):[]}
+ if(range)x.duration=info.duration
+ if(x.source||x.planKind)return respond('This block comes from an import or routine. Open it to review changes.')
+ Object.assign(x,{planned:d,time:t,endDate:t&&minutes(t)+x.duration>=1440?addDays(d,1):''})
+ if(due)Object.assign(x,{eod:true,due:d,dueTime:'23:59'})
+ return previewItem(x,old)
+}
+function previewItem(x,old){
+ const out=$('#answer'),d=x.planned,t=x.time,due=x.eod
+ const start=new Date(d+'T'+t).getTime()
+ const conflicts=!t?[]:state.items.filter(y=>y.id!==x.id&&y.planned&&!y.done&&(!y.time?y.type==='event'&&y.planned<=d&&(y.endDate||y.planned)>=d:new Date(y.planned+'T'+y.time).getTime()<start+x.duration*60000&&new Date(y.planned+'T'+y.time).getTime()+(y.duration||30)*60000>start))
+ const snap=JSON.stringify(state.items)
+ const conflict=conflicts.length>0
+ const summary=x.title+' · '+fmt(d)+(t?' · '+shortRange(x):'')+(due?' · Due 11:59 PM':'')
+ const warning=conflict?'\nHeads up, you also have '+conflicts.map(y=>y.title+' ('+(y.time?shortRange(y):'all day')+')').join(', ')+'.':''
+ const duplicate=!old&&t&&state.items.find(y=>y.planned===d&&y.time===t&&y.title.trim().toLowerCase()===x.title.trim().toLowerCase())
+ function receipt(item,undo){
+  const saved=JSON.stringify(item)
+  pendingAction=()=>{
+   const el=$('#answer')
+   if(!el||JSON.stringify(get(item.id))!==saved)return
+   el.innerHTML='<div class="row"><button class="secondary">View in calendar</button>'+(undo?'<button class="ghost">Undo</button>':'')+'</div>'
+   el.firstChild.firstChild.onclick=()=>{
+    pendingAction=null;selected=d;month=d.slice(0,7);calMode='day';navigate('calendar')
+    const block=Array.from(document.querySelectorAll('.dayBlock')).find(b=>b.dataset.id===item.id)
+    block?.scrollIntoView({block:'center'})
+   }
+   if(undo)el.querySelector('.ghost').onclick=()=>{
+    if(JSON.stringify(get(item.id))!==saved)return respond('This item has changed. Open it to edit.')
+    state.items=state.items.filter(y=>y.id!==item.id)
+    pendingAction=null;lastFocus='';save();respond(storageError?'Could not save the undo on this device.':'Removed · '+item.title);render()
+   }
+  }
+ }
+ if(duplicate){lastFocus=duplicate.id;respond('Already on your calendar · '+summary);receipt(duplicate,false);pendingAction();return}
+ function apply(){
+  if(snap!==JSON.stringify(state.items))return respond('Your calendar changed. Please try again.')
+  if(old)Object.assign(get(old.id),x);else state.items.push(x)
+  lastFocus=x.id;selected=d;month=d.slice(0,7);pendingAction=null
+  save()
+  if(storageError)respond('Only in this session. Device storage failed. Export a backup before closing.')
+  else{respond((old?'Updated · ':'Saved · ')+summary);receipt(x,!old)}
+  render()
+ }
+ if(t&&!old&&!conflict){apply();return}
+ respond('Preview · '+summary+(x.subtasks?.length?'\n'+x.subtasks.map(y=>'• '+y.title).join('\n'):'')+warning)
+ pendingAction=()=>{
+  const box=$('#answer')
+  if(!box)return
+  box.pending={x,old,snap}
+  box.innerHTML='<div class="row"><button class="primary">'+(conflict?'Keep this time':'Apply')+'</button><button class="secondary">Edit details</button></div>'
+  box.querySelector('.secondary').onclick=()=>{pendingAction=null;editor(old?.id||'',x.type,x)}
+  box.querySelector('.primary').onclick=apply
+ }
+ pendingAction()
+}
+function exercises(x){
+ const k=goalKind(x)
+ if(k!=='gym'&&k!=='mobility')return []
+ const letter=x.workout||x.title.match(/(?:workout|full.body)\s*([abc])\b/i)?.[1]?.toUpperCase()||'A'
+ const note=k==='mobility'?mobilityNotes:workoutNotes[letter]||workoutNotes.A
+ return note.split(' · ')[1].split('; ').filter(t=>!t.startsWith('no heavy')).map(t=>t.replace(/\.$/,''))
+}
+function checks(x){
+ const routine=exercises(x)
+ return [...routine.map((title,i)=>({title,done:!!x.exerciseLog?.[title],exercise:true})),...(x.subtasks||[])]
+}
+function progressText(x){
+ const a=checks(x)
+ return a.length?' · '+a.filter(y=>y.done).length+'/'+a.length+' steps':''
+}
+function openBlock(id){
+ const x=get(id);if(!x)return
+ lastFocus=id
+ const a=checks(x)
+ if(!a.length)return editor(id)
+ openSheet(x.title,`<div class="session"><p class="muted">${x.planned?fmt(x.planned):''} ${shortRange(x)}</p>
+ ${goalKind(x)==='gym'?`<div class="row"><strong>Full body</strong>${['A','B','C'].map(l=>`<button class="pill ${(x.workout||x.title.match(/workout ([abc])/i)?.[1]?.toUpperCase()||'A')===l?'active':''}" data-letter="${l}">${l}</button>`).join('')}</div>`:''}
+ <progress max="${a.length}" value="${a.filter(y=>y.done).length}"></progress><small id="countSteps"></small>
+ ${x.intensity==='moderate'?'<p>Moderate day · reduce leg intensity or sets.</p>':''}
+ ${a.map((s,i)=>`<label class="step"><input type="checkbox" data-step="${i}" ${s.done?'checked':''}><span>${esc(s.title)}</span></label>`).join('')}
+ <div class="actions"><button class="secondary" data-act="edit" data-id="${esc(id)}">Edit details</button>${x.type==='task'?`<button id="finishSteps" class="primary">${x.done?'Reopen':'Complete task'}</button>`:''}</div></div>`)
+ const pane=$('.session'),update=()=>{const n=checks(x).filter(s=>s.done).length;pane.querySelector('progress').value=n;$('#countSteps').textContent=n+' of '+a.length+' complete'}
+ update()
+ pane.onchange=e=>{
+  const s=a[+e.target.dataset.step];if(!s||get(id)!==x)return
+  if(s.exercise){x.exerciseLog||={};x.exerciseLog[s.title]=e.target.checked}
+  else s.done=e.target.checked
+  update();save();render()
+ }
+ pane.querySelectorAll('[data-letter]').forEach(b=>b.onclick=()=>{
+  const l=b.dataset.letter
+  if(x.notes?.startsWith('Full body '))x.notes=workoutNotes[l]+x.notes.slice(x.notes.split('\n')[0].length)
+  x.workout=l;x.title=x.title.replace(/Workout [abc]\b/i,'Workout '+l)
+  commit();openBlock(id)
+ })
+ if($('#finishSteps'))$('#finishSteps').onclick=()=>{closeSheet();toggle(id)}
+}
+
+const nav=[['today','Today'],['calendar','Calendar'],['tasks','Tasks'],['projects','Projects'],['more','More']];function render(){applyTheme();let links=nav.map(([id,t])=>`<button data-nav="${id}" class="${page===id?'active':''}" ${page===id?'aria-current="page"':''}>${icon(id)}<span>${t}</span></button>`).join('');$('#desktopNav').innerHTML=links;$('#mobileNav').innerHTML=links;$('#crumb').textContent='Your workspace / '+(nav.find(n=>n[0]===page)?.[1]||page);$('#view').innerHTML=`<div class="page">${({today:todayPage,calendar:calendarPage,tasks:tasksPage,projects:projectsPage,more:morePage,settings:settingsPage,analytics:analyticsPage,inbox:inboxPage,modules:modulesPage,integrations:integrationsPage,cloud:()=>window.whatadayCloud?.page()||heading('Cloud & notifications','Loading…')}[page]||morePage)()}</div>`;bindAgent();if(storageError)$('#view').insertAdjacentHTML('afterbegin','<p class="notice">Local storage is unavailable. Export a backup.</p>')}
+function section(title,body,action='',label=''){return `<section class="card"><div class="sectionhead"><h3>${title}</h3>${action?`<button data-act="${action}">${label}</button>`:''}</div>${body}</section>`}function itemRow(x,d=''){let c=cat(x.category),deadline=x.due,late=!x.done&&missed().includes(x);return `<div class="task ${x.done?'done':''}" data-swipe="${esc(x.id)}">${x.type==='task'?`<button class="check ${x.done?'checked':''}" data-act="toggle" data-id="${esc(x.id)}" aria-label="${x.done?'Mark incomplete':'Complete'} ${esc(x.title)}">${x.done?icon('check'):''}</button>`:`<i class="eventbar" style="background:${color(c.color)}"></i>`}<button class="taskbody" data-act="openBlock" data-id="${esc(x.id)}"><strong>${esc(x.title)}</strong><span class="meta"><i class="dot" style="background:${color(c.color)}"></i>${esc(c.name)}${x.source?` · ${esc(x.source)}`:''}${x.project&&project(x.project)?' · '+esc(project(x.project).name):''}${x.priority==='high'?' · <span style="color:#ff9ca5">High</span>':''}${deadline?` · <span class="${late?'danger':''}">Due ${fmt(x.due)}${x.eod?' · EOD':x.dueTime?' '+clock(x.dueTime):''}</span>`:''}${x.repeat&&x.repeat!=='none'?' · Repeats':''}${progressText(x)}${d&&x.planned!==d&&x.due===d?' · Deadline':''}</span></button>${x.time&&(!d||d===x.planned)?`<span class="time">${shortRange(x)}</span>`:''}<button class="ghost" data-act="edit" data-id="${esc(x.id)}" aria-label="Edit ${esc(x.title)}" style="padding:5px;min-width:32px">${icon('more')}</button></div>`}const rows=(xs,d='',empty='Nothing here yet.')=>xs.length?sortItems(xs).map(x=>itemRow(x,d)).join(''):`<div class="empty">${empty}</div>`;function heading(t,sub=''){return `<div class="row between"><div>${sub?`<div class="eyebrow" style="margin-bottom:8px">${esc(sub)}</div>`:''}<h1>${esc(t)}</h1></div></div>`}function weekStrip(d){let offset=(parseDate(d).getDay()-Number(state.settings.weekStart)+7)%7,start=addDays(d,-offset);return `<div class="daystrip">${Array.from({length:7},(_,i)=>{let k=addDays(start,i);return `<button class="${k===d?'selected':''} ${k===today()?'today':''}" data-act="day" data-date="${k}"><small style="color:inherit">${fmt(k,{weekday:'short'})}</small><strong>${parseDate(k).getDate()}</strong><span class="dot" style="opacity:${dayItems(k).length?1:0};background:currentColor"></span></button>`}).join('')}</div>`}
+function todayPage(){let d=selected,all=dayItems(d),tasks=all.filter(x=>x.type==='task'),done=tasks.filter(x=>x.done).length,pct=tasks.length?Math.round(done/tasks.length*100):0,timed=all.filter(x=>x.type==='event'||(x.time&&x.planned===d)),todo=tasks.filter(x=>!timed.includes(x));return '<div class="folio">'+agentHome(d)+`<div class="agenda"><div class="dateNav"><h2>${fmt(d,{month:'long',day:'numeric'})}</h2><button class="secondary" data-act="today">Today</button><button class="ghost" aria-label="Previous day" data-act="shift" data-n="-1">${icon('left')}</button><button class="ghost" aria-label="Next day" data-act="shift" data-n="1">${icon('right')}</button></div>${state.settings.showProgress&&tasks.length?`<small class="muted">${done} of ${tasks.length} tasks complete · ${pct}%</small>`:''}${state.settings.showWeek?weekStrip(d):''}${state.settings.showReview&&missed().length?`<div class="card row between" style="margin-bottom:14px"><div><strong>${missed().length} unfinished ${missed().length===1?'item':'items'}</strong><p class="muted" style="font-size:12px;margin-top:4px">Decide what to do next. Nothing disappears.</p></div><button class="secondary" data-act="review">Review</button></div>`:''}<div class="grid2"><div class="stack">${section('Schedule',rows(timed,d,'A little breathing room. Add something to your schedule.'),'newevent','+ Event')}${section('Anytime',rows(todo,d,'No unscheduled tasks for this day.'),'newtask','+ Task')}</div><div class="stack">${section('Coming up',rows(activeTasks().filter(x=>x.due&&x.due>d).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5),'','No approaching deadlines.'),'tasks','All tasks')}</div></div></div></div>`}
+function calendarPage(){let first=month+'-01',start=addDays(first,-((parseDate(first).getDay()-Number(state.settings.weekStart)+7)%7));let cells=Array.from({length:42},(_,i)=>{let d=addDays(start,i),xs=dayItems(d);return `<button class="cell ${d.slice(0,7)!==month?'other':''} ${d===selected?'sel':''} ${d===today()?'now':''}" data-act="openDate" data-date="${d}"><span class="date">${parseDate(d).getDate()}</span>${xs.slice(0,2).map(x=>`<span class="calitem" style="color:${color(cat(x.category).color)}">${x.done?'✓ ':''}${esc(x.title)}</span>`).join('')}<span class="caldots">${xs.slice(0,4).map(x=>`<i class="dot" style="background:${color(cat(x.category).color)}"></i>`).join('')}</span>${xs.length>2?`<span class="calitem muted">+${xs.length-2} more</span>`:''}</button>`}).join('');return '<div class="row between">'+heading('Calendar')+'<div class="row wrap"><button class="secondary" data-act="smart">Plan my time</button><button class="secondary" data-act="smartWeek">Week plan</button></div></div>'+`<div class="modeTabs" role="group" aria-label="Calendar view">${['day','week','month','agenda'].map(m=>`<button aria-pressed="${calMode===m}" data-act="calmode" data-val="${m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div>
+<div class="dateBar"><h2>${calMode==='month'?fmt(first,{month:'long',year:'numeric'}):fmt(selected,{weekday:'short',month:'short',day:'numeric'})}</h2><button class="pill" data-act="today">Today</button><button class="iconbtn" data-act="calshift" data-n="-1" aria-label="Previous">${icon('left')}</button><button class="iconbtn" data-act="calshift" data-n="1" aria-label="Next">${icon('right')}</button></div>${calMode==='month'?`<div class="calgrid">${Array.from({length:7},(_,i)=>`<span class="weekday">${fmt(addDays(start,i),{weekday:'short'})}</span>`).join('')}${cells}</div>`:['week','day'].includes(calMode)?weekStrip(selected):''}<div style="margin-top:18px">${calMode==='agenda'?Array.from({length:14},(_,i)=>addDays(selected,i)).filter(d=>dayItems(d).length).map(d=>section(fmt(d,{weekday:'long',month:'short',day:'numeric'}),rows(dayItems(d),d))).join('<div style="height:10px"></div>')||'<div class="empty">No events or tasks in the next 14 days.</div>':calMode==='day'?section('Schedule',timeline(selected),'new','+ Add'):section(fmt(selected,{weekday:'long',month:'short',day:'numeric'}),rows(dayItems(selected),selected),'new','+ Add')}</div>`}
+function updateTimeLine(){
+ if(page!=='calendar'||calMode!=='day')return
+ const line=document.querySelector('.nowLine')
+ if(!line)return
+ const now=new Date(),m=now.getHours()*60+now.getMinutes()
+ line.hidden=selected!==today()||m<Number(line.dataset.start)||m>=Number(line.dataset.end)
+ line.style.top=(m-Number(line.dataset.start))*2+'px'
+}
+setInterval(updateTimeLine,30000)
+document.addEventListener('visibilitychange',updateTimeLine)
+function timeline(d){
+ const blocks=[],other=dayItems(d).filter(x=>!x.time||x.planned!==d&&x.due===d);
+ for(const x of state.items){
+  if(!visibleItem(x)||!x.time||!x.planned||![d,addDays(d,-1)].includes(x.planned))continue;
+  const t=minutes(x.time)-(x.planned===d?0:1440),end=Math.min(1440,t+(Number(x.duration)||30));
+  if(end>0)blocks.push({x,start:Math.max(0,t),end});
+ }
+ blocks.sort((a,b)=>a.start-b.start||b.end-a.end);
+ let group;
+ for(const b of blocks){
+  if(!group||group.end<=b.start)group={end:b.end,lanes:[]};
+  let slot=group.lanes.findIndex(t=>t<=b.start);
+  b.slot=slot<0?group.lanes.length:slot;
+  group.lanes[b.slot]=b.end;group.end=Math.max(group.end,b.end);b.group=group;
+ }
+ const first=Math.floor(Math.min(minutes(state.settings.start),...blocks.map(b=>b.start))/60);
+ const last=Math.min(24,Math.ceil(Math.max(minutes(state.settings.end),...blocks.map(b=>b.end),first*60+60)/60));
+ const now=new Date(),minute=now.getHours()*60+now.getMinutes()
+ return (other.length?'<h4>All day & deadlines</h4>'+rows(other,d,''):'')+
+ `<p class="dayHint">Tap a time to add an event or task.</p><div class="dayGrid" style="height:${120*(last-first)}px">`+
+ Array.from({length:2*(last-first)},(_,i)=>{
+  const time=hhmm(first*60+i*30),label=clock(time)
+  return `<button type="button" class="daySlot ${i%2?'half':''}" data-act="slot" data-date="${d}" data-time="${time}" aria-label="Add event or task at ${label}" style="top:${60*i}px"><b>${label.replace(':00','')}</b><span><i aria-hidden="true">+</i></span></button>`
+ }).join('')+
+ (d===today()&&minute>=first*60&&minute<last*60?`<div class="nowLine" data-start="${first*60}" data-end="${last*60}" style="top:${2*(minute-first*60)}px"></div>`:'')+
+ blocks.map(({x,start,end,slot,group})=>{
+ const width=100/group.lanes.length,range=clock(hhmm(start))+' – '+clock(hhmm(end%1440));
+ return `<button class="dayBlock${end-start<24?' short':''}" title="${esc(x.title)} · ${range}" style="--tint:${color(cat(x.category).color)};top:${2*(start-first*60)}px;height:${2*(end-start)}px;left:${slot*width}%;width:calc(${width}% - 2px);opacity:${x.done?0.55:1}" data-act="openBlock" data-id="${esc(x.id)}"><strong>${x.done?'✓ ':''}${esc(x.title)}</strong> <span>${range}${progressText(x)}</span></button>`
+ }).join('')+'</div>'
+}
+function scheduleBlocks(item,rule,until){
+ if(!rule)return [item];
+ if(!item.time||!item.planned||!until||until<=item.planned||until>addDays(item.planned,366))throw Error('Set a start time and repeat through a later date within one year.');
+ if(item.repeat!=='none')throw Error('Choose either scheduled blocks or repeat after completion.');
+ const batch=[];
+ for(let i=0;addDays(item.planned,i)<=until;i++){
+  const d=addDays(item.planned,i);
+  if(rule==='weekly'&&i%7||rule==='weekdays'&&[0,6].includes(parseDate(d).getDay()))continue;
+  batch.push({...item,id:uid(),planned:d,due:item.due?addDays(item.due,i):'',endDate:item.endDate?addDays(item.endDate,i):'',subtasks:item.subtasks.map(s=>({...s,id:uid()}))});
+ }
+ if(batch.length<2)throw Error('Extend the repeat date to include at least two blocks.');
+ return batch
+}
+document.addEventListener('change',e=>{
+ const f=e.target.form;if(f?.id!=='itemForm')return;
+ const v=f.elements;
+ if(e.target.name==='eod'){
+  v.dueTime.disabled=v.eod.checked;
+  if(v.eod.checked&&!v.due.value)v.due.value=v.planned.value||selected;
+ }
+ if(e.target.name==='blockRule'){
+  v.until.closest('[data-until]').hidden=!v.blockRule.value;
+  if(v.repeat)v.repeat.disabled=!!v.blockRule.value;
+ }
+});
+function tasksPage(){let xs=state.items.filter(x=>x.type==='task'&&(filter==='all'||filter==='open'&&!x.done||filter==='done'&&x.done||filter==='overdue'&&missed().includes(x)||filter==='inbox'&&!x.done&&!x.planned)&&(!catFilter||x.category===catFilter));return heading('Tasks','Your lists')+`<div class="chips">${[['open','Open'],['all','All'],['overdue','Overdue'],['inbox','Unscheduled'],['done','Done']].map(([v,l])=>`<button class="pill ${filter===v?'active':''}" data-act="filter" data-val="${v}">${l}</button>`).join('')}</div><div class="row between wrap" style="margin-bottom:13px"><select id="catFilter" aria-label="Filter category" style="max-width:190px"><option value="">All categories</option>${state.categories.map(c=>`<option value="${esc(c.id)}" ${catFilter===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select><button class="secondary" data-act="newtask">+ Task</button></div>${section(`${xs.length} ${xs.length===1?'task':'tasks'}`,rows(xs))}`}
+function projectsPage(){return heading('Projects','In progress')+`<div class="row between" style="margin:18px 0"><span class="muted">${state.projects.length} projects</span><button class="primary" data-act="projectnew">+ Project</button></div><div class="modulegrid">${state.projects.map(p=>{let xs=state.items.filter(x=>x.project===p.id&&x.type==='task'),n=xs.filter(x=>x.done).length;return `<div class="card project"><span class="dot" style="background:${color(p.color)};width:13px;height:13px"></span><button data-act="projectview" data-id="${esc(p.id)}" style="text-align:left;padding:0"><h2>${esc(p.name)}</h2><p class="muted" style="font-size:12px;margin-top:6px">${esc(p.notes||'Your next big thing')}</p></button><div class="progress"><i style="width:${xs.length?n/xs.length*100:0}%;background:${color(p.color)}"></i></div><small>${n}/${xs.length} complete</small><button class="secondary" data-act="projectview" data-id="${esc(p.id)}">Open</button></div>`}).join('')||'<div class="notice wide">Create a project for a class, event, job search, or anything with multiple steps.</div>'}</div>`}
+function morePage(){return heading('Your space','Make it your own')+`<div class="stack" style="margin-top:22px">${[['settings','Appearance & preferences','Colors, categories, layout and planning hours'],['inbox','Quick capture','Ideas and tasks without a date'],['analytics','Your rhythm','Completion and category breakdown'],['modules','Custom functions','Create your own lists and trackers']].map(([id,t,s])=>`<button class="card row between" data-nav="${id}" style="text-align:left;width:100%"><div><h3>${t}</h3><p class="muted" style="font-size:12px;margin-top:5px">${s}</p></div>${icon('right')}</button>`).join('')}<button class="primary" data-act="moduleNew">${icon('plus')} Add a function</button><button class="secondary" data-act="request">Request a new feature</button></div>`}
+function inboxPage(){return heading('Inbox','Get it out of your head')+`<div class="card" style="margin:18px 0"><form id="captureForm" class="row"><input name="title" placeholder="e.g. Email advisor tomorrow" required><button class="primary">Add</button></form><small>Recognizes today, tomorrow and simple times such as 2pm.</small></div>${section('Unscheduled',rows(activeTasks().filter(x=>!x.planned)))}`}
+function analyticsPage(){let tasks=state.items.filter(x=>x.type==='task'),done=tasks.filter(x=>x.done),week=Array.from({length:7},(_,i)=>addDays(today(),i-6)),counts=week.map(d=>done.filter(x=>x.completedOn===d).length),max=Math.max(1,...counts);return heading('Your rhythm','Progress, not perfection')+`<div class="modulegrid" style="margin:20px 0"><div class="card"><div class="eyebrow">Completed</div><div class="stat">${done.length}</div></div><div class="card"><div class="eyebrow">Open</div><div class="stat">${tasks.length-done.length}</div></div></div><div class="stack">${section('Last 7 days',`<div class="stack">${week.map((d,i)=>`<div class="barrow"><span>${fmt(d,{weekday:'short'})}</span><div class="progress"><i style="width:${counts[i]/max*100}%"></i></div><span>${counts[i]}</span></div>`).join('')}</div>`)}${section('By category',state.categories.map(c=>{let xs=tasks.filter(x=>x.category===c.id),n=xs.filter(x=>x.done).length;return `<div style="margin:12px 0"><div class="row between"><span>${esc(c.name)}</span><small>${n}/${xs.length}</small></div><div class="progress" style="margin-top:6px"><i style="width:${xs.length?n/xs.length*100:0}%;background:${color(c.color)}"></i></div></div>`}).join(''))}</div>`}
+function settingsPage(){let s=state.settings;return heading('Make it yours','Preferences')+`<div class="stack" style="margin-top:20px">${section('Appearance',`<div class="settingsrow"><span>Your name</span><input data-setting="name" value="${esc(s.name)}"></div><div class="settingsrow"><span>Accent color</span><input type="color" data-setting="accent" value="${color(s.accent)}"></div><div class="settingsrow"><span>Theme</span><select data-setting="theme"><option value="dark" ${s.theme==='dark'?'selected':''}>Dark</option><option value="light" ${s.theme==='light'?'selected':''}>Light</option></select></div><div class="settingsrow"><span>Spacing</span><select data-setting="density"><option value="comfortable">Comfortable</option><option value="compact" ${s.density==='compact'?'selected':''}>Compact</option></select></div><div class="settingsrow"><span>Start screen</span><select data-setting="home">${nav.map(([id,l])=>`<option value="${id}" ${s.home===id?'selected':''}>${l}</option>`).join('')}</select></div>${[['showProgress','Daily progress card'],['showReview','Unfinished task prompt'],['showWeek','Week strip on Today']].map(([k,l])=>`<label class="settingsrow"><span>${l}</span><input type="checkbox" data-setting="${k}" ${s[k]?'checked':''}></label>`).join('')}`)}${section('Planning',`<div class="settingsrow"><span>Available from</span><input type="time" data-setting="start" value="${esc(s.start)}"></div><div class="settingsrow"><span>Available until</span><input type="time" data-setting="end" value="${esc(s.end)}"></div><div class="settingsrow"><span>Week begins</span><select data-setting="weekStart"><option value="1">Monday</option><option value="0" ${s.weekStart==='0'?'selected':''}>Sunday</option></select></div>`)}${section('Categories',state.categories.map(c=>`<div class="settingsrow"><span class="row"><i class="dot" style="background:${color(c.color)}"></i>${esc(c.name)}</span><button class="secondary" data-act="catEdit" data-id="${esc(c.id)}">Edit</button></div>`).join(''),'catNew','+ Category')}${section('Data & backup',`<div class="stack"><p class="notice">Your data is saved on this device. Enable cloud sync under More → Cloud & notifications to share it across devices. Export backups regularly.</p><button class="secondary" data-act="export">Export JSON backup</button><button class="secondary" data-act="import">Restore backup / import calendar</button><button class="secondary" data-act="exportics">Export calendar (.ics)</button><button class="secondary" data-act="demo">Load a sample day</button><button class="ghost danger" data-act="reset">Reset all local data</button></div>`)}</div>`}
+function integrationsPage(){let s=state.settings;return heading('Connections','Calendars, together')+`<div class="stack" style="margin-top:20px">${section('Google Calendar',`<p class="muted" style="line-height:1.6;font-size:13px">Read-only import of upcoming events from your primary calendar. Set up your own OAuth web client first (see README).</p><div class="field" style="margin:12px 0"><label>OAuth client ID</label><input data-setting="googleId" value="${esc(s.googleId)}" placeholder="…apps.googleusercontent.com"></div><button class="primary" data-act="google">Connect & refresh</button>`)}${section('Outlook / UNT',`<p class="muted" style="line-height:1.6;font-size:13px">Read-only import of your default calendar. UNT may require administrator approval.</p><div class="field" style="margin:12px 0"><label>Application (client) ID</label><input data-setting="msId" value="${esc(s.msId)}" placeholder="Application ID"></div><div class="field" style="margin:12px 0"><label>Tenant ID (or common)</label><input data-setting="msTenant" value="${esc(s.msTenant)}"></div><button class="primary" data-act="outlook">Connect & refresh</button>`)}${section('Calendar files',`<p class="muted" style="font-size:13px;line-height:1.6">Import basic .ics events without signing in. Recurrence rules and named time zones are not expanded by the file importer; live imports expand recurring events.</p><div class="row wrap" style="margin-top:12px"><button class="secondary" data-act="import">Import .ics</button><button class="secondary" data-act="exportics">Export .ics</button></div>`)}<div class="notice">Live connections need HTTPS and provider app registration. No passwords or client secrets belong here. Cloud task sync and background push reminders are not active in this release.</div></div>`}
+function modulesPage(){return heading('Custom functions','Build your own corner')+`<div class="row between" style="margin:18px 0"><span class="muted">${state.modules.length} custom spaces</span><button class="primary" data-act="moduleNew">+ Function</button></div><div class="stack">${state.modules.map(m=>section(esc(m.name),`<p class="muted" style="font-size:12px;margin-bottom:10px">${esc(m.kind)} · ${m.entries.filter(e=>e.done).length}/${m.entries.length} checked</p>${m.entries.map(e=>`<div class="task"><button class="check ${e.done?'checked':''}" data-act="moduleToggle" data-id="${esc(m.id)}" data-entry="${esc(e.id)}" aria-label="Toggle entry">${e.done?icon('check'):''}</button><div style="flex:1;overflow-wrap:anywhere;${e.done?'text-decoration:line-through;color:var(--muted)':''}">${esc(e.text)}</div><button class="ghost" data-act="moduleRemoveEntry" data-id="${esc(m.id)}" data-entry="${esc(e.id)}" aria-label="Remove entry">${icon('close')}</button></div>`).join('')}<form class="row" data-module="${esc(m.id)}" style="margin-top:12px"><input name="entry" required placeholder="Add an entry"><button class="secondary">Add</button></form><div class="row between"><button class="linkbutton" data-act="moduleEdit" data-id="${esc(m.id)}">Edit function</button><button class="ghost" data-act="moduleReset" data-id="${esc(m.id)}">Uncheck all</button></div>`)).join('')||'<div class="notice">Create a habit checklist, packing list, grocery list, or your own tracker. Check off entries, reset, and customize it whenever you want.</div>'}<button class="secondary" data-act="request">Request a function that doesn't exist yet</button>${state.requests.length?section('Saved ideas',state.requests.map(r=>`<div class="task"><div style="flex:1;overflow-wrap:anywhere">${esc(r.text)}</div><button class="ghost" data-act="requestDelete" data-id="${esc(r.id)}">${icon('close')}</button></div>`).join('')):''}</div>`}
+function openSheet(title,content){if($('#answer')?.querySelector?.('#routineForm'))$('#answer').innerHTML='';$('#modal').innerHTML=`<div class="overlay" data-overlay><section class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="handle"></div><div class="row between"><h2>${esc(title)}</h2><button class="iconbtn" data-act="close" aria-label="Close">${icon('close')}</button></div>${content}</section></div>`;document.body.style.overflow='hidden'}function closeSheet(){if(routineMic){const r=routineMic;routineMic=null;r.abort()}$('#modal').innerHTML='';document.body.style.overflow=''}function field(label,html){return `<div class="field"><label>${label}</label>${html}</div>`}function opts(values,sel){return values.map(([v,l])=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(l)}</option>`).join('')}
+function editor(id='',type='task',prefill={}){let x=get(id)||{type,title:'',category:'',planned:page==='inbox'?'':selected,due:'',dueTime:'',time:'',duration:30,priority:'normal',repeat:'none',notes:'',project:'',subtasks:[],done:false,...prefill};if(id&&prefill.id===id)x=prefill;openSheet(id?'Edit '+x.type:x.time&&x.planned?fmt(x.planned,{weekday:'short',month:'short',day:'numeric'})+' · '+clock(x.time):'New '+x.type,`<form id="itemForm" data-id="${esc(id)}"><div class="chips" style="margin:0">${['task','event'].map(t=>`<button type="button" class="pill ${x.type===t?'active':''}" data-act="editType" data-val="${t}" ${x.source?'disabled':''}>${t==='task'?'Task':'Event'}</button>`).join('')}</div><input type="hidden" name="type" value="${esc(x.type)}">${field('Title','<input name="title" required maxlength="180" placeholder="What needs to happen?" value="'+esc(x.title)+'">')}<div class="fields">${field('Category',`<select name="category">${opts([['','Uncategorized'],...state.categories.map(c=>[c.id,c.name])],x.category)}</select>`)}${field('Project',`<select name="project">${opts([['','No project'],...state.projects.map(p=>[p.id,p.name])],x.project)}</select>`)}</div><div class="fields">${field(x.type==='event'?'Date':'Planned date',`<input type="date" name="planned" value="${esc(x.planned)}" ${x.type==='event'?'required':''}>`)}${field('Start',`<input type="time" name="time" value="${esc(x.time)}">`)}</div><div class="fields"><div><label>Time entry</label><div class="chips" style="margin:5px 0 8px"><button type="button" class="pill" data-time-mode="duration">Minutes</button><button type="button" class="pill" data-time-mode="end">End time</button></div><input type="hidden" name="durationMode" value="${x.durationMode==='end'&&x.time?'end':'duration'}"><div data-duration-field>${field('Duration (minutes)',`<input type="number" min="1" max="1440" step="1" name="duration" value="${Number(x.duration)||30}">`)}</div><div data-end-field>${field('End time',`<input type="time" name="endTime" value="${x.time?hhmm((minutes(x.time)+(Number(x.duration)||30))%1440):''}">`)}</div><small data-time-summary aria-live="polite"></small></div>${x.type==='task'?field('Priority',`<select name="priority">${opts([['low','Low'],['normal','Normal'],['high','High']],x.priority)}</select>`):field('End date (all-day events)',`<input type="date" name="endDate" value="${esc(x.endDate||'')}">`)}</div> ${!id?`<div class="fields">${field('Repeat time block','<select name="blockRule"><option value="">Never</option><option value="daily">Daily</option><option value="weekdays">Monday – Friday</option><option value="weekly">Weekly</option></select>')}<div data-until hidden>${field('Repeat through','<input type="date" name="until">')}<small>Each copy can be edited separately.</small></div></div>`:''}${x.type==='task'?`<div class="fields">${field('Deadline (independent)',`<input type="date" name="due" value="${esc(x.due)}">`)}${field('Deadline time',`<input type="time" name="dueTime" ${x.eod?'disabled':''} value="${esc(x.dueTime||'')}">`)}</div><label><input type="checkbox" style="width:auto" name="eod" ${x.eod?'checked':''}> End of day · 11:59 PM</label><small>Hourly reminders from 9 AM on the due date, including overnight until checked off. Enable deadline notifications in Cloud.</small>${field('Repeat after completion' ,`<select name="repeat">${opts([['none','Never'],['daily','Daily'],['weekly','Weekly'],['monthly','Monthly']],x.repeat)}</select>`)}${field('Subtasks (one per line)',`<textarea name="subtasks" placeholder="Step 1\nStep 2">${esc((x.subtasks||[]).map(s=>s.title).join('\n'))}</textarea>`)}${id&&(x.subtasks||[]).length?`<div class="stack">${x.subtasks.map(s=>`<label class="row"><input type="checkbox" name="step" value="${esc(s.id)}" ${s.done?'checked':''}>${esc(s.title)}</label>`).join('')}</div>`:''}`:''}${field('Location',`<select name="place">${opts([['','Match title'],...Object.entries(travel.book().names)],x.place||'')}</select>`)}${x.type==='task'?`<label class="settingsrow"><span>Let Smart week move this task<br><small>Off keeps a timed task fixed; untimed due tasks can still be planned.</small></span><input type="checkbox" name="flexible" ${x.flexible===true?'checked':''}></label>`:''}${field('Notes',`<textarea name="notes"  placeholder="Details, links, reminders…">${esc(x.notes)}</textarea>`)}${x.source?'<small>Imported event. Editing affects only your local copy; refreshing may replace it.</small>':''} ${id?`<div id="deletePrompt" hidden>
+<p role="status">Delete “${esc(x.title)}”${x.planned?' on '+esc(fmt(x.planned,{month:'short',day:'numeric',year:'numeric'})):''}${x.time?' at '+clock(x.time):''}? Other scheduled copies will stay.</p>
+<div class="actions"><button type="button" class="secondary" id="keepItem" data-act="keepItem">Cancel</button>
+<button type="button" class="ghost danger" data-act="confirmDelete" data-id="${esc(id)}">Delete this item</button></div></div>`:''}
+<div id="itemActions"><div class="actions">${id&&x.type==='task'&&!x.done?`<button type="button" class="secondary" data-act="replan" data-id="${esc(id)}">Replan</button>`:''}${id?`<button type="button" id="deleteItem" class="ghost danger" data-act="delete" data-id="${esc(id)}">Delete</button>`:''}<button type="submit" class="primary">${id?'Save changes':'Create '+x.type}</button></div></div></form>`);bindTimeEditor($('#itemForm'),x)}
+function endDuration(start,end){if(!start||!end)return null;let n=minutes(end)-minutes(start);return n<0?n+1440:n||null}
+function bindTimeEditor(f,x={}){
+{ const start=f.elements.time.closest('.field'),end=f.querySelector('[data-end-field]'),dur=f.querySelector('[data-duration-field]')
+ const mode=end.parentElement,dates=start.parentElement,priority=mode.parentElement.lastElementChild
+ dates.appendChild(priority)
+ const times=document.createElement('div');times.className='fields';times.append(start,end,dur)
+ mode.querySelector('label').remove()
+ mode.parentElement.className='stack'
+ mode.insertBefore(times,mode.querySelector('small'))
+ if(x.time&&Number(x.duration)!==1440)f.elements.durationMode.value='end'
+ if(!x.time)f.elements.time.addEventListener('change',()=>{if(f.elements.time.value&&f.elements.durationMode.value==='duration')f.querySelector('[data-time-mode=end]').click()},{once:true})
+}
+const mode=f.elements.durationMode,start=f.elements.time,dur=f.elements.duration,end=f.elements.endTime,summary=f.querySelector('[data-time-summary]');function update(source){let byEnd=mode.value==='end';f.querySelector('[data-duration-field]').hidden=byEnd;f.querySelector('[data-end-field]').hidden=!byEnd;dur.disabled=byEnd;end.disabled=!byEnd;start.required=byEnd;end.required=byEnd;if(f.elements.endDate){f.elements.endDate.disabled=!!start.value;f.elements.endDate.closest('.field').hidden=!!start.value;}for(const b of f.querySelectorAll('[data-time-mode]')){let on=b.dataset.timeMode===mode.value;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));}let n=Number(dur.value);if(byEnd){if(source==='switch'&&start.value&&n>0)end.value=hhmm((minutes(start.value)+n)%1440);n=endDuration(start.value,end.value);if(n!==null)dur.value=n;summary.textContent=n===null?'Choose a start and a different end time.':`${n} min${minutes(end.value)<minutes(start.value)?' · ends next day':''}`;}else{if(source==='switch'){const calc=endDuration(start.value,end.value);if(calc!==null)dur.value=calc;n=Number(dur.value)}if(start.value&&n>0){let total=minutes(start.value)+n;end.value=hhmm(total%1440);summary.textContent=`Ends ${clock(end.value)}${total>=1440?' next day':''}`;}else summary.textContent='Set a start time to preview the end.';}}for(const b of f.querySelectorAll('[data-time-mode]'))b.addEventListener('click',()=>{if(mode.value===b.dataset.timeMode)return;mode.value=b.dataset.timeMode;update('switch')});for(const el of [start,dur,end]){el.addEventListener('input',()=>update('input'));el.addEventListener('change',()=>update('input'));}update('init');}
+function formItem(f){let fd=new FormData(f),v=Object.fromEntries(fd),old=get(f.dataset.id),title=v.title.trim();if(!title)return;if(v.time&&!v.planned){toast('Choose a planned date for the time block.');return}if(v.endDate&&v.endDate<v.planned){toast('End date cannot precede start date.');return}let duration=v.durationMode==='end'?endDuration(v.time,v.endTime):Number(v.duration||30);if(!duration||duration<1||duration>1440){toast('Choose a valid duration or a different end time.');return}let existing=old?.subtasks||[],checked=fd.getAll('step');let subtasks=(v.subtasks||'').split('\n').map(s=>s.trim()).filter(Boolean).map(t=>{let prev=existing.find(s=>s.title===t);return {id:prev?.id||uid(),title:t,done:prev?checked.includes(prev.id):false}});let item={...old,id:old?.id||uid(),type:v.type,title,category:v.category,project:v.project,planned:v.planned,due:v.type==='task'?v.due||'':'',dueTime:v.type==='task'?v.dueTime||'':'',time:v.time,duration,durationMode:v.durationMode==='end'?'end':'duration',priority:v.priority||'normal',repeat:v.repeat||'none',notes:v.notes,subtasks:v.type==='task'?subtasks:[],done:v.type==='task'&&!!old?.done,endDate:v.type==='event'?(v.time?(minutes(v.time)+duration>=1440?addDays(v.planned,1):''):(v.endDate||'')):'',created:old?.created||Date.now()};item.place=v.place||'';if(item.type==='task'){item.flexible=!!v.flexible;if(old?.goalKind)item.smartLocked=!v.flexible;}item.eod=item.type==='task'&&!!v.eod;
+if(item.eod){item.due=item.due||item.planned||selected;item.dueTime='23:59'}
+let batch;try{batch=scheduleBlocks(item,v.blockRule,v.until)}catch(err){toast(err.message);return}
+if(old)state.items=state.items.map(x=>x.id===old.id?item:x);else state.items.push(...batch);commit(old?'Saved changes':batch.length>1?batch.length+' blocks scheduled':'Added to your day');closeSheet()}
+function advance(d,rule){if(!d)return '';if(rule==='daily')return addDays(d,1);if(rule==='weekly')return addDays(d,7);let a=parseDate(d),day=a.getDate();a.setDate(1);a.setMonth(a.getMonth()+1);let last=new Date(a.getFullYear(),a.getMonth()+1,0).getDate();a.setDate(Math.min(day,last));return dateKey(a)}function toggle(id){let x=get(id);if(!x||x.type!=='task')return;x.done=!x.done;x.completedOn=x.done?today():'';if(x.done&&x.repeat&&x.repeat!=='none'){let next={...x,exerciseLog:{},id:uid(),done:false,completedOn:'',planned:advance(x.planned||today(),x.repeat),due:advance(x.due,x.repeat),subtasks:(x.subtasks||[]).map(s=>({...s,id:uid(),done:false})),repeatParent:x.id};if(!state.items.some(a=>a.repeatParent===x.id))state.items.push(next)}commit(x.done?'One less thing. Nice!':'Task reopened')}
+function commit(msg){save();render();if(msg)toast(msg)}function review(){let xs=missed();openSheet('Unfinished business',xs.length?`<p class="muted" style="font-size:13px;line-height:1.6;margin:10px 0">Move the work, not the actual deadline. Overdue deadlines remain visible until completed.</p>${xs.map(x=>`<div class="card" style="margin:10px 0;padding:13px">${itemRow(x)}<div class="row wrap"><button class="secondary" data-act="resched" data-id="${esc(x.id)}" data-val="today">Today</button><button class="secondary" data-act="resched" data-id="${esc(x.id)}" data-val="tomorrow">Tomorrow</button><button class="secondary" data-act="edit" data-id="${esc(x.id)}">Choose date</button></div></div>`).join('')}`:'<div class="empty">You’re all caught up. Take a moment for yourself.</div>')}
+function travelTools(){
+ const defaults={home:'Home',work:'Work',gym:'Gym',school:'Campus'}
+ function book(){
+  let b=JSON.parse(localStorage.getItem('paper-places')||'null')
+  if(!b){
+   b={names:{...defaults},points:{},roads:{}}
+   const old=JSON.parse(localStorage.getItem('paper-home')||'null')
+   if(old)b.points.home=old
+  }
+  return b
+ }
+ function importPlaces(raw,old){
+  if(raw.version!==1||typeof raw.home!=='string'||!raw.home.trim()||raw.home.length>180)throw Error()
+  const next=JSON.parse(JSON.stringify(old))
+  const driveKey=Object.keys(raw).find(k=>!['home','union','gym','version'].includes(k)&&Array.isArray(raw[k]?.point))
+  const label=(x,fallback)=>typeof x.label==='string'&&x.label.trim()?x.label.trim().slice(0,48):fallback
+  next.names={...next.names,union:label(raw.union,'Union'),driveWork:label(raw[driveKey],driveKey),gym:label(raw.gym,'Gym')}
+  next.addresses={home:raw.home}
+  for(const key of ['union','driveWork','gym']){
+   const o=raw[key==='driveWork'?driveKey:key]
+   if(!Array.isArray(o.point)||o.point.length!==2||!o.point.every(Number.isFinite)||Math.abs(o.point[0])>90||Math.abs(o.point[1])>180||typeof o.address!=='string')throw Error()
+   next.points[key]=o.point;next.addresses[key]=o.address
+  }
+  next.roads={};next.campusProfile=true
+  return next
+ }
+ function distance(a,b){
+  const r=Math.PI/180
+  return 12742*Math.asin(Math.min(1,Math.sqrt(Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2)))
+ }
+ function route(b,a,z,p){
+  if(!a||!z||a===z)return {min:0,via:'same place'}
+  const x=b.points[a],y=b.points[z],km=x&&y?distance(x,y):null
+  const local=['home','union','gym']
+  const auto=p.transport==='auto'||(!p.transport&&b.campusProfile)
+  const walking=b.campusProfile&&((local.includes(a)&&local.includes(z))||(km!==null&&km<=1.2&&[a,z].some(k=>local.includes(k))))
+  const mode=auto?(walking?'walk':'drive'):(p.transport||'drive')
+  const label={walk:'Walk',drive:'Drive',bike:'Bike'}[mode]
+  const pair=[a,z]
+  if(mode==='drive'&&b.roads[a+'>'+z]>0)return {min:b.roads[a+'>'+z],via:'Drive · road route'}
+  if(b.campusProfile&&mode==='drive'&&pair.includes('driveWork')&&pair.some(k=>local.includes(k)))
+   return {min:p.commute,via:'Drive · usual commute'}
+  if(b.campusProfile&&mode==='walk'&&pair.includes('home')&&km===null)
+   return {min:pair.includes('union')?(p.unionWalk||15):(p.gymWalk||15),via:'Walk · manual estimate'}
+  if(x&&y){
+
+   if(km<0.05)return {min:0,via:'nearby'}
+
+   const speed={drive:39,walk:4.6,bike:15}[mode]||39
+   return {min:Math.ceil(km*1.35/speed*60)+(mode==='drive'?4:0),via:label+' · distance estimate'}
+  }
+  const commute=[a,z].includes('work')&&[a,z].includes('home')
+  return {min:commute?p.commute:p.travel,via:label+' · manual estimate'}
+ }
+ function infer(title,names){
+  const s=title.toLowerCase()
+  if(/\b(gym|workout|work out|lift weights)\b/.test(s))return 'gym'
+  if(names.gym&&names.gym!=='Gym'&&s.includes(names.gym.toLowerCase().split(' ')[0]))return 'gym'
+  if(names.driveWork&&[names.driveWork.toLowerCase(),names.driveWork.toLowerCase().split(' ')[0]].some(n=>n.length>=4&&s.includes(n)))return 'driveWork'
+  if(names.union&&/\b(union|upc)\b/.test(s))return 'union'
+  if(/\b(gym|workout|work out|lift weights)\b/.test(s))return 'gym'
+  if(/\b(work|shift|office|bartending)\b/.test(s))return 'work'
+  if(/\b(campus|lecture|class|university)\b/.test(s))return 'school'
+  if(/\b(home|sleep|wake up)\b/.test(s))return 'home'
+  return Object.keys(names).find(k=>s.includes(names[k].toLowerCase()))||''
+ }
+ async function roads(points){
+  const ids=Object.keys(points),coords=ids.map(k=>[...points[k]].reverse().join(',')).join(';')
+  const response=await fetch('https://router.project-osrm.org/table/v1/driving/'+coords+'?annotations=duration',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)})
+  if(!response.ok)throw Error()
+  const data=await response.json()
+  if(data.code!=='Ok'||!Array.isArray(data.durations))throw Error()
+  const routes={}
+  ids.forEach((a,i)=>ids.forEach((z,j)=>{
+   const sec=data.durations[i]?.[j]
+   if(i!==j&&Number.isFinite(sec)&&sec>0)routes[a+'>'+z]=Math.ceil(sec/60)
+  }))
+  if(!Object.keys(routes).length)throw Error()
+  return routes
+ }
+ return {route,book,infer,distance,roads,importPlaces}
+}
+
+const travel=travelTools()
+
+function connectPlaces(f,book,invalidate){
+ const v=f.elements,msg=$('#geoState'),matches=$('#matches')
+ let gps=null,checked=0,revision=0
+ const status=s=>msg.textContent=s
+ const save=()=>{localStorage.setItem('paper-places',JSON.stringify(book));invalidate()}
+ const update=()=>{
+  for(const [el,first] of [[v.destination,[['','Match activity']]],[v.origin,[['','Use calendar'],...(gps?[['gps','Current location']]:[])]],[v.pin,[]]]){
+   const val=el.value;el.innerHTML=opts([...first,...Object.entries(book.names)],val)
+  }
+  $('#placeList').innerHTML=Object.entries(book.names).map(([k,n])=>`<small>${esc(n)} · ${book.points[k]?'Saved':'No pin'}</small>`).join('')
+  v.shiftPlace.innerHTML=opts(Object.entries(book.names).filter(([k])=>['work','driveWork','union'].includes(k)),v.shiftPlace.value)
+  $('#placeMode').textContent=book.campusProfile?'Drive by default · Walk between home, campus work and gym. Driving workplace pin is approximate.':'You can load your private commute profile below.'
+  $('#addressHint').textContent=book.addresses?.[v.pin.value]||''
+  $('#roadBtn').disabled=Object.keys(book.points).length<2
+ }
+ function set(k,coords){
+  if(!book.names[k])return
+  if(coords)book.points[k]=coords
+  else delete book.points[k]
+  book.roads={};save();update();matches.innerHTML='';status(book.names[k]+(coords?' saved on this device.':' cleared.'))
+ }
+ update()
+ $('#privateProfile').onchange=async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  try{
+   if(file.size>4096)throw Error()
+   const b=travel.importPlaces(JSON.parse(await file.text()),book)
+   revision++;Object.assign(book,b);v.ready.value=45;v.transport.value='auto';v.pin.value='home';v.hours.value=8
+   save();update();status('Profile loaded. At home, select Home and tap Save here to pinpoint your starting point.')
+  }catch{status('Could not load this profile. Choose WhatADay-places.json.')}
+ }
+ $('#addPlace').onclick=()=>{
+  const name=v.placeName.value.trim()
+  if(!name||Object.values(book.names).some(x=>x.toLowerCase()===name.toLowerCase()))return status('Enter a unique name.')
+  if(Object.keys(book.names).length>=12)return status('Up to 12 places per device.')
+  const k='p'+uid();book.names[k]=name;save();update();v.pin.value=k;v.destination.value=k;v.placeName.value='';status('Save a location for '+name+'.')
+ }
+ $('#forgetPlace').onclick=()=>{revision++;const k=v.pin.value;set(k,null);if(k==='home'){localStorage.removeItem('paper-home');if(book.addresses)delete book.addresses.home;save();update()}}
+ let auto=true
+ v.origin.addEventListener('change',()=>auto=false)
+ f.resetLive=()=>{if(auto&&gps){gps=null;checked=0;v.origin.value='';update();invalidate();status('Using calendar location.')}}
+ f.useLive=()=>{
+  if(!auto||!livePoint||Date.now()-livePoint.checked>600000)return
+  const {point,key}=livePoint
+  if(gps&&travel.distance(point,gps)<.1&&v.origin.value===key){checked=Date.now();return}
+  gps=point;checked=Date.now();update();v.origin.value=key
+  status('Starting from '+(book.names[key]||'current location'))
+  if($('#routineResult')?.textContent){invalidate();if(f.closest('#answer')&&v.activity.value)f.requestSubmit();else toast('Location changed. Preview again.')}
+ }
+ const locate=pin=>{
+  if(!navigator.geolocation)return status('No location access. Select a place manually.')
+  const k=v.pin.value,token=++revision
+  status('Checking location…')
+  navigator.geolocation.getCurrentPosition(({coords:c})=>{
+   if(!f.isConnected||token!==revision)return
+   if(c.accuracy>300)return status('Location too imprecise. Try again.')
+   const point=[+c.latitude.toFixed(4),+c.longitude.toFixed(4)]
+   if(pin)return set(k,point)
+   const near=Object.keys(book.points).sort((a,b)=>travel.distance(point,book.points[a])-travel.distance(point,book.points[b]))[0]
+   gps=point;checked=Date.now();update()
+   v.origin.value=near&&travel.distance(point,book.points[near])<.2?near:'gps'
+   status('Starting near '+(book.names[v.origin.value]||'your current location')+'. Check expires in 10 min.')
+   invalidate()
+  },()=>{if(token===revision)status('Could not read location. Choose your starting point.')},{timeout:12000,maximumAge:60000})
+ }
+ $('#pinPlace').onclick=()=>locate(true)
+ $('#checkHome').onclick=()=>locate(false)
+ $('#searchPlace').onclick=async()=>{
+  const term=v.find.value.trim(),k=v.pin.value,token=++revision
+  if(!term)return status('Enter a place and city.')
+  matches.innerHTML='';status('Looking for '+book.names[k]+'…')
+  try{
+   const r=await fetch('https://photon.komoot.io/api/?limit=5&q='+encodeURIComponent(term),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)})
+   if(!r.ok)throw Error()
+   const {features}=await r.json()
+   if(token!==revision||!f.isConnected)return
+   status(features.length?'Pick a match for '+book.names[k]:'No matches. Include the city or save here.')
+   for(const item of features){
+    const [lon,lat]=item.geometry.coordinates,p=item.properties
+    if(!Number.isFinite(lon)||!Number.isFinite(lat)||Math.abs(lat)>90||Math.abs(lon)>180)continue
+    const b=document.createElement('button');b.type='button';b.className='secondary'
+    b.textContent=[p.name,p.housenumber,p.street,p.city,p.state,p.country].filter(Boolean).join(' · ')
+    b.onclick=()=>set(k,[+lat.toFixed(4),+lon.toFixed(4)])
+    matches.appendChild(b)
+   }
+  }catch{status('Search unavailable. Use Save here when you arrive.')}
+ }
+ v.pin.onchange=()=>{revision++;matches.innerHTML='';$('#addressHint').textContent=book.addresses?.[v.pin.value]||'';status('Editing '+book.names[v.pin.value])}
+ $('#roadBtn').onclick=async()=>{
+  const token=++revision
+  status('Calculating routes…')
+  try{
+   const routes=await travel.roads(book.points)
+   if(!f.isConnected||revision!==token)return
+   book.roads=routes;save();status(Object.keys(routes).length+' driving times saved. Live traffic is not included.')
+  }catch{status('Route service unavailable. Using saved or estimated times.')}
+ }
+ return ()=>{
+  const b=JSON.parse(JSON.stringify(book))
+  let origin=v.origin.value
+  if(origin==='gps'){
+   if(!gps||Date.now()-checked>600000)throw Error('Refresh your current location or choose another starting point.')
+   b.points.gps=gps
+  }
+  return {book:b,origin,checked}
+ }
+}
+function plannerEngine(){
+ const day=1440, offset=(origin,d)=>Math.round((Date.parse(d)-Date.parse(origin))/86400000)*day
+ function interpret(text,base,t){
+  text=normalizeDates(text)
+  let q=text.toLowerCase().replace(/\b(an?|one|two|three|half an?) (hours?)\b/g,(_,n)=>({two:120,three:180,'half a':30,'half an':30}[n]||60)+' minutes')
+  const toClock=m=>m&&+m[1]>=1&&+m[1]<=12&&+(m[2]||0)<60?hhmm((+m[1]%12+(m[3]==='p'?12:0))*60+Number(m[2]||0)):''
+  const notBefore=toClock(q.match(/(?:after|no earlier than)\s+(\d{1,2})(?::(\d\d))?\s*([ap])\.?m/))
+  const by=toClock(q.match(/(?:finish by|by|before)\s+(\d{1,2})(?::(\d\d))?\s*([ap])\.?m/))
+  const afterGym=/after (?:the |my )?(?:gym|work ?out)/.test(q)
+  const visit=/after (?:my )?(?:work|shift)/.test(q)&&/friend|hang out|go out|visit|house|dinner/.test(q)
+  const gym=!afterGym&&/\b(gym|work ?out|lift weights)\b/.test(q)
+  const off=q.match(/(?:get off work|finish work|shift ends?|work until|off work)(?: at)?\s+(\d{1,2})(?::(\d\d))?\s*([ap])\.?m\.?/i)
+  const finish=off&&+off[1]>=1&&+off[1]<=12&&+(off[2]||0)<60?hhmm((+off[1]%12+(off[3]==='p'?12:0))*60+Number(off[2]||0)):''
+  const duration=q.match(/(\d+(?:\.\d+)?)\s*(minutes?|mins?|hours?|hrs?)\b/)
+  const weekday=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'].findIndex(d=>q.includes(d))
+  let date=q.includes('tomorrow')?addDays(t,1):/\b(today|tonight)\b/.test(q)?t:base
+  if(weekday>=0)date=addDays(t,(weekday-parseDate(t).getDay()+7)%7)
+  const part=/before (?:my )?(?:work|shift)/.test(q)?'before':finish||/after work|after my shift/.test(q)?'work':/morning/.test(q)?'morning':/afternoon/.test(q)?'afternoon':/evening|tonight/.test(q)?'evening':'any'
+  let title=gym?'Gym':text.split(/[.!?,]|\s+(?:for \d|for an? hour|today|tomorrow|tonight|after work|in the morning|in the afternoon|in the evening)/i)[0].replace(/^(?:so\s+)?(?:i (?:want|need|would like) to |please |schedule |plan |find time to |go to (?:the )?)+/i,'').trim()
+  if(afterGym)title=text.replace(/(?:before|after) (?:my |the )?(?:work|shift|gym|work ?out)|\b(?:and|today|tomorrow)\b|for \d+ (?:minutes?|hours?)/ig,'').replace(/^(?:oh |hey |i need to |i want to |finish |please )+/i,'').replace(/cleaning/i,'Clean').trim().replace(/[., ]+$/,'')
+  if(visit)title=/friend|house/.test(q)?'Visit friends':/dinner/.test(q)?'Dinner':'Go out'
+  return {visit,afterGym,finish,notBefore,by,title:title.charAt(0).toUpperCase()+title.slice(1),date,part,duration:duration?Math.round(+duration[1]*(duration[2][0]==='h'?60:1)):visit?120:gym?60:30}
+ }
+function plan(items,p,now){
+ const base=p.date,at=n=>({planned:addDays(base,Math.floor(n/day)),time:hhmm(((n%day)+day)%day)}),stamp=n=>{let o=at(n);return new Date(o.planned+'T'+o.time+':00')},current=offset(base,dateKey(now))+now.getHours()*60+now.getMinutes()+Number(now.getSeconds()>0)
+ const book=p.book||{names:{home:'Home',work:'Work',gym:'Gym'},points:{},roads:{}},name=k=>book.names[k]||'Current location'
+ const destination=p.destination||travel.infer(p.title,book.names)||'home'
+ const trip=(a,z)=>travel.route(book,a,z,p)
+ const reset=(p.shower??20)+(p.meal??25),gap=p.gap??10
+ const gyms=[]
+ const busy=[],work=[],extra=[],warnings=[],slots=[],anchors=[],wakes=[]
+ const clash=(a,b)=>busy.some(([l,r])=>a<r&&b>l)
+ const label=n=>fmt(at(n).planned,{weekday:'short',month:'short',day:'numeric'})+' '+clock(at(n).time)
+ const range=(a,b)=>label(a)+' – '+(at(a).planned===at(b).planned?clock(at(b).time):label(b))
+ function block(title,a,b,kind,place='',note=''){
+  let o=at(a)
+  return {...o,title,duration:b-a,endDate:at(b).planned!==o.planned?at(b).planned:'',kind,range:range(a,b),place,note}
+ }
+ const ready=p.ready??45,buffer=p.buffer??5
+ function reserve(title,a,b,kind,place,note=''){
+  if(a>=b||b<=current)return
+  if(items.some(x=>x.planKind===kind&&x.planned===at(a).planned&&x.time===at(a).time&&x.duration===b-a))return
+  if(clash(a,b))warnings.push(title+' overlaps a commitment · '+range(a,b))
+  else if(a>=0||a>=current&&b>0)extra.push(block(title,a,b,kind,place,note))
+  busy.push([a,b])
+  if(place)anchors.push({a,b,place,kind})
+ }
+ for(const x of items){
+  if(!x.planned||x.done&&!(!x.planKind&&x.time&&(x.place==='gym'||/^gym$/i.test(x.title)))||p.id&&x.id===p.id||x.tripFor===p.id&&p.id)continue
+  let a=offset(base,x.planned)
+  if(!x.time){if(x.type==='event')busy.push([a,offset(base,x.endDate||x.planned)+day]);continue}
+  a+=minutes(x.time)
+  const b=a+(+x.duration||30)
+  busy.push([a,b])
+  const place=x.place||travel.infer(x.title,book.names)||(!x.planKind&&x.category&&x.category===p.workId?'work':'')
+  if(place==='gym'&&!x.planKind)gyms.push({a,b,id:x.id})
+  if(place)anchors.push({a,b,place,kind:x.planKind})
+  if(!x.planKind&&['work','driveWork','union'].includes(place)&&x.type==='event')work.push([a,b,place])
+  if(x.planKind==='sleep'||/^sleep$/i.test(x.title))wakes.push([a,b])
+ }
+ if(p.finish){
+  let end=minutes(p.finish)
+  if(end<720)end+=day
+  if(!work.some(([,b])=>b===end)){const workplace=p.shiftPlace||'work';work.push([0,end,workplace]);busy.push([0,end]);anchors.push({a:0,b:end,place:workplace})}
+ }
+
+ if(p.visit&&!p.rest){
+  const empty=msg=>({extra:[],slots:[],warnings:[msg]})
+  const shift=work.filter(([l,r])=>l<day&&r>=Math.max(0,current)&&l>=0).sort((x,y)=>x[1]-y[1])[0]
+  if(!shift)return empty('Choose the date your shift starts or enter a finish time')
+  const [,end,site]=shift,out=trip(site,destination),back=trip(destination,'home')
+  const a=end+out.min+buffer,b=a+p.duration,home=b+back.min
+  const start=n=>offset(base,n.planned)+minutes(n.time)
+  const old=items.filter(x=>x.planned&&x.time&&x.planKind&&start(x)>=end&&start(x)<end+900)
+  const sleep=old.find(x=>x.planKind==='sleep')
+  const bed=minutes(p.bed)+(minutes(p.bed)<720?day:0)
+  const night=Math.max(sleep?start(sleep):bed,home+p.wind)
+  const wakeDate=new Date(+stamp(night)+p.hours*3600000)
+  const wake=offset(base,dateKey(wakeDate))+wakeDate.getHours()*60+wakeDate.getMinutes()
+  const remove=old.filter(x=>x===sleep||x.planKind==='commute'&&start(x)===end||x.planKind==='wind'&&start(x)<=night||x.planKind==='ready'&&sleep&&start(x)===start(sleep)+sleep.duration).map(x=>x.id)
+  const option=block(p.title,a,b,'activity',destination)
+  option.trips=[]
+  const leg=(title,l,h,kind,place,note)=>{if(h>l)option.trips.push(block(title,l,h,kind,place,note))}
+  leg(name(site)+' → '+name(destination),end,a,'trip',destination,out.via)
+  leg('Return home',b,home,'trip','home',back.via)
+  if(p.sleep||sleep){
+   leg('Wind down',Math.max(home,night-p.wind),night,'wind','home')
+   leg('Sleep',night,wake,'sleep','home')
+   leg('Wake up & get ready',wake,wake+ready,'ready','home')
+  }
+  const spans=[...option.trips,option].map(x=>[start(x),start(x)+x.duration])
+  if(p.notBefore&&a%day<minutes(p.notBefore)||p.by&&b%day>minutes(p.by))return empty('Visit falls outside the requested hours')
+  if(p.due&&b>offset(base,p.due)+minutes(p.dueTime||'23:59'))return empty('Visit would miss the deadline')
+  const overlaps=x=>x.planned&&x.time&&spans.some(([u,v])=>u<start(x)+x.duration&&v>start(x))
+  const flexible=items.filter(x=>x.id&&x.id!==p.id&&!x.done&&x.type==='task'&&x.flexible!==false&&x.time&&x.planned&&start(x)>=end&&(x.flexible||items.some(y=>y.tripFor===x.id))&&(overlaps(x)||items.some(y=>y.tripFor===x.id&&overlaps(y))))
+  const moving=x=>flexible.some(t=>t.id===x.id||x.tripFor===t.id)
+  for(const x of items){
+   if(moving(x))continue
+   if(!x.planned||x.done||remove.includes(x.id)||p.id&&x.id===p.id||p.id&&x.tripFor===p.id||!x.time&&x.type!=='event')continue
+   const l=x.time?start(x):offset(base,x.planned),h=x.time?l+(x.duration||30):offset(base,x.endDate||x.planned)+day
+   if(spans.some(([u,v])=>u<h&&v>l))return empty('Conflicts with '+x.title+' · shorten the visit or move that block first')
+  }
+  const moves=[]
+  const locked=items.filter(x=>!moving(x)&&!remove.includes(x.id)&&x.id!==p.id&&(!p.id||x.tripFor!==p.id))
+  const fixed=o=>({...o,type:'event',id:'reserved-'+locked.length,planKind:o.kind})
+  for(const o of [option,...option.trips])locked.push(fixed(o))
+  for(const x of flexible.sort((a,b)=>start(a)-start(b))){
+   const moved=plan(locked,{...p,visit:false,part:x.constraints?.part==='before'?'before':'any',afterGym:!!x.constraints?.afterGym,origin:'',finish:'',date:at(Math.max(start(x),wake+ready)).planned,days:1,sleep:false,id:x.id,title:x.title,duration:x.duration,destination:x.place||'',due:x.due,dueTime:x.dueTime,notBefore:x.constraints?.notBefore||'',by:x.constraints?.by||''},stamp(wake+ready)).slots[0]
+   if(!moved)return empty('No room to move '+x.title+' safely')
+   moves.push({...moved,id:x.id})
+   locked.push({...x,...moved})
+   for(const leg of moved.trips)locked.push({...fixed(leg),tripFor:x.id})
+  }
+  return {extra:[],warnings,slots:[option],remove,moves}
+ }
+ for(const g of gyms){
+  if(g.b<0||g.b>=day*p.days)continue
+  const legs=items.filter(x=>g.id&&x.tripFor===g.id)
+  const returned=legs.find(x=>x.planKind==='trip'&&x.place==='home')
+  let t=returned?offset(base,returned.planned)+minutes(returned.time)+returned.duration:g.b
+  if(!returned&&!legs.length){
+   const route=trip('gym','home')
+   reserve('Return from gym',t,t+route.min,'trip','home',route.via)
+   t+=route.min
+  }
+  if(!legs.some(x=>x.planKind==='shower'||x.planKind==='meal')){
+   reserve('Shower',t,t+(p.shower??20),'shower','home')
+   reserve('Eat',t+(p.shower??20),t+reset,'meal','home')
+  }
+ }
+ if(p.rest)for(const [a,b,workplace] of work){
+  if(a<=current||a>=day*p.days)continue
+  const last=anchors.filter(o=>o.b<=a&&o.kind!=='trip').sort((l,r)=>r.b-l.b)[0]
+  const from=last&&a-last.b<=240?last.place:'home',out=trip(from,workplace)
+  if(out.min)reserve(name(from)+' → '+name(workplace),a-out.min-buffer,a,'outbound',workplace,out.via)
+ }
+ const nights=[]
+ for(let i=-1;i<p.days;i++){
+  const midnight=(i+1)*day
+  let a=midnight+minutes(p.bed)-(minutes(p.bed)>=720?day:0)
+  const existing=wakes.find(([l,r])=>l>=midnight-540&&l<midnight+720)
+  if(existing){nights.push(existing);continue}
+  if(!p.sleep)continue
+  for(const {a:l,b:r,place,kind} of anchors){
+   if(kind||l>=midnight+360||r>=midnight+720)continue
+   const arrival=r+trip(place,'home').min+p.wind
+   if(arrival>=a&&l<a+240)a=Math.max(a,arrival)
+  }
+  if(i===-1&&current>=0&&current<360&&a<current)a=current+p.wind
+  const finish=new Date(stamp(a).getTime()+p.hours*3600000)
+  const b=offset(base,dateKey(finish))+finish.getHours()*60+finish.getMinutes()
+  nights.push([a,b])
+ }
+ for(const [a,b,workplace] of work){
+  if(b<0||b>day*p.days+720||work.some(([l,r])=>l<=b&&r>b))continue
+  const homeRoute=trip(workplace,'home'),back=b+homeRoute.min
+  if(!p.rest&&(p.part==='work'||workplace==='union'&&destination==='gym')&&!nights.some(([s,e])=>s>=b&&s<=back+p.wind+90))continue
+  if(b<=current&&p.origin==='home')continue
+  if(anchors.some(y=>y.a>=b&&y.a<back&&y.kind==='trip'))continue
+  reserve('Commute home',b,back,'commute','home',homeRoute.via)
+  if(nights.some(([s])=>s===back+p.wind))reserve('Wind down',back,back+p.wind,'wind','home')
+ }
+ for(const [a,b] of nights){
+  if(b<0||b>p.days*day+720)continue
+  if(!wakes.some(([l])=>l===a))reserve('Sleep',a,b,'sleep','home')
+  if(b+ready>current)reserve('Wake up & get ready',b,b+ready,'ready','home')
+ }
+ if(p.rest)return {extra,warnings,slots}
+ const bounds={any:[0,1440],morning:[0,720],afternoon:[720,1020],evening:[1020,1440],work:[0,1440],before:[0,1440]}[p.part]
+ const deadline=p.due?offset(base,p.due)+minutes(p.dueTime||'23:59'):Infinity
+ const prep=p.prep||0,after=p.after||0
+ for(let i=0;i<p.days&&slots.length<5;i++){
+  const start=i*day+Math.max(bounds[0],minutes(p.start))
+  const end=i*day+Math.min(bounds[1],minutes(p.end))
+  for(let a=Math.ceil(Math.max(start,current)/5)*5;a+p.duration<=Math.min(end,deadline)&&slots.length<5;a+=5){
+   const b=a+p.duration
+   if(p.afterGym&&!gyms.some(g=>g.b<=a&&g.b>=i*day))continue
+   if(clash(a,b)||stamp(a).getHours()!==Math.floor((a%day)/60))continue
+   if(p.part==='work'&&!work.some(([,t])=>t<=a&&Math.floor(t/day)===i))continue
+   if(p.part==='before'&&!work.some(([t])=>t>=b&&Math.floor(t/day)===i))continue
+   if(p.notBefore&&a<i*day+minutes(p.notBefore)||p.by&&b>i*day+minutes(p.by))continue
+   const prev=anchors.filter(o=>o.b<=a).sort((l,r)=>r.b-l.b)[0]
+   const next=anchors.filter(o=>o.a>=b).sort((l,r)=>l.a-r.a)[0]
+   const from=p.origin&&a-current<360&&(!prev||prev.b<=current)?p.origin:prev&&a-prev.b<240?prev.place:'home'
+   const to=destination==='gym'||next?.kind==='outbound'||['work','driveWork','union'].includes(next?.place)?'home':next&&next.a-b<240?next.place:'home'
+   const inbound=trip(from,destination),outbound=trip(destination,to)
+   const arrive=a-(inbound.min?buffer:0),leave=arrive-inbound.min,begin=leave-prep
+   const done=b+after,returned=done+outbound.min,finish=returned+(destination==='gym'?reset:0)
+   const shift=work.filter(([l])=>l>=b).sort((x,y)=>x[0]-y[0])[0]
+   if(shift&&finish+trip(to,shift[2]).min+buffer+gap>shift[0])continue
+   if(busy.some(([l,h])=>h<=begin&&begin-h<gap&&!anchors.some(o=>o.b===h&&['ready','commute'].includes(o.kind))||l>=finish&&l-finish<gap))continue
+   if(begin<current||begin<i*day||finish>end||clash(begin,finish)||next&&finish+(outbound.min?buffer:0)>next.a)continue
+   if(prev?.kind==='ready'&&begin<prev.b)continue
+   const option=block(p.title,a,b,'activity',destination)
+   option.trips=[]
+   const add=(title,l,r,kind,place,note)=>{if(l<r)option.trips.push(block(title,l,r,kind,place,note))}
+   add('Prepare for '+p.title,begin,leave,'prep',from)
+   add(name(from)+' → '+name(destination),leave,arrive,'trip',destination,inbound.via)
+   add('Arrive & settle in',arrive,a,'buffer',destination)
+   add('Wrap up',b,done,'wrap',destination)
+   add(name(destination)+' → '+name(to),done,returned,'trip',to,outbound.via)
+   if(destination==='gym'){
+    add('Shower',returned,returned+(p.shower??20),'shower','home')
+    add('Eat',returned+(p.shower??20),finish,'meal','home')
+   }
+   option.summary=name(from)+' → '+name(destination)+' → '+name(to)
+   option.leave=clock(at(leave).time)
+   option.start=begin
+   slots.push(option);a+=Math.max(0,Math.ceil(p.duration/5)*5-5)
+  }
+ }
+ return {extra:extra.sort((a,b)=>a.planned.localeCompare(b.planned)||a.time.localeCompare(b.time)),warnings,slots}
+}
+ return {interpret,plan}
+}
+const planner=plannerEngine();let routineMic=null
+function bedtimeRequest(text){
+ const q=text.toLowerCase().replace(/\./g,'').replace(/\bthirty\b/g,'30').replace(/\beight\b/g,'8').replace(/\bthree\b/g,'3')
+ if(!/\b(?:fall asleep|asleep in|getting (?:in|into) bed|going to bed|bedtime|sleep now|late to bed|in bed now)\b/.test(q))return null
+ const delay=q.match(/(\d+)\s*(?:min|minute)/)
+ const hours=q.match(/(\d+)\s*(?:hours?|hrs?)\b/)
+ const out=q.match(/(?:leave|depart|head out|out the door)[^\d]{0,45}(\d{1,2})(?::(\d\d))?\s*([ap]m)?/)
+ let leave=''
+ if(out){
+  let h=+out[1],m=+(out[2]||0)
+  if(out[3]&&h<=12)h=h%12+(out[3]==='pm'?12:0)
+  if(h<24&&m<60&&(out[3]||h>12||out[2]))leave=hhmm(h*60+m)
+ }
+ return {delay:delay?+delay[1]:30,hours:hours?+hours[1]:8,leave}
+}
+function bedtimePlan(items,now,delay,hours,leave,p,workId){
+ const at=(d,t)=>new Date(d+'T'+t+':00'), plus=(t,m)=>new Date(+t+m*60000)
+ const start=x=>at(x.planned,x.time||'00:00')
+ const end=x=>x.time?plus(start(x),Number(x.duration)||30):at(addDays(x.endDate||x.planned,1),'00:00')
+ const label=t=>fmt(dateKey(t),{weekday:'short',month:'short',day:'numeric'})+' '+clock(time(t))
+ const time=t=>hhmm(t.getHours()*60+t.getMinutes())
+ const asleep=plus(new Date(Math.ceil(+now/60000)*60000),delay),wake=plus(asleep,hours*60),ready=plus(wake,p.ready)
+ const date=dateKey(wake),limit=at(date,leave)
+ const info=['Sleep '+label(asleep)+' – '+label(wake)+' · '+hours+' h','Ready by '+clock(time(ready))]
+ const fail=error=>({info,error})
+ const timed=items.filter(x=>x.planned&&!x.done&&(x.time||x.type==='event'))
+ const place=x=>x.place||travel.infer(x.title,p.book.names)||(workId&&x.category===workId?'work':'')
+ const shifts=timed.filter(x=>x.type==='event'&&!x.planKind&&x.time&&x.planned===date&&['driveWork','work','union'].includes(place(x))).sort((a,b)=>start(a)-start(b))
+ const shift=shifts[0]
+ const route=travel.route(p.book,'home',shift?place(shift):'work',p)
+ const depart=shift?new Date(Math.min(+limit,+plus(start(shift),-route.min-p.buffer))):limit
+ info.push('Leave for work by '+label(depart))
+ if(ready>depart)return fail('There is not enough time for sleep and getting ready. Check the departure time or change your plans.')
+ const until=shift?start(shift):plus(depart,Math.max(1,route.min))
+ const remove=new Set()
+ const old=timed.filter(x=>x.planKind==='sleep'&&plus(end(x),p.ready)>now&&start(x)<ready)
+ for(const x of timed){
+  if(old.includes(x)||x.planKind==='ready'&&old.some(y=>+end(y)===+start(x))||x.planKind==='wind'&&end(x)>now&&start(x)<wake||x.planKind==='outbound'&&shift&&+end(x)===+start(shift)||x.planKind==='departure'&&x.planned===date)remove.add(x.id)
+ }
+ const flex=timed.filter(x=>x.time&&x.type==='task'&&start(x)>=now&&start(x)<until&&x.flexible!==false&&(x.flexible||items.some(y=>y.tripFor===x.id)))
+ flex.sort((a,b)=>Number(!!a.constraints?.afterGym)-Number(!!b.constraints?.afterGym)||Number(place(b)==='gym')-Number(place(a)==='gym')||start(a)-start(b))
+ for(const x of flex){remove.add(x.id);for(const leg of items)if(leg.tripFor===x.id)remove.add(leg.id)}
+ const locked=items.filter(x=>!remove.has(x.id))
+ for(const x of timed){
+  if(remove.has(x.id))continue
+  if(start(x)<ready&&end(x)>now||start(x)<until&&end(x)>depart)return fail('Fixed conflict with '+x.title+' at '+label(start(x))+'. Move it first or adjust the times.')
+ }
+ const add=[]
+ function reserve(title,a,b,kind,location='home',tripFor=''){
+  if(b<=a)return
+  const x={id:uid(),title,type:'event',planned:dateKey(a),time:time(a),duration:(b-a)/60000,endDate:dateKey(a)===dateKey(b)?'':dateKey(b),place:location,planKind:kind,tripFor,category:kind==='sleep'?(state.categories.find(c=>c.name==='Health')?.id||''):'',priority:'normal',project:'',notes:'',due:'',dueTime:'',repeat:'none',done:false,subtasks:[],created:Date.now()}
+  if(+start(x)!==+a||+end(x)!==+b)throw Error('Ambiguous daylight saving time. Check times manually.')
+  add.push(x);locked.push(x)
+ }
+ reserve('Fall asleep',plus(asleep,-delay),asleep,'wind')
+ reserve('Sleep',asleep,wake,'sleep')
+ reserve('Wake up & get ready',wake,ready,'ready')
+ reserve('Leave for work',depart,until,'departure',shift?place(shift):'work')
+ for(const x of flex){
+  const c=x.constraints||{}
+  const params={...p,date,days:1,start:time(ready),end:time(depart),part:['morning','afternoon','evening'].includes(c.part)?c.part:'any',afterGym:c.afterGym,notBefore:c.notBefore,by:c.by,title:x.title,duration:x.duration||30,id:x.id,destination:place(x)||'home',due:x.due,dueTime:x.dueTime,sleep:false,workId}
+  if(c.part==='work')return fail('Check the after-work timing of '+x.title+' first.')
+  const options=planner.plan(locked,params,ready).slots
+  const pick=options[0]
+  if(!pick){add.push({...x,planned:date,time:'',endDate:'',flexible:true});info.push(x.title+' could not fit before departure. Kept on your task list with its deadline; use Smart week to find another slot.');continue}
+  const task={...x,planned:pick.planned,time:pick.time,endDate:pick.endDate}
+  add.push(task);locked.push(task)
+  info.push(x.title+' · '+clock(x.time)+' → '+clock(pick.time))
+  for(const leg of pick.trips){
+   const t=at(leg.planned,leg.time)
+   reserve(leg.title,t,plus(t,leg.duration),leg.kind,leg.place,x.id)
+  }
+ }
+ return {info,items:[...items.filter(x=>!remove.has(x.id)),...add],date}
+}
+
+// Goal-driven, local weekly scheduling. No network or changes until Apply.
+const smartWeekDefaults=()=>({gymTarget:3,gymMin:2,footballTarget:2,gymMinutes:60,footballMinutes:90,mobilityMinutes:45,includeTasks:true,footballDays:[],footballPlace:'football-field',soreDate:''});
+const smartRoutine=()=>({shower:20,meal:25,gap:10,unionWalk:15,gymWalk:15,ready:45,prep:0,after:0,buffer:5,transport:'auto',bed:'23:00',hours:8,wind:15,commute:45,travel:15,...state.settings.routine});
+const mondayOf=d=>addDays(d,-((parseDate(d).getDay()+6)%7));
+const WEEKDAY=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const goalKind=x=>x.goalKind||(!x.planKind&&(/\b(football|soccer)\b/i.test(x.title)?'football':/\b(mobility|sunday reset|stretching)\b/i.test(x.title)?'mobility':x.place==='gym'||/^(gym|workout [abc]|full.body [abc])\b/i.test(x.title)?'gym':''));
+const weekWhen=(d,t)=>fmt(d,{weekday:'short',month:'short',day:'numeric'})+(t?' · '+clock(t):'');
+const workoutNotes={
+ A:'Full body A · Squat 3×5–6; incline bench 3×5–8; wide-grip lat pulldown 3×8–10; Romanian deadlift 3×8–10; lateral raise 3×12–15; hammer curl 3×8–12; skull crusher 3×8–12; Swiss ball crunch 3×10–15.',
+ B:'Full body B · Barbell row 3×5–6; military press 3×5–6; goblet squat 3×8–10; cable fly 3×10–12; lying leg curl 3×10–12; deficit push-up 2 sets; inverted row 2 sets; hanging knee raise 3×10–12; prone cobra 3×30–45 sec.',
+ C:'Full body C · DB bench 3×6–8; close-grip cable row 3×6–8; walking lunges 3×8–10 per leg; cable lateral raise 3×12–15; lying leg curl 3×8–12; calf raise 3×12–15; EZ-bar curl 3×8–10; dips 3×8–10; Swiss ball crunch 3×10–15.'
+};
+const mobilityNotes='Sunday Reset · 5 min easy walk; foam roll quads, hamstrings and calves; 90/90 hip switches, world’s greatest stretch, couch stretch, supported deep squat and adductor rockbacks; cat-cow, open-book rotations, wall angels, prone cobra, comfortable dead hang; finish with chest opener and child’s pose. Mild tension, never pain; no heavy lifting.';
+function weekRequest(text,now,base){
+ text=normalizeDates(text)
+ const q=text.toLowerCase().replace(/\./g,'').replace(/’/g,"'"),football=/\b(football|soccer)\b/.test(q),sore=/\b(sore|soreness|fatigue|exhausted|tired legs|legs hurt)\b/.test(q);
+ if(!football&&!sore&&!/\b(plan (?:my |the )?week|weekly (?:plan|goals)|(?:rearrange|replan|schedule) (?:my )?(?:training|workouts|gym (?:week|sessions)))\b/.test(q))return null;
+ const todayKey=dateKey(now),cancel=/cancel|not playing|not play|skip|can't play|cannot play/.test(q),dates=[];
+ let week=base||mondayOf(todayKey),found=false;
+ const relative=q.match(/\b(today|tomorrow)\b/),hasWeekday=/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/.test(q);
+ if(relative&&football&&!hasWeekday){let d=addDays(todayKey,relative[1]==='tomorrow'?1:0);week=mondayOf(d);dates.push({date:d,time:'',preferred:/evening|tonight/.test(q)?'18:00':/morning/.test(q)?'10:00':'17:00'});found=true}
+ const timeIn=s=>{const m=s.match(/(?:\bat\s+|\bfrom\s+)?(\d{1,2})(?::(\d{2}))?\s*([ap]m)\b/);if(!m||+m[1]<1||+m[1]>12||+(m[2]||0)>59)return '';return hhmm((+m[1]%12+(m[3]==='pm'?12:0))*60+Number(m[2]||0))};
+ if(relative&&football&&!hasWeekday){dates[0].time=timeIn(q)}
+ if(football){
+  const matches=[...q.matchAll(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/g)];
+  if(matches.length){found=true;const nowWeek=mondayOf(todayKey);week=/next week/.test(q)?addDays(nowWeek,7):base||nowWeek;
+   if(!/this week|next week/.test(q)&&matches.every(m=>addDays(week,WEEKDAY.findIndex(d=>d.toLowerCase()===m[1]))<todayKey))week=addDays(week,7);
+   for(let i=0;i<matches.length;i++){let m=matches[i],ds=WEEKDAY.findIndex(d=>d.toLowerCase()===m[1]),part=q.slice(m.index,matches[i+1]?.index??q.length);dates.push({date:addDays(week,ds),time:timeIn(part),preferred:/morning/.test(part)?'10:00':/afternoon/.test(part)?'15:00':'18:00'})}
+  }
+ }
+ if(sore&&!football&&relative){week=mondayOf(addDays(todayKey,relative[1]==='tomorrow'?1:0))}
+ return {week,football,dates,found,cancel,replace:football&&dates.length>1&&!cancel,soreDate:sore?addDays(todayKey,relative?.[1]==='tomorrow'?1:0):'',gymTarget:/\b(?:two|2)\s+(?:gym|workout|lifting)/.test(q)?2:/\b(?:three|3)\s+(?:gym|workout|lifting)/.test(q)?3:null};
+}
+function buildSmartWeek(items,p,now){
+ const week=p.week,weekEnd=addDays(week,7),delta=d=>Math.round((Date.parse(d)-Date.parse(week))/86400000)*1440;
+ const dot=d=>delta(d)/1440;
+ const at=n=>({planned:addDays(week,Math.floor(n/1440)),time:hhmm(((n%1440)+1440)%1440)});
+ const current=delta(dateKey(now))+now.getHours()*60+now.getMinutes()+Number(now.getSeconds()>0),todayN=dot(dateKey(now)),ceil5=n=>Math.ceil(n/5)*5;
+ const route=(a,b)=>Math.max(0,Number(travel.route(p.book,a,b,p).min)||0),place=x=>x.place||travel.infer(x.title,p.book.names)||(x.category&&x.category===p.workId?'work':'home');
+ const health=p.healthId||'',warnings=[],moves=[],additions=[],busy=[],sleepRisk=new Set();
+ const workId=p.workId||'',startTime=minutes(p.start||'08:00'),endTime=minutes(p.end||'21:00'),gap=Math.max(0,p.gap??10);
+ const start=x=>delta(x.planned)+minutes(x.time||'00:00'),end=x=>x.time?start(x)+(+x.duration||30):delta(addDays(x.endDate||x.planned,1));
+ const inWeek=x=>x.planned&&x.planned>=week&&x.planned<weekEnd;
+ const managed=x=>x.smartWeek===week&&!x.smartLocked;
+ const overlap=(a,b,bs=busy)=>bs.some(z=>a<z.b&&b>z.a);
+ function occupy(a,b,tag,id){if(b>a)busy.push({a,b,tag,id})}
+ const ids=new Set();
+ // Keep completed, fixed, imported and in-progress blocks. Only move opted-in tasks;
+ // managed missed goals can be rescheduled without duplicating old attempts.
+ const movable=items.filter(x=>{
+  if(x.done||x.source||x.planKind||x.smartLocked||x.type!=='task'||goalKind(x)||!p.includeTasks)return false;
+  if(x.time&&x.planned&&start(x)<current)return false;
+  const eligible=x.flexible===true||!x.time;
+  if(!eligible||x.planned&&x.planned>=weekEnd)return false;
+  return inWeek(x)||x.due&&x.due<weekEnd||x.planned&&x.planned<week&&x.flexible===true;
+ });
+ const movingGym=items.filter(x=>!x.done&&!x.source&&!x.smartLocked&&!x.planKind&&goalKind(x)==='gym'&&inWeek(x)&&x.type==='task'&&x.flexible===true&&(!x.time||start(x)>=current)&&!managed(x));
+ const replaceGoals=items.filter(x=>managed(x)&&!x.done&&!x.planKind&&goalKind(x)&&(!x.time||start(x)>=current||end(x)<=current&&x.type==='task')&&!(x.footballExact&&start(x)>=current&&(p.footballDays||[]).some(d=>d.date===x.planned&&d.time===x.time)));
+ for(const x of [...movable,...movingGym,...replaceGoals])ids.add(x.id);
+ // Old future weekly routines can be rebuilt, but preserve elapsed or user-locked routine time.
+ const removed=new Set(items.filter(x=>ids.has(x.id)||x.tripFor&&ids.has(x.tripFor)||managed(x)&&x.planKind&&!x.tripFor&&start(x)>=current).map(x=>x.id));
+ const fixed=items.filter(x=>!removed.has(x.id));
+ const existing=fixed.filter(x=>!x.planKind&&goalKind(x)&&x.planned&&(x.time||x.done)&&(!x.done?x.type==='event'||start(x)>=current:true));
+ const fixedTimed=fixed.filter(x=>x.planned&&(x.time||x.type==='event')&&(!x.done||x.time&&end(x)>current));
+ for(const x of fixedTimed)occupy(start(x),end(x),x.planKind||'fixed',x.id);
+ const block=(title,a,b,kind,loc='home',tripFor='')=>({...at(a),id:uid(),title,type:'event',duration:b-a,endDate:at(a).planned!==at(b).planned?at(b).planned:'',place:loc,planKind:kind,smartWeek:week,tripFor,category:kind==='sleep'?health:'',project:'',priority:'normal',due:'',dueTime:'',notes:'',subtasks:[],repeat:'none',done:false,created:+now});
+ const reserve=(title,a,b,kind,loc='home',tripFor='',persist=true)=>{
+  if(b<=a)return;occupy(a,b,kind,tripFor);
+  if(persist&&a>=current&&a<10080&&b>0)additions.push(block(title,a,b,kind,loc,tripFor));
+ };
+ const overlapsFixed=(a,b)=>fixedTimed.some(x=>a<end(x)&&b>start(x));
+ const work=fixedTimed.filter(x=>!x.planKind&&x.time&&x.type==='event'&&(x.category===workId&&!!workId||['work','driveWork','union'].includes(place(x))));
+ // Work departure is hard. The return home also occupies background time.
+ for(const x of work){
+  const a=start(x),b=end(x),loc=place(x),before=route('home',loc)+(p.buffer||0),after=route(loc,'home');
+  if(b<0||a>=10080)continue;
+  for(const [title,l,r,k,dest] of [['Leave for work',a-before,a,'outbound',loc],['Commute home',b,b+after,'commute','home']]){
+   if(r<=l||r<=current)continue;
+   const already=fixedTimed.some(y=>y.planKind&&start(y)<=l&&end(y)>=r);
+   if(!already){let conflict=overlapsFixed(l,r);reserve(title,l,r,k,dest,'',!conflict);if(conflict&&l>=current)warnings.push('Travel around '+x.title+' overlaps an existing commitment on '+fmt(x.planned,{weekday:'short',month:'short',day:'numeric'})+'. Check the route.')}
+  }
+ }
+ // Sleep is a hard reservation, not a preference. Respect actual existing sleep (including bedtime replans).
+ const nights=fixedTimed.filter(x=>x.planKind==='sleep'||/^sleep$/i.test(x.title));
+ for(let i=0;i<7;i++){
+  const wakeDay=1440*i;if(wakeDay+1440<=current)continue;
+  let s=wakeDay+minutes(p.bed||'23:00')-(minutes(p.bed||'23:00')>=720?1440:0);
+  const old=nights.find(x=>end(x)>wakeDay&&end(x)<wakeDay+1000&&start(x)<wakeDay+480);
+  let e;
+  if(old){s=start(old);e=end(old);if(e-s<(p.hours||8)*60){sleepRisk.add(i);warnings.push(WEEKDAY[i]+': recorded sleep is shorter than your goal. No heavy gym session planned.');}}
+  else{
+   for(const x of fixedTimed.filter(x=>!x.planKind&&x.time&&start(x)<wakeDay+360&&end(x)>s-180).sort((a,b)=>end(a)-end(b))){
+    if(start(x)<s+240)s=Math.max(s,end(x)+route(place(x),'home')+(p.wind||0));
+   }
+   if(i===todayN&&current>0&&current<wakeDay+360&&s<current)s=current+(p.wind||0);
+   e=s+(p.hours||8)*60;
+   if(e>current&&overlapsFixed(s,e)){
+    sleepRisk.add(i);warnings.push(WEEKDAY[i]+': eight hours of sleep conflict with a fixed commitment. Review bedtime or that commitment; no demanding workout planned.');
+    reserve('Protected sleep window',s,e,'sleep','home','',false);
+   }else if(e>current){reserve('Sleep',s,e,'sleep','home','',s>=current);}
+  }
+  const readyEnd=e+(p.ready||45);
+  if(readyEnd>current&&!fixedTimed.some(x=>x.planKind==='ready'&&start(x)<=e&&end(x)>=readyEnd))reserve('Wake up & get ready',e,readyEnd,'ready','home','',!overlapsFixed(e,readyEnd));
+ }
+ // Allow a safe estimate of travel from/to scheduled locations. Existing trip reservations take precedence.
+ for(const x of fixedTimed.filter(x=>!x.planKind&&x.time&&!work.includes(x)&&place(x)!=='home'&&!nights.includes(x))){
+  let a=start(x),b=end(x),loc=place(x);
+  if(b<=current||a>=10080||fixedTimed.some(y=>y.tripFor===x.id))continue;
+  const before=route('home',loc)+(p.buffer||0),after=route(loc,'home');
+  const reset=goalKind(x)==='gym'||goalKind(x)==='football'?(p.shower||0)+(p.meal||0):0;
+  reserve('Travel to '+x.title,a-before,a,'trip',loc,x.id,!overlapsFixed(a-before,a));
+  reserve('Return home',b,b+after,'trip','home',x.id,!overlapsFixed(b,b+after));
+  reserve('Shower & meal',b+after,b+after+reset,'recovery','home',x.id,!overlapsFixed(b+after,b+after+reset));
+ }
+ function candidate(i,duration,loc,opts={},bs=busy){
+  if(i<0||i>6)return null;
+  const pStart=Math.max(opts.exact?0:startTime,opts.part==='afternoon'?720:opts.part==='evening'?1020:0,opts.notBefore?minutes(opts.notBefore):0);
+  const pEnd=Math.min(opts.exact?1440:endTime,opts.part==='morning'?720:opts.part==='afternoon'?1020:1440,opts.by?minutes(opts.by):1440,opts.limit||1440);
+  const startOfDay=i*1440,low=startOfDay+pStart,high=startOfDay+pEnd;
+  const inTrip=route('home',loc),outTrip=route(loc,'home'),arrive=inTrip?(p.buffer||0):0,prep=opts.kind==='task'?(p.prep||0):0;
+  const recovery=opts.kind==='gym'||opts.kind==='football'||opts.kind==='mobility'&&loc!=='home'?((p.shower||0)+(p.meal||0)):0;
+  const before=inTrip+arrive+prep,after=outTrip+recovery+(opts.kind==='task'?(p.after||0):0);
+  const hardDeadline=opts.deadline??Infinity;
+  const choices=opts.exact?[startOfDay+minutes(opts.exact)]:Array.from({length:Math.max(0,Math.floor((high-ceil5(Math.max(low,current+before)))/5)+1)},(_,k)=>ceil5(Math.max(low,current+before))+5*k);
+  let best=null;
+  for(const a of choices){
+   const b=a+duration,l=a-before,r=b+after;
+   if(a<low||l<Math.max(current,startOfDay)||b>hardDeadline||r>high||overlap(l,r,bs))continue;
+   if(bs.some(z=>z.b<=l&&l-z.b<gap&&!['ready','commute','trip','recovery','meal','shower'].includes(z.tag)||z.a>=r&&z.a-r<gap))continue;
+   if(opts.part==='before'&&!work.some(x=>start(x)>=r&&start(x)<startOfDay+1440)||opts.part==='work'&&!work.some(x=>end(x)<=l&&end(x)>=startOfDay))continue;
+   if(opts.afterGym&&!bs.some(z=>z.tag==='gym'&&z.b<=l&&z.b>=startOfDay)&&!existing.some(x=>goalKind(x)==='gym'&&dot(x.planned)===i&&end(x)<=l))continue;
+   const score=opts.preferred?Math.abs(a-startOfDay-minutes(opts.preferred)):a-startOfDay;
+   if(!best||score<best.score)best={i,a,b,l,r,inTrip,outTrip,arrive,prep,recovery,after,loc,score,kind:opts.kind};
+  }
+  return best;
+ }
+ const future=(i)=>i>=Math.max(0,todayN)&&i<7;
+ const existingDays=k=>existing.filter(x=>goalKind(x)===k&&inWeek(x)).map(x=>dot(x.planned));
+ const fitnessDays=k=>existing.filter(x=>goalKind(x)===k).map(x=>dot(x.planned));
+ const gymDays=fitnessDays('gym'),footballDays=fitnessDays('football'),newGym=[],newFootball=[],newMobility=[];
+ for(const x of existing.filter(x=>goalKind(x)==='football'&&inWeek(x))){if(x.smartLocked&&!(p.footballDays||[]).some(d=>d.date===x.planned))warnings.push('Football on '+fmt(x.planned,{weekday:'long'})+' is locked. Edit or remove that calendar item directly to cancel.');if(x.planned===p.soreDate)warnings.push('Football on '+fmt(x.planned,{weekday:'long'})+' coincides with your recovery day. Consider skipping or taking it easy.')}
+ const durationFor=x=>Math.max(5,Math.min(720,Number(x.duration)||30));
+ const taskDue=x=>x.due?delta(x.due)+minutes(x.dueTime||'23:59'):Infinity;
+ const taskOptions=x=>({...x.constraints,kind:'task',deadline:taskDue(x)<current?Infinity:taskDue(x)});
+ const rank=x=>[x.due&&taskDue(x)<current?0:x.priority==='high'?1:x.due?2:3,taskDue(x),x.planned||'9999'];
+ const taskSort=(a,b)=>{let x=rank(a),y=rank(b);return x[0]-y[0]||x[1]-y[1]||String(x[2]).localeCompare(String(y[2]))};
+ const taskPending=[];
+ function addActivity(x,c,kind,opts={}){
+  const old=x||{},id=old.id||uid(),time=at(c.a),title=opts.title||old.title,oldDate=old.planned,oldTime=old.time;
+  const obj={id,type:'task',category:kind==='task'?old.category||'':health,project:'',priority:'normal',due:'',dueTime:'',notes:'',subtasks:[],repeat:'none',done:false,created:+now,...old,...time,time:time.time,title,duration:c.b-c.a,endDate:'',place:c.loc,flexible:kind==='football'?!!opts.flexible:true,smartWeek:week,...(kind==='task'?{}:{goalKind:kind}),...(opts.extra||{})};
+  if(kind==='task')obj.flexible=true;
+  additions.push(obj);occupy(c.l,c.r,kind,id);
+  const add=(title,a,b,k,loc)=>{if(b>a)additions.push(block(title,a,b,k,loc,id))};
+  add('Prepare',c.l,c.l+c.prep,'prep','home');add('Travel to '+title,c.l+c.prep,c.a-c.arrive,'trip',c.loc);
+  add('Arrive & settle in',c.a-c.arrive,c.a,'buffer',c.loc);const wrap=kind==='task'?(p.after||0):0;
+  add('Wrap up',c.b,c.b+wrap,'wrap',c.loc);add('Return home',c.b+wrap,c.b+wrap+c.outTrip,'trip','home');
+  if(c.recovery){const t=c.b+wrap+c.outTrip,shower=Math.min(c.recovery,p.shower||0);add('Shower',t,t+shower,'shower','home');add('Eat',t+shower,t+c.recovery,'meal','home')}
+  if(old.id&&oldDate&&oldTime&&(oldDate!==obj.planned||oldTime!==obj.time))moves.push({title,from:weekWhen(oldDate,oldTime),to:weekWhen(obj.planned,obj.time)});
+  return obj;
+ }
+ // Real football requests get first claim after fixed work/sleep—times entered by user are exact.
+ for(const d of (p.footballDays||[]).sort((a,b)=>a.date.localeCompare(b.date))){
+  let i=dot(d.date);if(!future(i)||footballDays.includes(i))continue;
+  const c=candidate(i,p.footballMinutes,p.footballPlace||'football-field',{kind:'football',exact:d.time,preferred:d.preferred||'18:00'});
+  if(!c){warnings.push('Football on '+WEEKDAY[i]+' does not fit'+(d.time?' at '+clock(d.time):'')+' with sleep, travel and fixed commitments. Choose another time.');continue}
+  const old=replaceGoals.find(x=>goalKind(x)==='football'&&x.planned===d.date);
+  const obj=addActivity(old,c,'football',{title:'Football',flexible:!d.time,extra:{footballExact:!!d.time,notes:'Football · your cardio session. Confirm the actual time with friends; keep recovery and travel time free.'}});
+  footballDays.push(i);newFootball.push(obj);if(d.date===p.soreDate)warnings.push('Football is on your recovery day. Check how your legs feel before playing.');
+ }
+ function scheduleTask(x){
+  const options=taskOptions(x),loc=place(x),suggestions=[];
+  for(let i=Math.max(0,todayN);i<7;i++){const c=candidate(i,durationFor(x),loc,options);if(c)suggestions.push(c)}
+  if(x.planned)suggestions.sort((a,b)=>Math.abs(a.i-dot(x.planned))-Math.abs(b.i-dot(x.planned))||a.a-b.a);
+  const c=suggestions[0];
+  if(c){addActivity(x,c,'task');if(taskDue(x)<current)warnings.push(x.title+' is already overdue; scheduled without changing its deadline.');return true}
+  // Keep the original item and deadline; untime displaced flexible blocks, do not lose it.
+  const retained={...x,time:'',planned:x.planned||'',endDate:''};additions.push(retained);taskPending.push(x.title);
+  return false;
+ }
+ const sorted=movable.slice().sort(taskSort);
+ const priority=sorted.filter(x=>!x.constraints?.afterGym&&(x.priority==='high'||x.due&&taskDue(x)<=current+2880));
+ for(const x of priority)scheduleTask(x);
+ // Evaluate all usable gym-day subsets, not a fixed recurring calendar. Football days stay separate.
+ const available=[];
+ for(let i=0;i<5;i++){
+  if(!future(i)||gymDays.includes(i)||footballDays.includes(i)||sleepRisk.has(i)||p.soreDate===addDays(week,i))continue;
+  const c=candidate(i,p.gymMinutes,'gym',{kind:'gym',limit:i===3?900:1440,preferred:'11:00'});
+  if(c)available.push(c);
+ }
+ const baseCount=existingDays('gym').length,need=Math.max(0,p.gymTarget-baseCount),minNeed=Math.max(0,p.gymMin-baseCount);
+ let best={cs:[],score:-Infinity};
+ for(let mask=0;mask<1<<available.length;mask++){
+  const cs=available.filter((_,j)=>mask>>j&1);if(cs.length>need)continue;
+  const all=[...new Set([...gymDays,...cs.map(c=>c.i)])].sort((a,b)=>a-b);
+  if(cs.some(c=>all.includes(c.i-1)&&all.includes(c.i+1)))continue;
+  let score=cs.length*1000;
+  for(const c of cs){
+   if(all.includes(c.i-1)||all.includes(c.i+1))score-=140;
+   if(footballDays.includes(c.i-1))score-=85;
+   if(footballDays.includes(c.i+1))score-=55;
+   if(c.i===3)score-=20;
+   score-=c.score/120;
+  }
+  // During back-to-back football or accumulated consecutive lifting, prefer a good two-session week over a forced third.
+  const footballBackToBack=footballDays.some(d=>footballDays.includes(d+1));
+  if(cs.length>minNeed&&((footballBackToBack&&cs.some(c=>all.includes(c.i-1)||all.includes(c.i+1)))||cs.length>=3&&cs.every(c=>all.includes(c.i-1)||all.includes(c.i+1))))score-=1200;
+  if(score>best.score)best={cs,score};
+ }
+ // Rotation is based on actual completed workouts, not the day of week or a missed block.
+ const hist=items.filter(x=>x.done&&goalKind(x)==='gym').sort((a,b)=>String(a.completedOn||a.planned).localeCompare(String(b.completedOn||b.planned))||String(a.time).localeCompare(String(b.time)));
+ let rotation=0;
+ for(const x of hist){const letter=x.workout||x.title.match(/workout\s*([ABC])\b/i)?.[1]?.toUpperCase();rotation=letter?'ABC'.indexOf(letter)+1:rotation+1;rotation%=3}
+ const gymPool=[...movingGym,...replaceGoals.filter(x=>goalKind(x)==='gym')];
+ let usedGym=new Set();
+ for(const c of best.cs.sort((a,b)=>a.i-b.i)){
+  const adjacent=footballDays.includes(c.i-1)||footballDays.includes(c.i+1)||gymDays.includes(c.i-1)||best.cs.some(o=>o.i===c.i-1||o.i===c.i+1)||p.soreDate===addDays(week,c.i-1);
+  const letter='ABC'[rotation++%3],old=gymPool.find(x=>!usedGym.has(x.id)&&x.planned===addDays(week,c.i))||gymPool.find(x=>!usedGym.has(x.id));
+  if(old)usedGym.add(old.id);
+  const obj=addActivity(old,c,'gym',{title:'Gym · Workout '+letter,extra:{workout:letter,intensity:adjacent?'moderate':'normal',notes:workoutNotes[letter]+'\n\n'+(old&&!old.goalKind&&old.notes?old.notes+'\n\n':'')+(adjacent?'Recovery-aware day: reduce leg intensity or sets; do not lift to failure. ':'')+'If returning after a break, begin with two working sets and keep 1–2 good reps in reserve.'}});
+  gymDays.push(c.i);newGym.push(obj);
+ }
+ // Preserve user-created flexible gym tasks that did not fit. Do not silently delete them.
+ for(const x of movingGym.filter(x=>!usedGym.has(x.id)))additions.push({...x,time:'',planned:x.planned||'',endDate:''});
+ const mobilityExisting=existingDays('mobility').includes(6);
+ if(!mobilityExisting&&future(6)){
+  const c=candidate(6,p.mobilityMinutes,'gym',{kind:'mobility',limit:900,preferred:'11:00'})||candidate(6,p.mobilityMinutes,'home',{kind:'mobility',limit:900,preferred:'11:00'});
+  if(c){const old=replaceGoals.find(x=>goalKind(x)==='mobility');newMobility.push(addActivity(old,c,'mobility',{title:'Sunday Reset · Mobility',extra:{notes:mobilityNotes,intensity:'light'}}))}
+  else warnings.push('Sunday mobility could not fit before 3 PM. Try a shorter reset around work.');
+ }
+ for(const x of sorted.filter(x=>!priority.includes(x)))scheduleTask(x);
+ if(taskPending.length)warnings.push('No safe slot found for: '+taskPending.join(', ')+'. They remain on your task list with original deadlines.');
+ const gymCount=baseCount+newGym.length,footballCount=existingDays('football').length+newFootball.length;
+ if(gymCount<p.gymMin)warnings.push('Only '+gymCount+' of '+p.gymMin+' minimum gym sessions fit. Work, sleep, and recovery come first.');
+ else if(gymCount<p.gymTarget)warnings.push(gymCount+' gym sessions are a good week; the third would be too crowded or recovery-limited.');
+ if(footballCount<p.footballTarget)warnings.push('Football: '+footballCount+' of '+p.footballTarget+' planned. Choose another day when you know your friends’ plans; no match is invented.');
+ const result=[...fixed,...additions],visible=additions.filter(x=>!x.planKind&&x.time);
+ return {items:result,visible,moves,warnings,gymCount,footballCount,mobilityCount:Number(mobilityExisting)+newMobility.length,background:additions.filter(x=>x.planKind),newGym,newFootball,removed:removed.size,unscheduled:taskPending};
+}
+
+function smartWeek(requestText=''){
+ const now=new Date(),tod=dateKey(now),base=selected>=tod?mondayOf(selected):mondayOf(tod);
+ let week=base;if(parseDate(tod).getDay()===0&&selected===tod&&!/\b(today|sore)\b/i.test(requestText))week=addDays(base,7);
+ const saved={...smartWeekDefaults(),...state.settings.smartWeek},book=travel.book(),routine=smartRoutine();
+ book.names={...book.names,'football-field':'Football field (use usual trip estimate)'};
+ const byWeek={...(saved.byWeek||{})};
+ let selectedDays=[];
+ const readStored=()=>{selectedDays=(byWeek[week]||state.items.filter(x=>x.smartWeek===week&&goalKind(x)==='football'&&!x.planKind&&!x.done).map(x=>({date:x.planned,time:x.footballExact?x.time:'',preferred:x.time||'18:00'}))).map(x=>({...x}))};
+ readStored();
+ const parsed=requestText?weekRequest(requestText,now,week):null;
+ if(parsed){week=parsed.week;readStored()}
+ let target=parsed?.gymTarget||saved.gymTarget,minimum=Math.min(target,saved.gymMin),footballTarget=saved.footballTarget,gymMin=saved.gymMinutes,footballMin=saved.footballMinutes,mobilityMin=saved.mobilityMinutes,includeTasks=saved.includeTasks,footballPlace=book.names[saved.footballPlace]?saved.footballPlace:'football-field',soreDate=parsed?.soreDate||saved.soreDate||'',understood='';
+ function mergeRequest(r){
+  if(!r)return 'Try “Football Monday and Thursday”, “Football tomorrow at 7 pm”, “Football cancelled Tuesday”, or “My legs are sore today”. You can still set any activity manually.';
+  if(r.week!==week){week=r.week;readStored()}
+  if(r.gymTarget){target=r.gymTarget;minimum=Math.min(minimum,target)}
+  if(r.soreDate)soreDate=r.soreDate;
+  if(r.football&&r.found){
+   if(r.replace)selectedDays=[];
+   for(const d of r.dates){selectedDays=selectedDays.filter(x=>x.date!==d.date);if(!r.cancel)selectedDays.push(d)}
+  }
+  return [r.football?(r.found?(r.cancel?'Removed ':'Football selected: ')+r.dates.map(d=>fmt(d.date,{weekday:'short',month:'short',day:'numeric'})+(d.time?' at '+clock(d.time):' (find a slot)')).join(', '):'Choose the football days below; no match time was assumed.'):'',r.soreDate?'Recovery priority on '+fmt(r.soreDate)+'.':'',r.gymTarget?'Gym target: '+r.gymTarget+'.':''].filter(Boolean).join(' ')||'Review your weekly goals below.';
+ }
+ if(parsed)understood=mergeRequest(parsed);
+ openSheet('Smart week',`<form id="weekForm" class="stack">
+ <div class="talkBox week-intro"><h3>Goals, not rigid appointments</h3><p class="muted">Work and other fixed events stay put. The planner protects sleep, travel, getting ready, meals, showering and recovery in the background, then fits flexible goals and due tasks.</p>
+ <label for="weekAsk">Change your plans in plain English</label><textarea id="weekAsk" rows="2" placeholder="Football Monday and Thursday. My legs are sore today.">${esc(requestText)}</textarea><button type="button" class="secondary" id="weekInterpret">Use request</button><small id="weekHeard" role="status">${esc(understood||'Try “Football Monday and Thursday” or “Football cancelled Tuesday”. Use keyboard dictation on your phone.')}</small></div>
+ <div class="fields">${field('Week of (Monday)',`<input type="date" id="weekDate" required value="${week}" min="${mondayOf(tod)}">`)}${field('Strength goal',`<select id="weekTarget"><option value="2" ${target===2?'selected':''}>2 sessions</option><option value="3" ${target===3?'selected':''}>3 sessions</option></select>`)}</div>
+ <div class="week-goal-summary"><span>🏋️ Full body A → B → C</span><span>🌙 ${routine.hours}h sleep</span><span>🧘 Sunday reset</span><span>Saturday off</span></div>
+ <div class="talkBox"><h3>Football this week</h3><p class="muted">Pick days. Add a time if you know it; otherwise WhatADay proposes an available slot. It won't assume you're playing just to hit a target.</p>
+ <div id="footballDays" class="week-days"></div>
+ ${field('Football location',`<select id="footballPlace">${opts(Object.entries(book.names),footballPlace)}</select>`)}
+ <small>Unknown locations use your saved travel estimate; exact pins stay on this device.</small></div>
+ <div class="talkBox"><h3>Recovery</h3><p class="muted">No heavy lifting on football days. If you lift near a match, the routine will be moderate for your legs.</p>${field('Sore or exhausted on (optional)',`<input type="date" id="soreDate" value="${esc(soreDate)}">`)}<small>Skip demanding training that day; adjust lower-body intensity on the next day.</small></div>
+ <label class="settingsrow"><span><strong>Make time for tasks</strong><br><small>Open dated/deadline tasks and flexible time blocks. Existing fixed events and deadlines are preserved.</small></span><input type="checkbox" id="weekTasks" ${includeTasks?'checked':''}></label>
+ <details><summary>Weekly goals & durations</summary><div class="fields">
+ ${field('Minimum strength sessions',`<input type="number" id="weekMin" min="1" max="3" value="${minimum}">`)}
+ ${field('Football goal',`<input type="number" id="weekFootballTarget" min="0" max="4" value="${footballTarget}">`)}
+ ${field('Gym minutes',`<input type="number" id="weekGymMin" min="30" max="120" value="${gymMin}">`)}
+ ${field('Football minutes',`<input type="number" id="weekFootballMin" min="30" max="180" value="${footballMin}">`)}
+ ${field('Sunday mobility minutes',`<input type="number" id="weekMobilityMin" min="15" max="90" value="${mobilityMin}">`)}
+ </div><small>Thursday strength and Sunday mobility finish before 3 PM. Change commute and daily routines under Plan my time.</small></details>
+ <button type="submit" class="primary">Preview my week</button></form><div id="weekResult" class="stack" aria-live="polite"></div>`);
+ const f=$('#weekForm'),days=$('#footballDays'),out=$('#weekResult'),fieldVal=id=>$('#'+id).value;
+ function paintDays(){
+  days.innerHTML=WEEKDAY.map((name,i)=>{const d=addDays(week,i),selected=selectedDays.find(a=>a.date===d);
+    return `<div class="week-day ${selected?'picked':''}"><label><input type="checkbox" data-foot-day="${d}" ${selected?'checked':''}><span><strong>${name}</strong><small>${fmt(d)}</small></span></label>${selected?`<label class="week-time">Kickoff (optional)<input type="time" data-foot-time="${d}" value="${esc(selected.time||'')}"></label>`:''}</div>`;
+  }).join('');
+ }
+ function keepFields(){target=+fieldVal('weekTarget');minimum=Math.min(target,+fieldVal('weekMin'));footballTarget=+fieldVal('weekFootballTarget');gymMin=+fieldVal('weekGymMin');footballMin=+fieldVal('weekFootballMin');mobilityMin=+fieldVal('weekMobilityMin');includeTasks=$('#weekTasks').checked;footballPlace=fieldVal('footballPlace');soreDate=fieldVal('soreDate')}
+ function changeWeek(d){byWeek[week]=selectedDays.map(x=>({...x}));week=mondayOf(d);readStored();$('#weekDate').value=week;paintDays();out.innerHTML=''}
+ paintDays();
+ days.addEventListener('change',e=>{
+  const d=e.target.dataset.footDay,t=e.target.dataset.footTime;
+  if(d){selectedDays=selectedDays.filter(x=>x.date!==d);if(e.target.checked)selectedDays.push({date:d,time:'',preferred:'18:00'});paintDays()}
+  else if(t){const a=selectedDays.find(x=>x.date===t);if(a)a.time=e.target.value}
+  out.innerHTML='';
+ });
+ $('#weekDate').onchange=()=>{const d=fieldVal('weekDate');if(d)changeWeek(d)};
+ $('#weekTarget').onchange=()=>{$('#weekMin').value=Math.min(+fieldVal('weekTarget'),+fieldVal('weekMin'))};
+ $('#weekInterpret').onclick=()=>{
+  keepFields();const text=$('#weekAsk').value.trim(),r=weekRequest(text,new Date(),week);
+  byWeek[week]=selectedDays.map(x=>({...x}));$('#weekHeard').textContent=mergeRequest(r);
+  $('#weekDate').value=week;$('#weekTarget').value=target;$('#weekMin').value=minimum;$('#soreDate').value=soreDate;paintDays();out.innerHTML='';
+ };
+ f.addEventListener('input',e=>{if(e.target.id!=='weekAsk')out.innerHTML=''});
+ f.onsubmit=e=>{
+  e.preventDefault();e.stopPropagation();if(!f.reportValidity())return;keepFields();
+  if(week<mondayOf(tod)){out.textContent='Choose this week or a future week.';return}
+  const snapshot=JSON.stringify(state),captured=new Date(),p={...routine,book,week,gymTarget:target,gymMin:minimum,footballTarget,gymMinutes:gymMin,footballMinutes:footballMin,mobilityMinutes:mobilityMin,includeTasks,footballDays:selectedDays.map(x=>({...x})),footballPlace,soreDate,start:state.settings.start,end:state.settings.end,workId:state.categories.find(c=>c.name.toLowerCase()==='work')?.id||'',healthId:state.categories.find(c=>c.name.toLowerCase()==='health')?.id||''};
+  if(book.campusProfile)p.transport='auto';
+  let result;try{result=buildSmartWeek(state.items,p,captured)}catch(err){out.textContent='Could not plan this week: '+err.message;return}
+  const weekLast=addDays(week,6);const dayRows=WEEKDAY.map((label,i)=>{
+   const d=addDays(week,i),xs=result.items.filter(x=>!x.planKind&&x.planned===d&&x.time).sort((a,b)=>a.time.localeCompare(b.time));
+   return `<div class="week-result-day"><h4>${label} <small>${fmt(d)}</small></h4>${xs.length?xs.map(x=>`<div class="week-result-line"><span>${clock(x.time)} · ${esc(x.title)} ${x.done?'✓':''}</span>${x.intensity==='moderate'?'<small class="week-badge">Lighter legs</small>':x.smartWeek===week&&!x.done?(x.footballExact||x.smartLocked?'<small class="week-badge">Fixed time</small>':'<small class="week-badge">Flexible plan</small>'):''}</div>`).join(''):'<p class="muted">Open day</p>'}</div>`;
+  }).join('');
+  out.innerHTML=`<section class="talkBox"><h3>Proposed week · ${fmt(week)} – ${fmt(weekLast)}</h3><div class="week-goal-summary"><span>🏋️ ${result.gymCount}/${target} strength</span><span>⚽ ${result.footballCount}/${footballTarget} football</span><span>🧘 ${result.mobilityCount? 'Reset planned':'Reset not placed'}</span></div>
+  <p class="muted">Fixed events stay. Any flexible task that cannot fit remains on your list; deadlines are unchanged.</p>${dayRows}
+  ${result.moves.length?`<details><summary>${result.moves.length} moved activities</summary>${result.moves.map(x=>`<div class="planLine"><strong>${esc(x.title)}</strong><small>${esc(x.from)} → ${esc(x.to)}</small></div>`).join('')}</details>`:''}
+  ${result.background.length?`<details><summary>${result.background.length} background reservations (kept off your daily list)</summary>${result.background.map(x=>`<div class="planLine"><strong>${esc(x.title)}</strong><small>${weekWhen(x.planned,x.time)} · ${x.duration} min</small></div>`).join('')}</details>`:''}
+  ${result.warnings.map(w=>`<div class="notice">${esc(w)}</div>`).join('')}<button type="button" class="primary" id="applySmartWeek">Apply weekly plan</button></section>`;
+  $('#applySmartWeek').onclick=()=>{
+   if(snapshot!==JSON.stringify(state)||Date.now()-captured.getTime()>600000){out.innerHTML='<p class="notice">Your calendar or time changed. Preview again.</p>';return}
+   byWeek[week]=selectedDays.map(x=>({...x}));
+   // Bound old preference history while preserving completed workout records in the calendar.
+   const footballByWeek=Object.fromEntries(Object.entries(byWeek).filter(([d])=>d>=addDays(tod,-42)&&d<addDays(tod,365)));
+   state.items=result.items;state.settings.smartWeek={...saved,gymTarget:target,gymMin:minimum,footballTarget,gymMinutes:gymMin,footballMinutes:footballMin,mobilityMinutes:mobilityMin,includeTasks,footballPlace,soreDate,byWeek:footballByWeek};
+   selected=week<tod?tod:week;month=selected.slice(0,7);page='calendar';calMode='day';closeSheet();commit('Weekly plan updated');
+  };
+  out.scrollIntoView({block:'nearest'});
+ };
+ if(requestText&&parsed)f.requestSubmit();
+}
+
+function smart(replanId='',host=null){
+ const defaultDate=selected<today()?today():selected
+ const work=state.categories.find(c=>c.name.toLowerCase()==='work')?.id||''
+ const tasks=activeTasks().filter(x=>!x.planKind)
+ const book=travel.book()
+ const prefs={shower:20,meal:25,gap:10,unionWalk:15,gymWalk:15,ready:45,prep:0,after:0,buffer:5,transport:'drive',bed:'23:00',hours:8,wind:15,commute:45,travel:15,...state.settings.routine}
+ if(book.campusProfile)prefs.transport='auto'
+ const num=(label,k,max,min=0,step=1)=>field(label,`<input required type="number" min="${min}" max="${max}" step="${step}" name="${k}" value="${+prefs[k]}">`)
+ if(!host&&$('#answer'))$('#answer').innerHTML=''
+ const present=host?(_,html)=>host.innerHTML=html:openSheet
+ present('Plan my time',`<form id="routineForm" class="stack">
+ <div class="talkBox"><label for="askPlan">What would you like to do?</label>
+ <textarea id="askPlan" rows="2" placeholder="I want to go to the gym for an hour tomorrow morning"></textarea>
+ <div class="row between"><button type="button" class="secondary" id="listenPlan">🎙 Speak</button><button class="primary" type="button" id="readPlan">Use request</button></div>
+ <button type="button" class="secondary" id="nightMode">Going to bed late? Replan my morning</button><button type="button" class="secondary" data-act="smartWeek">Plan my week · fitness & tasks</button>
+ <small id="heard" role="status">Try “Clean my room after gym before work” or “Visit friends after work for two hours”. Your browser may process speech online.</small></div>
+ <details id="customPlan" ${host?'':'open'}><summary>Adjust activity, time & location</summary><div class="stack">
+ ${field('Activity or existing task',`<select name="id">${opts([['','New activity'],...tasks.map(t=>[t.id,t.title])],'')}</select>`)}
+ ${field('Activity','<input maxlength="160" name="activity" placeholder="Gym">')}
+ <div class="fields">${field('Start looking from',`<input required type="date" min="${today()}" name="date" value="${defaultDate}">`)}${field('Minutes','<input type="number" min="1" max="1440" name="duration" required value="60">')}</div>
+<div class="talkBox">
+ <strong>Where are you going?</strong>
+ <div class="fields">${field('Start from','<select name="origin"></select>')}${field('Destination','<select name="destination"></select>')}</div>
+ <button type="button" id="checkHome" class="secondary">Use current location once</button>
+ <small id="geoState" role="status">Uses your last calendar location, or Home. Check your location to start from here instead.</small>
+ <details><summary>My places & routes</summary>
+ <div class="stack"><small id="placeMode"></small><label>Load private commute profile<input id="privateProfile" type="file" accept=".json,application/json"></label><small>Replaces workplace and gym pins on this device. Addresses stay local. Calendar titles may sync.</small><div id="placeList" class="places"></div>
+ ${field('Place to set','<select name="pin"></select>')}
+ <small id="addressHint"></small><button type="button" id="pinPlace" class="secondary">Save here as selected place</button>
+ ${field('Or find an address or business','<input name="find" placeholder="Name and city" autocomplete="off">')}
+ <small>Search sends the typed query to Photon (Komoot). Choose a result to save it locally.</small>
+ <button type="button" class="secondary" id="searchPlace">Search Photon</button><div class="stack" id="matches"></div>
+ <button type="button" class="ghost" id="forgetPlace">Clear selected pin</button>
+ <div class="row"><input name="placeName" placeholder="Another place" maxlength="32"><button type="button" class="secondary" id="addPlace">Add</button></div>
+ <small>Offline estimates use distance and typical speeds. For driving routes, the button below sends all saved coordinates to router.project-osrm.org. No current GPS reading, names or calendar entries are sent unless you saved that position as a place. No live traffic.</small>
+ <button type="button" class="secondary" id="roadBtn">Share saved pins & calculate drives</button>
+ <small>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · OSRM</small></div></details>
+ </div>
+ <div class="fields">${field('When',`<select name="part">${opts([['any','Any time'],['morning','Morning'],['afternoon','Afternoon'],['evening','Evening'],['work','After work'],['before','Before work']],'any')}</select>`)}${field('Get there by',`<select name="transport">${opts([['auto','Auto · per trip'],['drive','Driving'],['walk','Walking'],['bike','Biking']],prefs.transport)}</select>`)}</div>
+ <details><summary>Routines, travel & sleep</summary><div class="stack">
+ <div class="fields">${num('After waking · min','ready',180)}${num('Arrive early · min','buffer',60)}</div>
+ <label class="settingsrow">After gym<input type="checkbox" name="afterGym"></label>
+ <label class="settingsrow">Go straight from work, then home<input type="checkbox" name="visit"></label>
+ <details><summary>Background time · adjust routines</summary><div class="fields">
+ ${num('Shower after gym','shower',120)}${num('Meal after gym','meal',120)}${num('Space between plans','gap',90)}</div>
+ <small>Minutes for new plans. Tap a reserved block to edit it.</small>
+ ${rows(state.items.filter(x=>!visibleItem(x)&&x.planned===defaultDate),defaultDate)}</details>
+ <details><summary>Activity timing & travel estimates</summary><div class="fields">
+ ${num('Prep before leaving','prep',180)}${num('Wrap up after','after',180)}
+ ${field('Start after','<input name="notBefore" type="time">')}${field('Finish by','<input name="by" type="time">')}
+ ${num('Walk to Union · min','unionWalk',120,1)}${num('Walk to gym · min','gymWalk',120,1)}${num('No route · min per leg','travel',240)}${num('Work ↔ home · min','commute',240)}</div><small>Times in minutes. These travel estimates apply when a pin is missing.</small></details>
+ <div class="talkBox"><label class="settingsrow"><strong>Protect sleep</strong><input type="checkbox" name="sleep" checked></label>
+ <p class="muted">Work events and shifts move bedtime later. Your calendar stays unchanged until you approve.</p>
+ <div class="fields">${field('Usual bedtime',`<input type="time" name="bed" required value="${esc(prefs.bed)}">`)}${num('Sleep · hours','hours',12,1,0.5)}
+ ${num('Wind down · min','wind',180)}</div>
+ ${field('Workplace for a missing shift','<select name="shiftPlace"></select>')}
+ ${field('Off work (if missing from calendar)','<input type="time" name="finish">')}
+ <small>Optional. A 1 AM finish means the next morning. The planner treats you as busy until then.</small>
+ ${field('Plan ahead','<select name="days"><option value="2">2 days</option><option value="7">7 days</option><option value="14">14 days</option></select>')}
+ </div>
+ </div></details></div></details><small>Local time · ${esc(Intl.DateTimeFormat().resolvedOptions().timeZone)} · ${clock(state.settings.start)} – ${clock(state.settings.end)}</small>
+ <button class="primary">Preview my plan</button><button type="submit" class="secondary" value="rest" name="mode">Plan routines only</button></form><div id="routineResult" aria-live="polite"></div>`)
+ const f=$('#routineForm'),v=f.elements,result=$('#routineResult'),ask=$('#askPlan'),heard=$('#heard'),mic=$('#listenPlan'),geo=$('#geoState')
+ let used=''
+ const invalidate=()=>result.innerHTML=''
+ f.oninput=invalidate
+ v.id.onchange=()=>{
+  const x=get(v.id.value);v.destination.value=book.names[x?.place]?x.place:'';v.activity.value=x?.title||'';v.activity.readOnly=!!x;v.duration.value=x?.duration||60;v.part.value='any';v.visit.checked=v.afterGym.checked=false;ask.value='';used='';invalidate()
+ }
+ if(replanId&&tasks.some(x=>x.id===replanId)){
+  v.id.value=replanId;v.id.onchange()
+  v.date.value=today()
+  heard.textContent='Moving this task will replace its linked travel and prep. Check your location for an updated plan.'
+ }
+ function nightMode(request){
+  const captured=new Date()
+  openSheet('Replan my morning',`<form id="nightForm" class="stack">
+  <p>In bed at ${clock(hhmm(captured.getHours()*60+captured.getMinutes()))} · ${esc(Intl.DateTimeFormat().resolvedOptions().timeZone)}</p>
+  <div class="fields">${field('Fall asleep in · min','<input required name="delay" type="number" min="0" max="240" value="'+request.delay+'">')}${field('Sleep · hours','<input required name="hours" type="number" min="1" max="14" step="0.5" value="'+request.hours+'">')}</div>
+  ${field('Leave for work by · wake-up day','<input required name="leave" type="time" value="'+request.leave+'">')}
+  <small>Uses your existing flexible tasks, including scheduled gym time. Fixed events stay put. An earlier commute takes priority.</small>
+  <button class="secondary">Preview morning</button><div id="nightResult" class="stack" aria-live="polite"></div></form>`)
+  const form=$('#nightForm'),out=$('#nightResult'),fields=form.elements
+  form.oninput=()=>out.innerHTML=''
+  form.onsubmit=e=>{
+   e.preventDefault();e.stopPropagation()
+   const before=JSON.stringify(state)
+   let result
+   try{result=bedtimePlan(state.items,captured,+fields.delay.value,+fields.hours.value,fields.leave.value,{...prefs,book},work)}
+   catch(err){out.textContent=err.message;return}
+   out.innerHTML=result.info.map(t=>`<div class="planLine">${esc(t)}</div>`).join('')+(result.error?`<p class="notice">${esc(result.error)} Nothing changed.</p>`:'<button type="button" id="nightApply" class="primary">Apply changes</button>')
+   if(result.items)$('#nightApply').onclick=()=>{
+    if(before!==JSON.stringify(state)||Date.now()-captured.getTime()>600000){out.textContent='Schedule or time changed. Reopen the planner.';return}
+    state.items=result.items;selected=result.date;month=selected.slice(0,7);page='today';closeSheet();commit('Morning updated')
+   }
+  }
+  if(request.leave)form.requestSubmit()
+ }
+ $('#nightMode').onclick=()=>nightMode({delay:30,hours:prefs.hours,leave:'15:00'})
+ function interpret(){
+  const text=ask.value.trim()
+  if(!text){heard.textContent='Type a request or tap Speak.';return}
+  const bedtime=bedtimeRequest(text);if(bedtime){nightMode(bedtime);return}
+  if(weekRequest(text,new Date(),mondayOf(v.date.value||defaultDate))){smartWeek(text);return}
+  const r=planner.interpret(text,v.date.value||defaultDate,today())
+  v.id.value='';v.activity.readOnly=false;v.activity.value=r.title;v.destination.value=travel.infer(r.title,book.names)||travel.infer(text.replace(/(?:before|after) (?:my )?work/ig,''),book.names);v.duration.value=r.duration;v.date.value=r.date;v.part.value=r.part;v.finish.value=r.finish;const workplace=travel.infer(text.replace(/gym|workout/ig,''),book.names);if(['union','driveWork'].includes(workplace))v.shiftPlace.value=workplace;v.notBefore.value=r.notBefore;v.by.value=r.by;if(r.by||r.notBefore)v.by.closest('details').open=true;used=text
+  v.afterGym.checked=r.afterGym;v.visit.checked=r.visit
+  if(r.afterGym)v.destination.value='home'
+  if(r.visit){$('#customPlan').open=true;
+   const key=Object.keys(book.names).find(k=>k.startsWith('p')&&text.toLowerCase().replace(/[’']/g,'').includes(book.names[k].toLowerCase().replace(/[’']/g,'')))
+   v.destination.value=key||''
+   const addr=text.match(/\bat\s+(.+?)(?=\s+(?:after work|for \d|tomorrow|tonight)|$)/i)
+   if(addr&&key&&!addr[1].toLowerCase().includes(book.names[key].toLowerCase()))v.destination.value=''
+   if(!v.destination.value){
+    v.find.closest('details').open=true
+    v.find.value=addr?.[1]||''
+    v.placeName.value='Friends'
+    geo.textContent='Choose a destination or tap Add, then Search Photon and select the address.'
+   }
+  }
+  heard.textContent=`${r.title} · ${fmt(r.date)} · ${r.duration} min. Check the details below.`
+  invalidate()
+ }
+ $('#readPlan').onclick=interpret
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition
+ if(!Speech){mic.disabled=true;mic.textContent='Use keyboard dictation';heard.textContent='Tap the text box and use the microphone on your keyboard.'}
+ mic.onclick=()=>{
+  if(routineMic){routineMic.stop();return}
+  const r=new Speech();routineMic=r;r.lang='en-US';r.interimResults=true
+  mic.textContent='● Listening · Stop';heard.textContent='Listening…'
+  r.onresult=e=>{if(routineMic!==r)return;ask.value=Array.from(e.results,x=>x[0].transcript).join(' ');invalidate();if(e.results[e.results.length-1].isFinal)interpret()}
+  r.onerror=()=>{heard.textContent='Could not hear you. Check microphone access or type instead.'}
+  r.onend=()=>{if(routineMic===r)routineMic=null;mic.textContent='🎙 Speak'}
+  try{r.start()}catch{r.onend();r.onerror()}
+ }
+ const context=connectPlaces(f,book,invalidate)
+ if(livePoint)f.useLive()
+ f.onsubmit=e=>{
+  e.preventDefault();e.stopPropagation()
+  const rest=e.submitter?.value==='rest'
+  if(!rest&&ask.value.trim()&&ask.value.trim()!==used)interpret()
+  if(!f.isConnected||!f.reportValidity())return
+  const x=rest?null:get(v.id.value)
+  if(!rest&&!v.activity.value.trim()){v.activity.focus();toast('Enter an activity or choose a task.');return}
+  let locationInfo;try{locationInfo=context()}catch(err){toast(err.message);return}
+  const routine={gap:+v.gap.value,shower:+v.shower.value,meal:+v.meal.value,unionWalk:+v.unionWalk.value,gymWalk:+v.gymWalk.value,ready:+v.ready.value,prep:+v.prep.value,after:+v.after.value,buffer:+v.buffer.value,transport:v.transport.value,bed:v.bed.value,hours:+v.hours.value,wind:+v.wind.value,commute:+v.commute.value,travel:+v.travel.value}
+  const p={...routine,date:v.date.value,days:+v.days.value,part:v.part.value,finish:v.finish.value,shiftPlace:v.shiftPlace.value,workId:work,sleep:rest||v.sleep.checked,start:state.settings.start,end:state.settings.end,id:x?.id||'',title:v.activity.value.trim(),duration:+v.duration.value,due:x?.due,dueTime:x?.dueTime,...locationInfo,rest,destination:v.destination.value,notBefore:v.notBefore.value,by:v.by.value}
+  p.visit=v.visit.checked;p.afterGym=v.afterGym.checked
+  if(!rest&&p.visit&&!p.destination){toast('Choose a destination first');v.destination.focus();return}
+  const compute=()=>planner.plan(state.items,p,new Date())
+  const plan=compute(),snapshot=JSON.stringify(state.items)
+  const unpinned=Object.keys(book.names).filter(k=>!book.points[k]&&[p.destination||travel.infer(p.title,book.names)||'home','home',...(p.finish?[p.shiftPlace]:[]),...state.items.filter(x=>x.planned>=p.date&&x.planned<=addDays(p.date,p.days)).map(x=>x.place||travel.infer(x.title,book.names))].includes(k))
+  const line=o=>`<div class="planLine"><strong>${esc(o.title)}</strong><small>${esc(o.range)}${o.note?' · '+esc(o.note):''}</small></div>`
+  result.innerHTML=`<div class="stack" style="margin-top:20px"><h3>Proposed schedule</h3>
+  ${unpinned.length?`<small>Missing pins: ${unpinned.map(k=>esc(book.names[k])).join(', ')}. Trips involving them use your manual estimates.</small>`:''}
+  ${p.finish?`<small>Busy through ${clock(p.finish)} on ${fmt(addDays(p.date,minutes(p.finish)<720?1:0))}. This finish time is used for planning only.</small>`:''}
+  ${(plan.moves||[]).map(o=>`<p>Move ${esc(o.title)} to ${esc(o.range)}</p>`).join('')}
+  ${plan.warnings.map(w=>`<p class="notice">${esc(w)}. Skipped. Time kept free.</p>`).join('')}
+  ${plan.extra.length?`<details><summary>${plan.extra.length} routine blocks</summary>${plan.extra.map(line).join('')}</details>`:''}
+  ${rest?plan.extra.length?'<button class="primary" data-choice="-1">Add these blocks</button>':'<p>No new blocks to add.</p>':plan.slots.length?`<p>${x?'Move':'Add'} ${esc(p.title)} and save the proposed blocks</p>${plan.slots.map((o,i)=>`<button class="secondary planChoice" data-choice="${i}">${i?'Option '+(i+1):'Earliest fit'} · ${esc(o.range)}${o.trips.filter(t=>t.kind==='sleep').map(t=>`<small>Sleep · ${esc(t.range)}</small>`).join('')}</button><details><summary>Reserved time</summary>${o.trips.map(line).join('')}</details>`).join('')}`:'<p class="notice">No fit after travel and preparation. Try a wider time window or more days. After work needs a shift or finish time.</p>'}</div>`
+  result.scrollIntoView({block:'nearest'})
+  result.onclick=ev=>{
+   const button=ev.target.closest('[data-choice]');if(!button)return
+   const pick=plan.slots[+button.dataset.choice]
+   if((p.origin==='gps'&&Date.now()-p.checked>=600000)||snapshot!==JSON.stringify(state.items)||JSON.stringify(compute())!==JSON.stringify(plan)){invalidate();toast('Times changed. Preview again.');return}
+   const activityId=x?.id||uid()
+   const make=(o,type)=>({id:type==='task'?activityId:uid(),place:o.place==='gps'?'':o.place,type,title:o.title,planned:o.planned,time:o.time,duration:o.duration,endDate:o.endDate,planKind:o.kind==='activity'?'':o.kind,category:o.kind==='sleep'||o.title==='Gym'?(state.categories.find(c=>c.name==='Health')?.id||''):'',project:'',priority:'normal',due:'',dueTime:'',notes:'',subtasks:[],repeat:'none',done:false,created:Date.now()})
+   const additions=plan.extra.map(o=>make(o,'event'))
+   if(pick){
+    state.items=state.items.filter(y=>y.tripFor!==activityId&&!plan.remove?.includes(y.id))
+    for(const leg of pick.trips)additions.push({...make(leg,'event'),tripFor:['sleep','ready','wind'].includes(leg.kind)?'':activityId})
+   }
+   if(pick&&x)Object.assign(x,{place:pick.place,planned:pick.planned,time:pick.time,duration:pick.duration})
+   else if(pick)additions.push(make(pick,'task'))
+   for(const moved of plan.moves||[]){
+    state.items=state.items.filter(y=>y.tripFor!==moved.id)
+    Object.assign(get(moved.id),{planned:moved.planned,time:moved.time,endDate:moved.endDate})
+    for(const leg of moved.trips)additions.push({...make(leg,'event'),tripFor:moved.id})
+   }
+   if(pick)Object.assign(x||additions.find(y=>y.id===activityId),{flexible:!p.visit,constraints:{part:p.part,afterGym:p.afterGym,notBefore:p.notBefore,by:p.by},endDate:pick.endDate})
+   state.items.push(...additions);state.settings.routine=routine
+   selected=pick?.planned||plan.extra[0]?.planned||p.date;month=selected.slice(0,7);calMode='day';page='calendar';closeSheet();commit('Plan added to your calendar')
+  }
+ }
+}
+function projectEditor(id){let p=project(id)||{name:'',notes:'',color:'#c6a3fa'};openSheet(id?'Edit project':'New project',`<form id="projectForm" data-id="${esc(id||'')}">${field('Name',`<input name="name" required value="${esc(p.name)}">`)}${field('Color',`<input type="color" name="color" value="${color(p.color)}">`)}${field('Description',`<textarea name="notes">${esc(p.notes)}</textarea>`)}<div class="actions">${id?`<button type="button" class="ghost danger" data-act="projectDelete" data-id="${esc(id)}">Delete</button>`:''}<button class="primary">Save project</button></div></form>`)}function projectView(id){let p=project(id);if(!p)return;openSheet(p.name,`<p class="muted" style="margin:10px 0">${esc(p.notes)}</p><div class="row wrap"><button class="primary" data-act="projectTask" data-id="${esc(id)}">+ Task</button><button class="secondary" data-act="projectEdit" data-id="${esc(id)}">Edit project</button></div>${rows(state.items.filter(x=>x.project===id))}`)}
+function catEditor(id){let c=state.categories.find(c=>c.id===id)||{name:'',color:'#a99acb'};openSheet(id?'Edit category':'Add category',`<form id="catForm" data-id="${esc(id||'')}">${field('Name',`<input name="name" required value="${esc(c.name)}">`)}${field('Color',`<input type="color" name="color" value="${color(c.color)}">`)}<div class="actions">${id?`<button type="button" class="ghost danger" data-act="catDelete" data-id="${esc(id)}">Delete</button>`:''}<button class="primary">Save category</button></div></form>`)}function moduleEditor(id){let m=state.modules.find(m=>m.id===id)||{name:'',kind:'Checklist'};openSheet(id?'Edit function':'Add a function',`<form id="moduleForm" data-id="${esc(id||'')}">${field('Function name',`<input name="name" required placeholder="e.g. Morning routine" value="${esc(m.name)}">`)}${field('Type',`<select name="kind">${opts(['Checklist','Habit checklist','Packing list','Shopping list','Custom tracker'].map(k=>[k,k]),m.kind)}</select>`)}<p class="muted" style="font-size:13px">All function types create a customizable checklist with resettable entries. For other behavior, save a feature request.</p><div class="actions">${id?`<button type="button" class="ghost danger" data-act="moduleDelete" data-id="${esc(id)}">Delete</button>`:''}<button class="primary">Save function</button></div></form>`)}function request(){openSheet('What should we add?',`<form id="requestForm">${field('Your idea',`<textarea name="text" required placeholder="Describe the function, how it should work, and where it should live."></textarea>`)}<p class="muted" style="font-size:13px">Saved privately in this app. Export your backup to share the idea with a developer. This does not automatically generate new code.</p><button class="primary">Save idea</button></form>`)}function search(){openSheet('Find anything',`<input id="searchInput" type="search" placeholder="Search tasks, events, projects…" value="${esc(searchText)}"><div id="searchResults" style="margin-top:12px"></div>`);searchResults();$('#searchInput').focus()}function searchResults(){let q=searchText.toLowerCase().trim();$('#searchResults').innerHTML=q?rows(state.items.filter(x=>[x.title,x.notes,cat(x.category).name].join(' ').toLowerCase().includes(q)))+state.projects.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`<button class="secondary" style="margin:5px 0;width:100%;text-align:left" data-act="projectview" data-id="${esc(p.id)}">Project · ${esc(p.name)}</button>`).join(''):'<div class="empty">Search across your whole workspace.</div>'}
+function quickAdd(){openSheet('What needs to happen?',`<form id="quickForm"><input name="title" required placeholder="e.g. Email advisor tomorrow at 2pm"><button class="primary">Add task</button><div class="row wrap"><button type="button" class="secondary" data-act="newtask">More task details</button><button type="button" class="secondary" data-act="newevent">+ Event</button></div><small>Quick tasks go to ${fmt(selected)} unless you type today or tomorrow.</small></form>`);$('#quickForm input').focus()}function capture(text,defaultDate=''){text=normalizeDates(text);let planned=defaultDate,time='';if(/\btomorrow\b/i.test(text)){planned=addDays(today(),1);text=text.replace(/\btomorrow\b/i,'')}else if(/\btoday\b/i.test(text)){planned=today();text=text.replace(/\btoday\b/i,'')}let t=text.match(/\b(?:at\s+)?(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*(am|pm)\b/i);if(t){time=hhmm((Number(t[1])%12+(t[3].toLowerCase()==='pm'?12:0))*60+Number(t[2]||0));planned||=today();text=text.replace(t[0],'')}text=text.trim();if(!text)return;state.items.push({id:uid(),type:'task',title:text,planned,time,due:'',duration:30,priority:'normal',repeat:'none',category:'',project:'',subtasks:[],notes:'',done:false,created:Date.now()});commit('Captured')}
+function download(name,body,type){let url=URL.createObjectURL(new Blob([body],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}function exportBackup(){download('whataday-'+today()+'.json',JSON.stringify(state,null,2),'application/json')}function icsEscape(s){return String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}function icsDate(d,t){return d.replace(/-/g,'')+(t?'T'+t.replace(':','')+'00':'')}function exportICS(){let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WhatADay//Calendar//EN'];for(let x of state.items.filter(x=>x.planned||x.due)){let d=x.planned||x.due,t=x.planned?x.time:x.dueTime;lines.push('BEGIN:VEVENT','UID:'+x.id+'@whataday','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z'),'DTSTART'+(t?'':';VALUE=DATE')+':'+icsDate(d,t),'SUMMARY:'+icsEscape(x.title),'DESCRIPTION:'+icsEscape(x.notes));if(t){let end=new Date(d+'T'+t);end.setMinutes(end.getMinutes()+(x.duration||30));lines.push('DTEND:'+icsDate(dateKey(end),hhmm(end.getHours()*60+end.getMinutes())))}else lines.push('DTEND;VALUE=DATE:'+icsDate(addDays(x.endDate||d,1)));lines.push('END:VEVENT')}lines.push('END:VCALENDAR');download('whataday.ics',lines.join('\r\n'),'text/calendar')}
+function readICSDate(v){let m=v.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);if(!m)return {};let d=`${m[1]}-${m[2]}-${m[3]}`,t=m[4]?`${m[4]}:${m[5]}`:'';if(m[7]){let z=new Date(d+'T'+t+':'+(m[6]||'00')+'Z');return {d:dateKey(z),t:hhmm(z.getHours()*60+z.getMinutes())}}return {d,t}}function imported(source,id,title,start,end,notes='',allDay=false){let s=allDay?{d:start.slice(0,10),t:''}:(()=>{let z=new Date(start);return {d:dateKey(z),t:hhmm(z.getHours()*60+z.getMinutes())}})(),e=allDay?{d:end.slice(0,10),t:''}:(()=>{let z=new Date(end);return {d:dateKey(z),t:hhmm(z.getHours()*60+z.getMinutes())}})();return {id:source+':'+id,type:'event',source,title:title||'Untitled event',planned:s.d,time:s.t,endDate:allDay?addDays(e.d,-1):e.d!==s.d?e.d:'',duration:allDay?1440:Math.max(5,Math.round((new Date(end)-new Date(start))/60000)||30),notes,category:'',project:'',done:false,repeat:'none',subtasks:[],due:'',created:Date.now()}}
+function importICS(raw){let blocks=raw.replace(/\r?\n[ \t]/g,'').split('BEGIN:VEVENT').slice(1),count=0;for(let b of blocks){let m={};for(let line of b.split(/\r?\n/)){let i=line.indexOf(':');if(i>0)m[line.slice(0,i).split(';')[0]]=line.slice(i+1)}let s=readICSDate(m.DTSTART||''),e=readICSDate(m.DTEND||'');if(!s.d)continue;let un=v=>String(v||'').replace(/\\[nN]/g,'\n').replace(/\\([,;\\])/g,'$1'),id='ICS:'+(m.UID||uid())+':'+s.d+':'+s.t,x={id,type:'event',source:'ICS',title:un(m.SUMMARY)||'Calendar event',planned:s.d,time:s.t||'',endDate:e.d&&e.d!==s.d?(s.t?e.d:addDays(e.d,-1)):'',duration:s.t&&e.t?Math.max(5,Math.round((new Date(e.d+'T'+e.t)-new Date(s.d+'T'+s.t))/60000)||30):1440,notes:un(m.DESCRIPTION),category:'',project:'',done:false,repeat:'none',subtasks:[],due:''};if(!get(id)){state.items.push(x);count++}}commit(`Imported ${count} calendar events`)}
+function loadScript(src){return new Promise((resolve,reject)=>{let s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(Error('Could not load calendar sign-in.'));document.head.append(s)})}async function fetchPages(url,token,nextKey,itemsKey,headers={}){let all=[];for(let i=0;url&&i<50;i++){let res=await fetch(url,{headers:{Authorization:'Bearer '+token,...headers}});if(!res.ok)throw Error('Calendar request failed ('+res.status+').');let data=await res.json();all.push(...(data[itemsKey]||[]));let next=data[nextKey];if(nextKey==='nextPageToken'&&next){let u=new URL(url);u.searchParams.set('pageToken',next);url=u.href}else url=next||''}if(url)throw Error('Too many calendar results.');return all}function syncEvents(source,items,from,to){state.items=state.items.filter(x=>!(x.source===source&&x.planned>=from&&x.planned<=to));state.items.push(...items);commit(`Refreshed ${items.length} ${source} events`)}async function googleConnect(){try{if(!state.settings.googleId)throw Error('Enter your Google OAuth client ID first.');if(!window.google?.accounts?.oauth2)await loadScript('https://accounts.google.com/gsi/client');let client=google.accounts.oauth2.initTokenClient({client_id:state.settings.googleId,scope:'https://www.googleapis.com/auth/calendar.events.readonly',error_callback:()=>toast('Google sign-in was closed or blocked. Tap again to retry.'),callback:async r=>{try{if(r.error)throw Error(r.error);let from=addDays(today(),-30),to=addDays(today(),180),u=new URL('https://www.googleapis.com/calendar/v3/calendars/primary/events');u.search=new URLSearchParams({timeMin:new Date(from+'T00:00:00').toISOString(),timeMax:new Date(addDays(to,1)+'T00:00:00').toISOString(),singleEvents:'true',maxResults:'2500'});let data=await fetchPages(u.href,r.access_token,'nextPageToken','items');syncEvents('Google',data.filter(x=>x.start&&x.end&&x.status!=='cancelled').map(x=>imported('Google',x.id,x.summary,x.start.dateTime||x.start.date,x.end.dateTime||x.end.date,x.description,!!x.start.date)),from,to)}catch(e){toast(e.message)}}});client.requestAccessToken({prompt:''})}catch(e){toast(e.message)}}async function outlookConnect(){try{if(!state.settings.msId)throw Error('Enter the Microsoft application ID first.');if(!window.msal)await loadScript('https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js');let app=new msal.PublicClientApplication({auth:{clientId:state.settings.msId,authority:'https://login.microsoftonline.com/'+encodeURIComponent(state.settings.msTenant||'common'),redirectUri:location.origin+location.pathname},cache:{cacheLocation:'sessionStorage'}}),r=await app.loginPopup({scopes:['Calendars.Read']});let from=addDays(today(),-30),to=addDays(today(),180),u=new URL('https://graph.microsoft.com/v1.0/me/calendarView');u.search=new URLSearchParams({startDateTime:new Date(from+'T00:00:00').toISOString(),endDateTime:new Date(addDays(to,1)+'T00:00:00').toISOString(),'$top':'100'});let data=await fetchPages(u.href,r.accessToken,'@odata.nextLink','value',{Prefer:'outlook.timezone="UTC"'});syncEvents('Outlook',data.filter(x=>!x.isCancelled&&x.start&&x.end).map(x=>imported('Outlook',x.id,x.subject,x.isAllDay?x.start.dateTime:x.start.dateTime.replace(/Z?$/,'Z'),x.isAllDay?x.end.dateTime:x.end.dateTime.replace(/Z?$/,'Z'),x.bodyPreview,!!x.isAllDay)),from,to)}catch(e){toast(e.message||'Outlook connection failed.')}}
+function demo(){if(!confirm('Add clearly labeled example tasks and events to today?'))return;let d=today(),catId=n=>state.categories.find(c=>c.name===n)?.id||'';for(let [title,type,category,time,duration,done] of [['Review lecture notes','task','School','09:00',45,true],['Team check-in','event','Work','11:00',30,false],['Plan cultural event','task','ISAB','14:00',60,false],['Send follow-up email','task','Career','',15,false],['Pick up groceries','task','Personal','',30,false]])state.items.push({id:uid(),title:'Example: '+title,type,category:catId(category),planned:d,time,duration,done,completedOn:done?d:'',due:type==='task'?d:'',priority:'normal',repeat:'none',subtasks:[],notes:'Sample item — safe to delete.',project:'',created:Date.now()});selected=d;navigate('today');commit('Sample day added')}function navigate(p){page=p;closeSheet();render();window.scrollTo({top:0,behavior:'instant'})}function shift(n){selected=addDays(selected,n);month=selected.slice(0,7);render()}function removeEntity(key,id){if(key!=='items'&&!confirm('Delete this item?'))return;state[key]=state[key].filter(x=>x.id!==id&&(key!=='items'||x.tripFor!==id));if(key==='categories')state.items.forEach(x=>{if(x.category===id)x.category=''});if(key==='projects')state.items.forEach(x=>{if(x.project===id)x.project=''});closeSheet();commit('Deleted')}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-nav],[data-act]');if(!b){if(e.target.matches('[data-overlay]'))closeSheet();return}if(b.dataset.nav){navigate(b.dataset.nav);return}let {act,id,val,date,time,n,entry}=b.dataset;switch(act){case 'openBlock':openBlock(id);break;case 'quick':quickAdd();break;case 'new':case 'newtask':editor('','task');break;case 'newevent':editor('','event');break;case 'edit':editor(id);break;case 'editType':{let f=$('#itemForm'),v=Object.fromEntries(new FormData(f));if(f.dataset.id){toast('Create a new item to change its type.');break}editor('',val,{...v,duration:v.durationMode==='end'?(endDuration(v.time,v.endTime)||30):v.duration,type:val,subtasks:(v.subtasks||'').split('\n').filter(Boolean).map(title=>({title}))});break}case 'close':closeSheet();break;case 'toggle':toggle(id);if($('#modal').textContent.includes('Unfinished business'))review();else if($('#searchResults'))searchResults();else if($('#modal').innerHTML&&get(id)?.project)projectView(get(id).project);break;case 'delete':
+ $('#itemActions').hidden=true;
+ $('#deletePrompt').hidden=false;
+ $('#keepItem').focus();
+ break;
+case 'keepItem':
+ $('#deletePrompt').hidden=true;
+ $('#itemActions').hidden=false;
+ $('#deleteItem').focus();
+ break;
+case 'confirmDelete':
+ if($('#itemForm')?.dataset.id===id && $('#deletePrompt')?.hidden===false)removeEntity('items',id);
+ break;case 'slot':editor('','event',{planned:date,time,duration:30});break;
+case 'openDate':calMode='day';selected=date;month=date.slice(0,7);render();break;
+case 'day':selected=date;month=date.slice(0,7);render();break;case 'shift':shift(Number(n));break;case 'today':selected=today();month=selected.slice(0,7);render();break;case 'calmode':calMode=val;render();break;case 'calshift':if(calMode==='month'){let d=parseDate(month+'-01');d.setMonth(d.getMonth()+Number(n));month=dateKey(d).slice(0,7);selected=month+'-01';render()}else shift(Number(n)*(calMode==='week'?7:calMode==='agenda'?14:1));break;case 'filter':filter=val;render();break;case 'tasks':navigate('tasks');break;case 'review':review();break;case 'resched':{let x=get(id);if(x){x.planned=val==='tomorrow'?addDays(today(),1):today();x.time='';commit('Rescheduled; deadline unchanged');review()}break}case 'smart':smart();break;case 'smartWeek':smartWeek();break;case 'replan':smart(id);break;case 'acceptSlot':{let x=get(id);if(x){x.planned=date;x.time=time;closeSheet();commit('Time block added')}break}case 'projectnew':projectEditor();break;case 'projectEdit':projectEditor(id);break;case 'projectview':projectView(id);break;case 'projectTask':editor('','task',{project:id});break;case 'projectDelete':removeEntity('projects',id);break;case 'catNew':catEditor();break;case 'catEdit':catEditor(id);break;case 'catDelete':removeEntity('categories',id);break;case 'moduleNew':moduleEditor();break;case 'moduleEdit':moduleEditor(id);break;case 'moduleDelete':removeEntity('modules',id);break;case 'moduleToggle':case 'moduleRemoveEntry':case 'moduleReset':{let m=state.modules.find(m=>m.id===id);if(!m)break;if(act==='moduleToggle'){let x=m.entries.find(e=>e.id===entry);if(x)x.done=!x.done}else if(act==='moduleRemoveEntry')m.entries=m.entries.filter(e=>e.id!==entry);else m.entries.forEach(e=>e.done=false);commit();break}case 'request':request();break;case 'requestDelete':removeEntity('requests',id);break;case 'search':search();break;case 'export':exportBackup();break;case 'exportics':exportICS();break;case 'import':$('#importFile').click();break;case 'demo':demo();break;case 'reset':if(confirm('Erase all local tasks, projects and settings? Export a backup first.')){state=defaults();navigate('today');commit('Reset complete')}break;case 'google':googleConnect();break;case 'outlook':outlookConnect();break}});
+document.addEventListener('submit',e=>{let f=e.target;e.preventDefault();let v=Object.fromEntries(new FormData(f));if(f.id==='itemForm'){formItem(f);return}if(f.id==='captureForm'){capture(v.title);return}if(f.id==='quickForm'){capture(v.title,selected);closeSheet();return}if(f.id==='projectForm'||f.id==='catForm'||f.id==='moduleForm'){let key=f.id==='projectForm'?'projects':f.id==='catForm'?'categories':'modules',old=state[key].find(x=>x.id===f.dataset.id),obj={...old,...v,name:v.name.trim(),id:old?.id||uid()};if(!obj.name)return;if(key==='modules')obj.entries=old?.entries||[];if(old)state[key]=state[key].map(x=>x.id===old.id?obj:x);else state[key].push(obj);closeSheet();if(key==='modules')page='modules';commit('Saved');return}if(f.id==='requestForm'){if(v.text.trim())state.requests.push({id:uid(),text:v.text.trim()});closeSheet();page='modules';commit('Idea saved');return}if(f.dataset.module){let m=state.modules.find(m=>m.id===f.dataset.module);if(m&&v.entry.trim()){m.entries.push({id:uid(),text:v.entry.trim(),done:false});commit()}}});
+document.addEventListener('change',e=>{let el=e.target,k=el.dataset.setting;if(k){let v=el.type==='checkbox'?el.checked:el.value;if(k==='start'&&v>=state.settings.end||k==='end'&&v<=state.settings.start){toast('Planning end must be after start.');render();return}state.settings[k]=v;save();applyTheme();if(!['name','googleId','msId','msTenant'].includes(k))render()}if(el.id==='catFilter'){catFilter=el.value;render()}});document.addEventListener('input',e=>{if(e.target.id==='searchInput'){searchText=e.target.value;searchResults()}});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+$('#importFile').addEventListener('change',async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let raw=await f.text();if(f.name.toLowerCase().endsWith('.ics')||raw.startsWith('BEGIN:VCALENDAR')){importICS(raw);return}let a=JSON.parse(raw);if(!a||!Array.isArray(a.items)||!Array.isArray(a.categories)||!Array.isArray(a.projects)||a.version!==1)throw Error('Not a WhatADay backup.');if(!a.items.every(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&['task','event'].includes(x.type)))throw Error('Invalid task data.');if(confirm('Replace this browser’s data with the backup?')){state={...defaults(),...a,settings:{...defaults().settings,...a.settings}};state.modules||=[];state.requests||=[];commit('Backup restored')}}catch(e){toast(e.message||'Could not import file')}});
+let touch=null;document.addEventListener('touchstart',e=>{let t=e.changedTouches[0];touch={x:t.clientX,y:t.clientY,id:e.target.closest('[data-swipe]')?.dataset.swipe,cal:!!e.target.closest('.dayGrid')?'day':!!e.target.closest('.daystrip,.calgrid')};},{passive:true});document.addEventListener('touchend',e=>{if(!touch)return;let t=e.changedTouches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*1.8){if(touch.id&&dx>0){let x=get(touch.id);if(x?.type==='task'&&!x.done)toggle(x.id)}else if(touch.cal){if(page==='calendar'&&calMode==='month'){let d=parseDate(month+'-01');d.setMonth(d.getMonth()+(dx<0?1:-1));month=dateKey(d).slice(0,7);selected=month+'-01';render()}else if(touch.cal==='day')shift(dx<0?1:-1);else shift(dx<0?7:-7)}}touch=null},{passive:true});
+$('#tone').onclick=()=>{state.settings.theme=state.settings.theme==='light'?'dark':'light';save();applyTheme()}
+if(!localStorage.getItem('wad-paper-preview-1')){
+ const pid=uid()
+ state.projects=[{id:pid,name:'Spring plans',color:'#2457c6',notes:'Sample project'}]
+ for(const [title,time,duration,category,type] of [['Coffee with a friend','09:30',45,4,'event'],['Review presentation','11:00',60,0,'task'],['Team meeting','14:00',45,1,'event'],['Pick up groceries','',30,4,'task']]){
+ state.items.push({title,time,duration,category:state.categories[category].id,type,id:uid(),planned:today(),project:category===0?pid:'',done:false,priority:'normal',due:'',notes:'Sample item',subtasks:category===0?['Check slides','Practice opening'].map(title=>({title,id:uid(),done:false})):[],repeat:'none',created:Date.now()})
+ }
+ save()
+}
+$('#searchIcon').innerHTML=icon('search');$('#reviewIcon').innerHTML=icon('review');$('#fab').innerHTML=icon('plus');render();</script></body></html>
