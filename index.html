@@ -175,7 +175,24 @@ function bindAgent(){
   $('#answer').innerHTML='';handlePlan(text)
  }
 }
+function normalizeDates(text){return text.replace(/\b(?:tmrw|tmr|tmw|tomrw|tomorow|tommorow|tommorrow)\b/gi,'tomorrow')}
 function handlePlan(text){
+ text=normalizeDates(text)
+ const previous=$('#answer').pending
+ delete $('#answer').pending
+ if(previous&&/^(?:(?:actually|please|instead|move (?:it|that)|change (?:it|that)|make it|reschedule it|to|at|for|tomorrow|today)[, ]+)*\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?(?: (?:instead|please|tomorrow|today))?[.!]?$/i.test(text)){
+  const m=text.match(/(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*([ap])\.?m/i)
+  if(m&&previous.snap===JSON.stringify(state.items)){
+   const x=previous.x
+   x.time=hhmm(+m[1]%12*60+(m[3].toLowerCase()==='p'?720:0)+Number(m[2]||0))
+   if(/tomorrow/i.test(text))x.planned=addDays(today(),1)
+   else if(/today/i.test(text))x.planned=today()
+   x.endDate=minutes(x.time)+x.duration>=1440?addDays(x.planned,1):''
+   return previewItem(x,previous.old)
+  }
+  return respond('Please repeat the item and time so I can check the current calendar.')
+ }
+
  const batch=text.split(/\n+|;\s*(?=(?:add |remind |schedule |create ))/i).map(s=>s.trim()).filter(Boolean)
  if(batch.length>1){
   const target=$('#answer'),pending=[]
@@ -240,13 +257,19 @@ function handlePlan(text){
  if(x.source||x.planKind)return respond('This block comes from an import or routine. Open it to review changes.')
  Object.assign(x,{planned:d,time:t,endDate:t&&minutes(t)+x.duration>=1440?addDays(d,1):''})
  if(due)Object.assign(x,{eod:true,due:d,dueTime:'23:59'})
+ return previewItem(x,old)
+}
+function previewItem(x,old){
+ const out=$('#answer'),d=x.planned,t=x.time,due=x.eod
  const start=new Date(d+'T'+t).getTime()
- const conflict=t&&state.items.find(y=>y.id!==x.id&&y.planned&&!y.done&&(!y.time?y.type==='event'&&y.planned<=d&&(y.endDate||y.planned)>=d:new Date(y.planned+'T'+y.time).getTime()<start+x.duration*60000&&new Date(y.planned+'T'+y.time).getTime()+(y.duration||30)*60000>start))
+ const conflicts=!t?[]:state.items.filter(y=>y.id!==x.id&&y.planned&&!y.done&&(!y.time?y.type==='event'&&y.planned<=d&&(y.endDate||y.planned)>=d:new Date(y.planned+'T'+y.time).getTime()<start+x.duration*60000&&new Date(y.planned+'T'+y.time).getTime()+(y.duration||30)*60000>start))
  const snap=JSON.stringify(state.items)
- respond((old?'Move ':x.type==='event'?'Schedule ':'Add ')+x.title+' · '+fmt(d)+(t?' · '+shortRange(x):'')+(due?' · Due 11:59 PM':'')+(x.subtasks?.length?'\n'+x.subtasks.map(y=>'• '+y.title).join('\n'):'')+(conflict?'\nOverlaps '+conflict.title+'. Pick another time.':''))
- out.innerHTML='<div class="row">'+(!conflict?'<button class="primary">Apply</button>':'')+'<button class="secondary">Edit details</button></div>'
+ out.pending={x,old,snap}
+ const conflict=conflicts.length>0
+ respond((old?'Move ':x.type==='event'?'Schedule ':'Add ')+x.title+' · '+fmt(d)+(t?' · '+shortRange(x):'')+(due?' · Due 11:59 PM':'')+(x.subtasks?.length?'\n'+x.subtasks.map(y=>'• '+y.title).join('\n'):'')+(conflict?'\nHeads up, you also have '+conflicts.map(y=>y.title+' ('+(y.time?shortRange(y):'all day')+')').join(', ')+'.':''))
+ out.innerHTML='<div class="row"><button class="primary">'+(conflict?'Keep this time':'Apply')+'</button><button class="secondary">Edit details</button></div>'
  out.querySelector('.secondary').onclick=()=>editor(old?.id||'',x.type,x)
- if(!conflict)out.querySelector('.primary').onclick=()=>{
+ out.querySelector('.primary').onclick=()=>{
   if(snap!==JSON.stringify(state.items))return respond('Your calendar changed. Please try again.')
   if(old)Object.assign(old,x);else state.items.push(x)
   lastFocus=x.id;selected=d;month=d.slice(0,7);respond('Saved · '+x.title);commit()
@@ -594,6 +617,7 @@ function connectPlaces(f,book,invalidate){
 function plannerEngine(){
  const day=1440, offset=(origin,d)=>Math.round((Date.parse(d)-Date.parse(origin))/86400000)*day
  function interpret(text,base,t){
+  text=normalizeDates(text)
   let q=text.toLowerCase().replace(/\b(an?|one|two|three|half an?) (hours?)\b/g,(_,n)=>({two:120,three:180,'half a':30,'half an':30}[n]||60)+' minutes')
   const toClock=m=>m&&+m[1]>=1&&+m[1]<=12&&+(m[2]||0)<60?hhmm((+m[1]%12+(m[3]==='p'?12:0))*60+Number(m[2]||0)):''
   const notBefore=toClock(q.match(/(?:after|no earlier than)\s+(\d{1,2})(?::(\d\d))?\s*([ap])\.?m/))
@@ -895,6 +919,7 @@ const workoutNotes={
 };
 const mobilityNotes='Sunday Reset · 5 min easy walk; foam roll quads, hamstrings and calves; 90/90 hip switches, world’s greatest stretch, couch stretch, supported deep squat and adductor rockbacks; cat-cow, open-book rotations, wall angels, prone cobra, comfortable dead hang; finish with chest opener and child’s pose. Mild tension, never pain; no heavy lifting.';
 function weekRequest(text,now,base){
+ text=normalizeDates(text)
  const q=text.toLowerCase().replace(/\./g,'').replace(/’/g,"'"),football=/\b(football|soccer)\b/.test(q),sore=/\b(sore|soreness|fatigue|exhausted|tired legs|legs hurt)\b/.test(q);
  if(!football&&!sore&&!/\b(plan (?:my |the )?week|weekly (?:plan|goals)|(?:rearrange|replan|schedule) (?:my )?(?:training|workouts|gym (?:week|sessions)))\b/.test(q))return null;
  const todayKey=dateKey(now),cancel=/cancel|not playing|not play|skip|can't play|cannot play/.test(q),dates=[];
@@ -1400,7 +1425,7 @@ function smart(replanId='',host=null){
 }
 function projectEditor(id){let p=project(id)||{name:'',notes:'',color:'#c6a3fa'};openSheet(id?'Edit project':'New project',`<form id="projectForm" data-id="${esc(id||'')}">${field('Name',`<input name="name" required value="${esc(p.name)}">`)}${field('Color',`<input type="color" name="color" value="${color(p.color)}">`)}${field('Description',`<textarea name="notes">${esc(p.notes)}</textarea>`)}<div class="actions">${id?`<button type="button" class="ghost danger" data-act="projectDelete" data-id="${esc(id)}">Delete</button>`:''}<button class="primary">Save project</button></div></form>`)}function projectView(id){let p=project(id);if(!p)return;openSheet(p.name,`<p class="muted" style="margin:10px 0">${esc(p.notes)}</p><div class="row wrap"><button class="primary" data-act="projectTask" data-id="${esc(id)}">+ Task</button><button class="secondary" data-act="projectEdit" data-id="${esc(id)}">Edit project</button></div>${rows(state.items.filter(x=>x.project===id))}`)}
 function catEditor(id){let c=state.categories.find(c=>c.id===id)||{name:'',color:'#a99acb'};openSheet(id?'Edit category':'Add category',`<form id="catForm" data-id="${esc(id||'')}">${field('Name',`<input name="name" required value="${esc(c.name)}">`)}${field('Color',`<input type="color" name="color" value="${color(c.color)}">`)}<div class="actions">${id?`<button type="button" class="ghost danger" data-act="catDelete" data-id="${esc(id)}">Delete</button>`:''}<button class="primary">Save category</button></div></form>`)}function moduleEditor(id){let m=state.modules.find(m=>m.id===id)||{name:'',kind:'Checklist'};openSheet(id?'Edit function':'Add a function',`<form id="moduleForm" data-id="${esc(id||'')}">${field('Function name',`<input name="name" required placeholder="e.g. Morning routine" value="${esc(m.name)}">`)}${field('Type',`<select name="kind">${opts(['Checklist','Habit checklist','Packing list','Shopping list','Custom tracker'].map(k=>[k,k]),m.kind)}</select>`)}<p class="muted" style="font-size:13px">All function types create a customizable checklist with resettable entries. For other behavior, save a feature request.</p><div class="actions">${id?`<button type="button" class="ghost danger" data-act="moduleDelete" data-id="${esc(id)}">Delete</button>`:''}<button class="primary">Save function</button></div></form>`)}function request(){openSheet('What should we add?',`<form id="requestForm">${field('Your idea',`<textarea name="text" required placeholder="Describe the function, how it should work, and where it should live."></textarea>`)}<p class="muted" style="font-size:13px">Saved privately in this app. Export your backup to share the idea with a developer. This does not automatically generate new code.</p><button class="primary">Save idea</button></form>`)}function search(){openSheet('Find anything',`<input id="searchInput" type="search" placeholder="Search tasks, events, projects…" value="${esc(searchText)}"><div id="searchResults" style="margin-top:12px"></div>`);searchResults();$('#searchInput').focus()}function searchResults(){let q=searchText.toLowerCase().trim();$('#searchResults').innerHTML=q?rows(state.items.filter(x=>[x.title,x.notes,cat(x.category).name].join(' ').toLowerCase().includes(q)))+state.projects.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`<button class="secondary" style="margin:5px 0;width:100%;text-align:left" data-act="projectview" data-id="${esc(p.id)}">Project · ${esc(p.name)}</button>`).join(''):'<div class="empty">Search across your whole workspace.</div>'}
-function quickAdd(){openSheet('What needs to happen?',`<form id="quickForm"><input name="title" required placeholder="e.g. Email advisor tomorrow at 2pm"><button class="primary">Add task</button><div class="row wrap"><button type="button" class="secondary" data-act="newtask">More task details</button><button type="button" class="secondary" data-act="newevent">+ Event</button></div><small>Quick tasks go to ${fmt(selected)} unless you type today or tomorrow.</small></form>`);$('#quickForm input').focus()}function capture(text,defaultDate=''){let planned=defaultDate,time='';if(/\btomorrow\b/i.test(text)){planned=addDays(today(),1);text=text.replace(/\btomorrow\b/i,'')}else if(/\btoday\b/i.test(text)){planned=today();text=text.replace(/\btoday\b/i,'')}let t=text.match(/\b(?:at\s+)?(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*(am|pm)\b/i);if(t){time=hhmm((Number(t[1])%12+(t[3].toLowerCase()==='pm'?12:0))*60+Number(t[2]||0));planned||=today();text=text.replace(t[0],'')}text=text.trim();if(!text)return;state.items.push({id:uid(),type:'task',title:text,planned,time,due:'',duration:30,priority:'normal',repeat:'none',category:'',project:'',subtasks:[],notes:'',done:false,created:Date.now()});commit('Captured')}
+function quickAdd(){openSheet('What needs to happen?',`<form id="quickForm"><input name="title" required placeholder="e.g. Email advisor tomorrow at 2pm"><button class="primary">Add task</button><div class="row wrap"><button type="button" class="secondary" data-act="newtask">More task details</button><button type="button" class="secondary" data-act="newevent">+ Event</button></div><small>Quick tasks go to ${fmt(selected)} unless you type today or tomorrow.</small></form>`);$('#quickForm input').focus()}function capture(text,defaultDate=''){text=normalizeDates(text);let planned=defaultDate,time='';if(/\btomorrow\b/i.test(text)){planned=addDays(today(),1);text=text.replace(/\btomorrow\b/i,'')}else if(/\btoday\b/i.test(text)){planned=today();text=text.replace(/\btoday\b/i,'')}let t=text.match(/\b(?:at\s+)?(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*(am|pm)\b/i);if(t){time=hhmm((Number(t[1])%12+(t[3].toLowerCase()==='pm'?12:0))*60+Number(t[2]||0));planned||=today();text=text.replace(t[0],'')}text=text.trim();if(!text)return;state.items.push({id:uid(),type:'task',title:text,planned,time,due:'',duration:30,priority:'normal',repeat:'none',category:'',project:'',subtasks:[],notes:'',done:false,created:Date.now()});commit('Captured')}
 function download(name,body,type){let url=URL.createObjectURL(new Blob([body],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}function exportBackup(){download('whataday-'+today()+'.json',JSON.stringify(state,null,2),'application/json')}function icsEscape(s){return String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}function icsDate(d,t){return d.replace(/-/g,'')+(t?'T'+t.replace(':','')+'00':'')}function exportICS(){let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WhatADay//Calendar//EN'];for(let x of state.items.filter(x=>x.planned||x.due)){let d=x.planned||x.due,t=x.planned?x.time:x.dueTime;lines.push('BEGIN:VEVENT','UID:'+x.id+'@whataday','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z'),'DTSTART'+(t?'':';VALUE=DATE')+':'+icsDate(d,t),'SUMMARY:'+icsEscape(x.title),'DESCRIPTION:'+icsEscape(x.notes));if(t){let end=new Date(d+'T'+t);end.setMinutes(end.getMinutes()+(x.duration||30));lines.push('DTEND:'+icsDate(dateKey(end),hhmm(end.getHours()*60+end.getMinutes())))}else lines.push('DTEND;VALUE=DATE:'+icsDate(addDays(x.endDate||d,1)));lines.push('END:VEVENT')}lines.push('END:VCALENDAR');download('whataday.ics',lines.join('\r\n'),'text/calendar')}
 function readICSDate(v){let m=v.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);if(!m)return {};let d=`${m[1]}-${m[2]}-${m[3]}`,t=m[4]?`${m[4]}:${m[5]}`:'';if(m[7]){let z=new Date(d+'T'+t+':'+(m[6]||'00')+'Z');return {d:dateKey(z),t:hhmm(z.getHours()*60+z.getMinutes())}}return {d,t}}function imported(source,id,title,start,end,notes='',allDay=false){let s=allDay?{d:start.slice(0,10),t:''}:(()=>{let z=new Date(start);return {d:dateKey(z),t:hhmm(z.getHours()*60+z.getMinutes())}})(),e=allDay?{d:end.slice(0,10),t:''}:(()=>{let z=new Date(end);return {d:dateKey(z),t:hhmm(z.getHours()*60+z.getMinutes())}})();return {id:source+':'+id,type:'event',source,title:title||'Untitled event',planned:s.d,time:s.t,endDate:allDay?addDays(e.d,-1):e.d!==s.d?e.d:'',duration:allDay?1440:Math.max(5,Math.round((new Date(end)-new Date(start))/60000)||30),notes,category:'',project:'',done:false,repeat:'none',subtasks:[],due:'',created:Date.now()}}
 function importICS(raw){let blocks=raw.replace(/\r?\n[ \t]/g,'').split('BEGIN:VEVENT').slice(1),count=0;for(let b of blocks){let m={};for(let line of b.split(/\r?\n/)){let i=line.indexOf(':');if(i>0)m[line.slice(0,i).split(';')[0]]=line.slice(i+1)}let s=readICSDate(m.DTSTART||''),e=readICSDate(m.DTEND||'');if(!s.d)continue;let un=v=>String(v||'').replace(/\\[nN]/g,'\n').replace(/\\([,;\\])/g,'$1'),id='ICS:'+(m.UID||uid())+':'+s.d+':'+s.t,x={id,type:'event',source:'ICS',title:un(m.SUMMARY)||'Calendar event',planned:s.d,time:s.t||'',endDate:e.d&&e.d!==s.d?(s.t?e.d:addDays(e.d,-1)):'',duration:s.t&&e.t?Math.max(5,Math.round((new Date(e.d+'T'+e.t)-new Date(s.d+'T'+s.t))/60000)||30):1440,notes:un(m.DESCRIPTION),category:'',project:'',done:false,repeat:'none',subtasks:[],due:''};if(!get(id)){state.items.push(x);count++}}commit(`Imported ${count} calendar events`)}
