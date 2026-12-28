@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<linearGradient id="twilight" x2=".25" y2="1"><stop stop-color="#292650"/><stop offset="1" stop-color="#080a1b"/></linearGradient>
+<linearGradient id="sun" x2=".2" y2="1"><stop stop-color="#ffe8ac"/><stop offset=".55" stop-color="#ff9779"/><stop offset="1" stop-color="#f56dae"/></linearGradient>
+<linearGradient id="orbit" x2=".8" y2="1"><stop stop-color="#ebe8ff"/><stop offset="1" stop-color="#9982ff"/></linearGradient>
+</defs>
+<path fill="url(#twilight)" d="M0 0H512V512H0Z"/>
+<circle cx="256" cy="256" r="168" fill="none" stroke="url(#orbit)" stroke-width="30" stroke-dasharray="954 103" stroke-dashoffset="0" transform="rotate(-23 256 256)" />
+<circle cx="396" cy="163" r="27" fill="#ffd39c"/>
+<path fill="url(#sun)" d="M147 286a112 112 0 1 1 217 0c-77 0-120-62-217 0Z"/>
+<path fill="#d9cfff" d="M129 321Q212 260 287 293T411 304L397 336Q334 351 271 321T146 345Z"/>
+</svg>
